@@ -342,7 +342,7 @@ Los dos pasos se presentaron antes del cierre, en el informe de avance 5. En su 
 - **Visto bueno:** La persona a cargo de la tesis lo aprobó el 2 de noviembre de 2026 («Sí, apruébalas»).
 - **Completa a:** D49, en el punto del hospital.
 - **Evidencia:** cifras de la versión 3 del conjunto de desarrollo (1 de noviembre de 2026).
-- **Estado:** Adoptada, por recomendación del profesor guía.
+- **Estado:** Adoptada, por recomendación del profesor guía. Aprobada por el profesor guía el 28 de noviembre de 2026, en su revisión del informe de avance 6 (decisión 3): el hospital se mantiene hasta la 3.3, y ahí la selección de variables se hace con y sin `HOSPITAL`, comparando qué códigos cambian, con la importancia medida por variable original (sus 72 columnas sí/no se permutan juntas).
 
 ### D57 · 2026-11-02 · Tablas para los modelos
 - **Actividad:** 3.1 (cierre de la Etapa 3 de la propuesta)
