@@ -1,0 +1,7 @@
+parametro;valor;descripcion
+lista_comparada;A;Script 19: la lista que el paso 2 compara con las listas de referencia. En cada variable y vuelta, cada lista de referencia tiene tantos códigos como esta lista en esa vuelta (D75)
+lista_elegida;A;Scripts 19, 23 y 24: la lista de códigos dentro de la cual se extrae el subconjunto (D69): la A, mientras el paso 2 no diga otra cosa (D64). Compiten sus códigos de todo el desarrollo, los de PLIEGUE = 0 (D80)
+lista_universo;SIN_FILTRO;Script 19: de dónde salen los códigos de las listas de referencia: la lista sin filtro de todo el desarrollo, los códigos con al menos 100 casos con dato en la variable (D53 y D75)
+listas_azar;5;Script 19: cuántas listas al azar (D75). La lista r sale de un sorteo con la semilla [semilla del proyecto, r]
+umbral_casi_iguales;0,7;Script 19: parecido mínimo, en valor absoluto, para que dos candidatas vayan en el mismo grupo: la correlación de rangos de Spearman entre las numéricas y las sí/no, la V de Cramér entre las categorías y phi entre los códigos (D77)
+carpeta_insumos;data/processed/insumos_3.3;Script 19: carpeta de las listas de referencia y de las candidatas, dentro de la carpeta Codigo y fuera de Git (D80)

@@ -1,8 +1,8 @@
 # Bitácora de la actividad 3.3: hiperparámetros y extracción del subconjunto
 
-Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D80. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
+Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D81. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
 
-Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
+Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
 
 **Tipos de entrada:** `H` = hallazgo (algo que se observó en los datos),
 `D` = decisión (algo que se resolvió hacer).
@@ -27,6 +27,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 | La votación | D78 | k = 10, 15, 20, 25 y 30; una variable queda elegida si está entre las k primeras de 2 de los 3 modelos, contando solo las de importancia positiva. El subconjunto estable es el de k = 10, y las limítrofes entran después. Orden de Borda, las cuatro definiciones con Jaccard, núcleo común y ampliado, y todo con y sin hospital. |
 | La comprobación | D79 | El subconjunto estable, el núcleo común, el ampliado y el de cada k, entrenados solos en los mismos pliegues y comparados con el modelo completo con la regla de D64 y los márgenes del objetivo específico 3. Es la cifra que la Etapa 7 compara con la del conjunto de prueba. |
 | Los scripts y el plan | D80 | Seis scripts, del 19 al 24, que corren en bioserver5 en el orden de D69, con una pausa después del ajuste y otra después de elegir la lista: de 5 a 10 días de servidor. En la votación compiten las 30 variables y los códigos de la lista de todo el desarrollo; si la lista de una vuelta no trae un código, su importancia en esa vuelta es 0. |
+| Los insumos | D81 | El script 19 arma, sin mirar el reingreso, las listas de referencia, las candidatas y los grupos de casi iguales. Los parecidos entre familias distintas (una numérica con una categoría, un código con una numérica o con un valor de una categoría) se informan aparte y no forman grupo. Deja dos tablas, fuera de Git, y copias de las listas y los pares en sus reportes. |
 
 ---
 
@@ -474,7 +475,67 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 
 ---
 
+### D81 · 2026-12-04 · El script 19, los insumos de la 3.3, con dos precisiones de D77 y D80
+- **Actividad:** 3.3 (antes del paso 1 de D69, según D80)
+- **Qué hace:** `scripts/19_insumos.py` prepara lo que leen los scripts 20 a 24 y que queda fijo antes de ver cualquier resultado. No mira el reingreso: de cada variable de reingreso usa solo qué casos tienen dato.
+
+  | Parte | Cómo |
+  |---|---|
+  | Entradas | Comprueba el hash de las tres tablas de la 3.2 (D57, bitácora de la 3.1) y las lee con las funciones del script 17, así que cada código y cada categoría quedan numerados igual que en los modelos |
+  | Las listas de referencia (D75) | El universo es la lista sin filtro de todo el desarrollo. Las más frecuentes ordenan sus códigos por los casos con dato en la variable, y los empates van en orden alfabético. Cada lista al azar es un solo sorteo del universo en orden alfabético, con la semilla [2026, r]. En la vuelta k, cada lista toma sus primeros códigos, tantos como la A de esa vuelta, así que la lista de una vuelta más chica está dentro de la de una más grande. La lista sin códigos no necesita tabla: es la vacía |
+  | Las candidatas (D80) | Las 30 variables, con su clase (numérica, sí/no o categoría) y sus columnas, y los códigos de la lista A de todo el desarrollo, con las vueltas cuya lista trae cada uno; con hospital y sin él |
+  | Los parecidos y los grupos (D77) | Con los casos con dato en cada variable: la correlación de rangos de Spearman entre las numéricas y las sí/no (si a una le falta un dato, con los casos que tienen los dos), la V de Cramér entre las categorías, sin corrección de Yates y sin los valores que no tienen casos, y phi entre los códigos. Un grupo son las candidatas unidas por pares que se parecen 0,7 o más, en valor absoluto |
+  | Verificaciones | Seis, entre ellas los casos de cada código recontados por otro camino y que cada grupo esté unido por sus pares. Si una falla, no escribe ninguna tabla, solo el reporte |
+  | Parámetros | Seis, en `reglas/parametros.csv` de la 3.3: `lista_comparada` = A, `lista_elegida` = A, `lista_universo` = SIN_FILTRO, `listas_azar` = 5, `umbral_casi_iguales` = 0,7 y `carpeta_insumos` = `data/processed/insumos_3.3` |
+
+- **Precisión de D77, los parecidos entre familias:** D77 dijo que un código parecido a un valor de una categoría no forma grupo con la categoría entera y se informa aparte. El script mide además dos cruces que D77 no midió y les aplica la misma regla: una numérica o sí/no con una categoría, con la razón de correlación eta sobre los rangos de la numérica, y un código con una numérica, con la correlación de rangos. Se informan aparte y no forman grupo, por dos razones. Ese parecido va en un solo sentido: saber que el servicio es neonatología dice la edad, pero saber la edad no dice el servicio. Y si formaran grupo, los pares se encadenarían en un grupo de cinco variables muy distintas (`EDAD`, `UCI_UTI`, `ESPECIALIDAD` y los dos servicios), que el resguardo de D77 trataría como una sola información.
+- **Precisión de D80, lo que deja:** D80 decía «una tabla con las listas, los grupos y las candidatas». Son dos tablas, porque tienen forma distinta y juntas dejarían la mitad de las columnas vacías, y además dos copias en `reportes/`, para que las listas y los pares, fijados antes de ver resultados, queden en Git con su fecha:
+
+  | Archivo | Qué tiene | En Git |
+  |---|---|---|
+  | `data/processed/insumos_3.3/listas_referencia.parquet` | Una fila por variable, lista, vuelta y código, con su orden y sus casos (23.538 filas) | No |
+  | `data/processed/insumos_3.3/candidatas.parquet` | Una fila por variable, versión (con o sin hospital) y candidata, con su clase, sus columnas, sus casos, las vueltas de cada código y su grupo (1.796 filas) | No |
+  | `reportes/19_listas_referencia.csv` | Las mismas listas, una fila por código con las vueltas en que entra | Sí |
+  | `reportes/19_pares.csv` | Los pares que llegan a 0,7, con su familia, su medida y si forman grupo | Sí |
+  | `reportes/19_insumos.md` | El reporte, con las verificaciones y, de cada familia, el par más parecido que no llega al umbral | Sí |
+
+- **Ensayo con una muestra:** El 10 % de los pacientes de desarrollo (250.908 pacientes y 335.099 casos), en el portátil: unos 20 segundos, las seis verificaciones bien y, en dos corridas, los mismos archivos (el mismo SHA-256). Las candidatas son las de D80 (108, 57, 424 y 191 códigos). La primera lista al azar de `REING_7D_CDM` es la del ensayo de D75 (F84.2, M23.23, O08.8…), y las más frecuentes parten con 99.29, 90.59, 99.21, I10 y 99.19. En cada vuelta, las más frecuentes comparten con la A de 7 a 9 códigos en `REING_7D_CDM` y de 242 a 245 en `REING_30D`; las al azar, de 0 a 1 y de 20 a 33. Los grupos, con hospital:
+
+  | Grupo | En qué variables de reingreso | Cuánto se parecen |
+  |---|---|---|
+  | Historia: `HOSP_PREVIAS`, `HOSP_PREVIAS_NO_PLANIF` y `DIAS_ULTIMA_HOSP` | Las cuatro | −0,99, 0,90 y −0,89 |
+  | Lugar: `REGION` y `HOSPITAL` | Las cuatro; sin hospital no existe | V = 0,94 |
+  | Servicio: `SERVICIO_INGRESO` y `SERVICIO_ALTA` | Las cuatro | V = 0,75 a 0,76 |
+  | Gravedad del GRD: `SEVERIDAD` y `RIESGO_MORTALIDAD` | Las cuatro | 0,73 a 0,75 |
+  | Diabetes con su complicación: E11.5 con I79.2, y en `REING_30D` también E11.3 con H36.0 y E11.4 con G63.2 | `REING_7D`, `REING_30D` y `REING_30D_CDM` | 0,72 a 0,76 |
+  | Diálisis: N18.5 con 39.95 | `REING_7D`, `REING_30D` y `REING_30D_CDM` | 0,70 |
+  | Parto: O70.0 con 75.69, y O80.0, Z37.0, 73.59, 75.34 y 99.24 | `REING_7D` y `REING_30D` | 0,70 a 0,92 |
+
+  `REING_7D_CDM` no tiene grupos de códigos, porque los partos no tienen dato en esa variable. Se informan aparte, entre otros, `UCI_UTI` con `SERVICIO_INGRESO` (0,83), `EDAD` con `SERVICIO_INGRESO`, `SERVICIO_ALTA` y `ESPECIALIDAD` (0,73 a 0,77) y los 7 pares de un código de parto con un valor de una categoría que ya vio D77, como Z37.0 con la CDM 14 (0,98). Ningún código llega a 0,7 con una numérica (el más alto, I10 con `EDAD`, 0,62). Tres pares quedan justo en el umbral: N18.5 con 39.95 y Z37.0 con 73.59, en 0,70, y 03.91 con 73.59, apenas bajo él. El primero no estaba en D77, que midió los códigos en otra muestra. Con todos los casos pueden caer a cualquier lado: los grupos los fija la corrida en el servidor, no esta muestra.
+- **La prueba:** `pruebas/verificar_19_insumos.py` rehace lo del script sin sus funciones, con pandas, pyarrow y scipy, y deja `reportes/pruebas_insumos.md`. Tiene 13 comprobaciones: la versión de las tablas y los parámetros, contra una segunda transcripción escrita en la prueba; los tamaños y el universo; las más frecuentes, recontadas y ordenadas otra vez; las al azar, sorteadas otra vez; las candidatas; los parecidos, calculados de otra manera (Spearman con pandas, la V de Cramér con scipy y phi con la tabla de dos por dos), y los grupos, con las componentes conexas de scipy; que el script, con el reingreso desordenado entre los casos con dato, deje exactamente lo mismo, y que eso sea lo que guardó, y que la prueba corra entera, sin errores. Con la muestra pasó las 13 en unos 100 segundos; al desordenar cambiaron 76.870 respuestas y el resultado fue idéntico. Detectó los 10 errores puestos a propósito:
+
+  | Error puesto | Comprobaciones que fallaron |
+  |---|---|
+  | Los casos de cada código, contados con todos los casos y no solo con los que tienen dato | Las más frecuentes, las al azar (por sus casos) y las candidatas |
+  | Los casos, contados solo entre los que reingresaron | Las mismas, y la del reingreso desordenado |
+  | Otra semilla en las listas al azar | Las al azar |
+  | Un sorteo distinto en cada vuelta | Las al azar |
+  | Los empates de las más frecuentes, al revés | Las más frecuentes |
+  | El tamaño de la A de todo el desarrollo en todas las vueltas | Los tamaños, las más frecuentes y las al azar |
+  | Las candidatas, sacadas de la lista de la vuelta 1 | Las candidatas |
+  | Los parecidos sin valor absoluto (`DIAS_ULTIMA_HOSP` salía de la historia) | Los pares y los grupos |
+  | La V de Cramér dividida por el mayor número de valores | Los pares y los grupos |
+  | `listas_azar` = 4 en los parámetros | Los parámetros, los tamaños y las al azar |
+
+  En 6 de los 10, las verificaciones del propio script no avisaban, porque no recalculan los parecidos ni repiten los sorteos: por eso la prueba va aparte. Para ponerla a prueba, el script guardaba sus tablas aunque fallaran sus verificaciones; al terminar se repusieron los archivos originales, con el mismo SHA-256, y la prueba volvió a pasar con los mismos archivos.
+- **Visto bueno:** La persona a cargo de la tesis lo aprobó el 4 de diciembre de 2026 («Sí, créalo así»).
+- **Precisa a:** D77, en los parecidos entre familias que no midió, y D80, en lo que deja el script 19.
+- **Evidencia:** el borrador, probado en la carpeta temporal con la muestra del 10 % de los pacientes de desarrollo; el script, sus parámetros y su prueba se copiaron al proyecto idénticos por SHA-256 (`03f48fca…1350`, `1f53dff1…e681` y `6925145a…6061`).
+- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+
+---
+
 ## Pendientes
 
-- Los scripts, en el orden de D80: primero el 19 y el 20, cada uno con su borrador probado con una muestra, su prueba independiente probada con errores puestos a propósito y el visto bueno de la persona a cargo; después, la prueba de tiempos en bioserver5 y el paso 1. Los scripts 21 a 24 se escriben mientras corre el ajuste.
+- Los scripts, en el orden de D80. El 19 ya está en el proyecto (D81): falta ejecutarlo en bioserver5, con su prueba, y traer sus reportes al portátil. Sigue el 20, con su borrador probado con una muestra, su prueba independiente probada con errores puestos a propósito y el visto bueno de la persona a cargo; después, la prueba de tiempos en bioserver5 y el paso 1. Los scripts 21 a 24 se escriben mientras corre el ajuste.
 - Lo que pidió el profesor guía para el informe de avance 7 y para la 4.1 está en los pendientes de la bitácora de la 3.2.
