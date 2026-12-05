@@ -1,8 +1,8 @@
 # Bitácora de la actividad 3.3: hiperparámetros y extracción del subconjunto
 
-Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D81. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
+Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D81 y el hallazgo H46. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
 
-Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
+Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
 
 **Tipos de entrada:** `H` = hallazgo (algo que se observó en los datos),
 `D` = decisión (algo que se resolvió hacer).
@@ -28,6 +28,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 | La comprobación | D79 | El subconjunto estable, el núcleo común, el ampliado y el de cada k, entrenados solos en los mismos pliegues y comparados con el modelo completo con la regla de D64 y los márgenes del objetivo específico 3. Es la cifra que la Etapa 7 compara con la del conjunto de prueba. |
 | Los scripts y el plan | D80 | Seis scripts, del 19 al 24, que corren en bioserver5 en el orden de D69, con una pausa después del ajuste y otra después de elegir la lista: de 5 a 10 días de servidor. En la votación compiten las 30 variables y los códigos de la lista de todo el desarrollo; si la lista de una vuelta no trae un código, su importancia en esa vuelta es 0. |
 | Los insumos | D81 | El script 19 arma, sin mirar el reingreso, las listas de referencia, las candidatas y los grupos de casi iguales. Los parecidos entre familias distintas (una numérica con una categoría, un código con una numérica o con un valor de una categoría) se informan aparte y no forman grupo. Deja dos tablas, fuera de Git, y copias de las listas y los pares en sus reportes. |
+| Los insumos con todos los casos | H46 | En bioserver5, el script 19 y su prueba cumplieron todas sus comprobaciones y dejaron lo que anticipó la muestra: las mismas listas al azar, las candidatas de D80 y los mismos grupos (8, 4, 10 y 6 con hospital). El grupo de la diálisis, N18.5 con 39.95, llega al umbral por 0,00001 en `REING_30D_CDM`, y queda. |
 
 ---
 
@@ -535,7 +536,84 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 
 ---
 
+### H46 · 2026-12-04 · Los insumos de la 3.3 con todos los casos: el script 19 en bioserver5
+- **Actividad:** 3.3 (antes del paso 1 de D69, según D80)
+- **La corrida:** El script 19 (D81) y su prueba se ejecutaron en bioserver5 el 4 de diciembre de 2026, con todos los casos de desarrollo:
+
+  | Qué | Resultado |
+  |---|---|
+  | El script | Commit `ba933d3`, sin cambios sin confirmar. Tardó 2,1 minutos, de los que 24 segundos fueron para leer las tablas (3.347.652 casos y 59.214.795 pares caso–código). Python 3.14.5, numpy 2.5.3, pandas 3.0.3 y scipy 1.18.1, las versiones del entorno del servidor (D65 y D68, bitácora de la 3.2) |
+  | Sus verificaciones | Las seis bien. Los tres conteos de control del reporte valen 0 en las cuatro variables, como deben con todos los casos: ningún código del universo tiene menos de 100 casos, ningún código con 100 o más queda fuera del universo y ningún código de las listas falta en la tabla. Con la muestra del 10 % de D81 el primero no era 0 (de 4.487 a 4.583 códigos), porque la muestra tiene la décima parte de los casos |
+  | Su prueba | Las 13 comprobaciones, en 652 segundos. Al desordenar el reingreso entre los casos con dato cambiaron 761.872 respuestas, y el script dejó exactamente las mismas listas, candidatas y pares: no mira el reingreso |
+  | La copia | Los cuatro reportes, las dos salidas y las dos tablas se trajeron al portátil en un archivo comprimido con el mismo SHA-256 en el servidor y en el portátil (`f3d683c1…6134`), en `Resultados_servidor/2026-12-04_insumos_19/`, fuera de Git. Las dos tablas tienen el SHA-256 que anota el reporte |
+
+- **Las listas de referencia (D75):** Una por variable y vuelta, del tamaño de la A de esa vuelta: 3.923 filas por lista y 23.538 en total.
+
+  | Variable | Casos con dato | Universo (códigos) | Tamaño de la A en las vueltas 1 a 5 | Las más frecuentes: en común con la A | Las al azar: en común con la A | Mediana de casos de sus códigos: frecuentes / al azar |
+  |---|---|---|---|---|---|---|
+  | `REING_7D` | 3.347.652 | 7.184 | 117, 113, 109, 113 y 114 | 50 a 52 | 1 a 5 | 137.194 / 513 |
+  | `REING_7D_CDM` | 2.855.319 | 6.975 | 59, 56, 54, 53 y 56 | 7 a 9 | 0 a 1 | 249.205 / 474 |
+  | `REING_30D` | 3.275.432 | 7.116 | 423, 425, 422, 419 y 425 | 242 a 244 | 20 a 33 | 30.135 / 549 |
+  | `REING_30D_CDM` | 2.792.482 | 6.913 | 194, 197, 189, 188 y 197 | 61 a 63 | 2 a 7 | 57.153 / 542 |
+
+  En las cuatro variables, las más frecuentes parten con 99.29, 90.59, 99.21, I10 y 99.19 (en `REING_7D`, 99.29 lo tienen 2.347.251 casos). El código con menos casos de todas las listas tiene 100, el mínimo de la lista sin filtro.
+- **Las candidatas (D80):** Son las de D80: las 30 variables y los códigos de la lista A de todo el desarrollo.
+
+  | Variable | Códigos candidatos | En la lista de las cinco vueltas | Faltan en alguna vuelta | Solo en listas de vueltas (no compiten) |
+  |---|---|---|---|---|
+  | `REING_7D` | 108 | 99 | 9 | 25 |
+  | `REING_7D_CDM` | 57 | 47 | 10 | 7 |
+  | `REING_30D` | 424 | 398 | 26 | 24 |
+  | `REING_30D_CDM` | 191 | 176 | 15 | 26 |
+
+  O43.0 está en la lista de todo el desarrollo de `REING_7D_CDM` y de `REING_30D_CDM`, con 102 casos (el candidato con menos), y en ninguna lista de vuelta, porque en el entrenamiento de cada vuelta no llega a 100 (D80): su importancia será 0 en las cinco vueltas.
+- **Los grupos de casi iguales (D77):** Los mismos que en la muestra: 8, 4, 10 y 6 grupos con hospital (`REING_7D`, `REING_7D_CDM`, `REING_30D` y `REING_30D_CDM`), y uno menos sin hospital, porque desaparece el de `REGION` y `HOSPITAL`.
+
+  | Grupo | En qué variables de reingreso | Cuánto se parecen |
+  |---|---|---|
+  | Historia: `HOSP_PREVIAS`, `HOSP_PREVIAS_NO_PLANIF` y `DIAS_ULTIMA_HOSP` | Las cuatro | 0,89 a 0,90, −0,99 y −0,87 a −0,89 (Spearman) |
+  | Lugar: `REGION` y `HOSPITAL` | Las cuatro; sin hospital no existe | V = 0,94 |
+  | Servicio: `SERVICIO_INGRESO` y `SERVICIO_ALTA` | Las cuatro | V = 0,76 |
+  | Gravedad del GRD: `SEVERIDAD` y `RIESGO_MORTALIDAD` | Las cuatro | 0,73 a 0,75 (Spearman) |
+  | Diabetes con su complicación circulatoria: E11.5 con I79.2 | `REING_7D`, `REING_30D` y `REING_30D_CDM` | phi = 0,73 |
+  | Diabetes con su complicación del ojo: E11.3 con H36.0 | `REING_30D` | phi = 0,78 |
+  | Diabetes con su complicación neurológica: E11.4 con G63.2 | `REING_30D` | phi = 0,71 |
+  | Diálisis: N18.5 con 39.95 | `REING_7D`, `REING_30D` y `REING_30D_CDM` | phi = 0,70 |
+  | Desgarro en el parto y su reparación: O70.0 con 75.69 | `REING_7D` y `REING_30D` | phi = 0,84 |
+  | Parto: O80.0, Z37.0, 73.59, 75.34 y 99.24 | `REING_7D` y `REING_30D` | phi de 0,70 a 0,92 |
+
+  Los tres pares de la diabetes son pares daga y asterisco de la CIE-10: el código de la complicación (I79.2, H36.0 o G63.2) se registra junto con el de la diabetes que la causa. `REING_7D_CDM` sigue sin grupos de códigos: su lista A no trae los dos códigos de ninguno de esos pares.
+- **Los pares del borde:** D81 dejó tres pares de códigos en el borde del umbral, que la muestra no podía decidir. Con todos los casos caen al mismo lado que en ella. Como el reporte redondea a dos decimales, el phi de esos tres pares y de los otros dos más cercanos al umbral se recalculó en el portátil con los conteos exactos de las tablas completas, y coincide con `19_pares.csv`:
+
+  | Par | `REING_7D` | `REING_30D` | `REING_30D_CDM` | Forma grupo |
+  |---|---|---|---|---|
+  | N18.5 con 39.95 | 0,70068 | 0,70071 | 0,70001 | Sí, en las tres; en `REING_30D_CDM`, por 0,00001 |
+  | Z37.0 con 73.59 | 0,70260 | 0,70270 | — | Sí: une el grupo del parto |
+  | E11.4 con G63.2 | — | 0,70712 | — | Sí |
+  | 03.91 con 73.59 | 0,69585 | 0,69568 | — | No, aunque el reporte lo muestra como 0,70 |
+  | N18.5 con Z99.2 | — | — | 0,68085 | No |
+
+  Una raya indica que en esa variable los dos códigos no son candidatos.
+- **Lo que se informa aparte (D81):** Los mismos parecidos entre familias que en la muestra: `EDAD` con `ESPECIALIDAD` y con los dos servicios (eta de 0,73 a 0,77), `UCI_UTI` con `SERVICIO_INGRESO` (0,83) y, en `REING_7D` y `REING_30D`, los 7 pares de un código del parto con un valor de una categoría, como Z37.0 con la CDM 14 (0,98). Ningún código llega a 0,7 con una numérica: el más alto es I10 con `EDAD`, 0,61. En las familias que forman grupo, los pares más parecidos que no llegan son, además de los dos de la tabla anterior, `N_DIAGNOSTICOS` con `SEVERIDAD` (0,58 a 0,63) entre las numéricas y `TIPO_INGRESO` con `SERVICIO_INGRESO` (0,55 a 0,59) entre las categorías: fuera de esos dos pares de códigos, el umbral no corta ningún grupo por poco.
+- **El contraste con la muestra:** Lo que no depende de cuántos casos tiene cada código salió idéntico a la muestra del 10 % de D81, y lo que depende cambió poco:
+
+  | Qué | Con todos los casos frente a la muestra |
+  |---|---|
+  | Las cinco listas al azar | Idénticas: dependen solo del universo y de los tamaños de la A, que salen de `listas_codigos.parquet`, la misma tabla en los dos casos |
+  | Las más frecuentes | Coinciden en 3.888 de sus 3.923 filas: se ordenan por casos, y con la décima parte de los casos cambian de lugar algunos códigos de frecuencia parecida, al final de cada lista |
+  | Las candidatas | Las mismas, con sus clases y sus vueltas. Cambian sus casos y las columnas de dos categorías con un valor que la muestra no traía: OTRO de `TIPO_PROCEDENCIA` (4 casos; 18 columnas en vez de 17) y SIN DATO de `PUEBLO_ORIGINARIO` (3 casos; 3 columnas en vez de 2), los valores más raros de H36 (bitácora de la 3.2) |
+  | Los pares y los grupos | Los mismos 72 pares, y en todos el mismo veredicto (forma grupo o no). El valor que más cambió es el de E11.3 con H36.0 en `REING_30D`: 0,76 en la muestra y 0,78 con todos los casos |
+
+- **Lectura:** Con todos los casos, los insumos son los que anticipó la muestra: las listas al azar no cambian, las candidatas son las de D80 y los grupos son los mismos. Las listas de referencia son lo que pidió el profesor guía (D75): del mismo tamaño que la A en cada vuelta y elegidas sin mirar el reingreso. Las más frecuentes son códigos muy comunes, sobre todo procedimientos, y en `REING_30D` comparten con la A más de la mitad de sus códigos, porque la V de Cramér deja pasar códigos comunes (H30, bitácora de la 3.1); las al azar son códigos raros y comparten con la A lo que se espera por azar (en `REING_30D`, unos 25 de 424). En la diálisis, el phi depende también del total de casos: `REING_30D_CDM` no tiene los partos (D38, bitácora de la 2.2) y, con casi los mismos pacientes en diálisis entre menos casos, N18.5 y 39.95 quedan justo en el umbral. La regla de D77 se fijó antes de ver resultados y no se cambia: el grupo queda.
+- **Consecuencia:** Las listas de referencia, las candidatas y los grupos quedan fijos antes de entrenar, en dos tablas con su SHA-256 y en dos reportes en Git. Los usan el script 21 (las listas), el 23 (las candidatas y los grupos que se desordenan) y el 24 (la votación y el resguardo de D77). Al informar la votación se dirá si el resguardo actuó sobre el grupo de la diálisis o sobre el del parto, que une Z37.0 con 73.59 por 0,003 sobre el umbral; 03.91 queda fuera del grupo del parto por 0,004.
+- **Evidencia:** los reportes `19_insumos.md`, `19_listas_referencia.csv`, `19_pares.csv` y `pruebas_insumos.md`, copiados a `reportes/` idénticos por SHA-256 a la copia del servidor; las salidas `salida_19.txt` y `salida_pruebas_19.txt` y las dos tablas, en `Resultados_servidor/2026-12-04_insumos_19/` (`listas_referencia.parquet`, SHA-256 `14b5dc75…e4f6`, y `candidatas.parquet`, `7610ff48…6232`). El phi exacto y el contraste con la muestra salen de programas de solo lectura en la carpeta temporal, sobre las tablas completas del portátil, la copia del servidor y las tablas del ensayo de D81.
+- **Visto bueno:** La persona a cargo de la tesis aprobó pasar estos resultados a la bitácora el 5 de diciembre de 2026 («Sí, hazlo»).
+- **Completa a:** D81.
+
+---
+
 ## Pendientes
 
-- Los scripts, en el orden de D80. El 19 ya está en el proyecto (D81): falta ejecutarlo en bioserver5, con su prueba, y traer sus reportes al portátil. Sigue el 20, con su borrador probado con una muestra, su prueba independiente probada con errores puestos a propósito y el visto bueno de la persona a cargo; después, la prueba de tiempos en bioserver5 y el paso 1. Los scripts 21 a 24 se escriben mientras corre el ajuste.
+- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). Sigue el 20, con su borrador probado con una muestra, su prueba independiente probada con errores puestos a propósito y el visto bueno de la persona a cargo; después, la prueba de tiempos en bioserver5 y el paso 1. Los scripts 21 a 24 se escriben mientras corre el ajuste.
+- Al informar la votación (script 24), decir si el resguardo de D77 actuó sobre el grupo de la diálisis, que en `REING_30D_CDM` llega al umbral por 0,00001, o sobre el del parto (H46).
 - Lo que pidió el profesor guía para el informe de avance 7 y para la 4.1 está en los pendientes de la bitácora de la 3.2.
