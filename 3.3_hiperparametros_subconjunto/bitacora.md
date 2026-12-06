@@ -1,8 +1,8 @@
 # Bitácora de la actividad 3.3: hiperparámetros y extracción del subconjunto
 
-Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D81 y el hallazgo H46. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
+Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D82 y los hallazgos H46 y H47. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
 
-Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
+Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
 
 **Tipos de entrada:** `H` = hallazgo (algo que se observó en los datos),
 `D` = decisión (algo que se resolvió hacer).
@@ -29,6 +29,8 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 | Los scripts y el plan | D80 | Seis scripts, del 19 al 24, que corren en bioserver5 en el orden de D69, con una pausa después del ajuste y otra después de elegir la lista: de 5 a 10 días de servidor. En la votación compiten las 30 variables y los códigos de la lista de todo el desarrollo; si la lista de una vuelta no trae un código, su importancia en esa vuelta es 0. |
 | Los insumos | D81 | El script 19 arma, sin mirar el reingreso, las listas de referencia, las candidatas y los grupos de casi iguales. Los parecidos entre familias distintas (una numérica con una categoría, un código con una numérica o con un valor de una categoría) se informan aparte y no forman grupo. Deja dos tablas, fuera de Git, y copias de las listas y los pares en sus reportes. |
 | Los insumos con todos los casos | H46 | En bioserver5, el script 19 y su prueba cumplieron todas sus comprobaciones y dejaron lo que anticipó la muestra: las mismas listas al azar, las candidatas de D80 y los mismos grupos (8, 4, 10 y 6 con hospital). El grupo de la diálisis, N18.5 con 39.95, llega al umbral por 0,00001 en `REING_30D_CDM`, y queda. |
+| El ajuste de los hiperparámetros | D82 | El script 20 prueba las 356 combinaciones de D71 a D73 con la lista A de cada vuelta y con hospital, y elige una por variable y modelo con la AUPRC de las predicciones juntas y el error estándar de la mejor combinación. Las combinaciones salen solo de los parámetros, con un generador por modelo, y cada tabla de predicciones guarda con cuántos procesadores se hizo. |
+| La prueba del ajuste en bioserver5 | H47 | Con todos los casos, la combinación más cara de cada modelo anticipa a lo más unos 2,4 días para XGBoost y el Random Forest y 1,4 para el LASSO, que corren a la vez. En el servidor, el número de procesadores no cambió las probabilidades de XGBoost con fracciones de casos y de columnas, aunque en el portátil sí. Con una muestra, el script 20 reproduce al 17 y su prueba detecta los 16 errores puestos. |
 
 ---
 
@@ -612,8 +614,160 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 
 ---
 
+### D82 · 2026-12-06 · El script 20, el ajuste de los hiperparámetros, con precisiones de D71 a D73 y D80
+- **Actividad:** 3.3 (paso 1 de D69)
+- **Qué hace:** `scripts/20_ajuste.py` hace el paso 1 de D69. En las cuatro variables de reingreso, con la lista A de cada vuelta y con el hospital (D70), prueba las combinaciones de D71 (19 valores de C del LASSO), D72 (20 del Random Forest) y D73 (50 de XGBoost), cada una con los mismos cinco pliegues por paciente de la 3.2 (D52, bitácora de la 2.3), y elige una por variable y modelo: 89 combinaciones por variable y 356 en total. Lo que no se ajusta queda con los valores de la 3.2 (D62 y H36, bitácora de la 3.2), sin ponderar (D61).
+
+  | Parte | Cómo |
+  |---|---|
+  | Entradas | Como el script 19: comprueba el hash de las tres tablas de la 3.2 (D57, bitácora de la 3.1) y arma las matrices con las funciones del script 17 (D60), una vez por variable y modelo, con sus verificaciones en cada vuelta. Las matrices de una variable sirven para todas las combinaciones de ese modelo: solo cambian las perillas |
+  | Las medidas | Con las predicciones fuera de pliegue juntas (D63): la AUPRC como precisión promedio, el AUROC, el Brier, el intercepto y la pendiente de calibración (D43, con la regla de los 0 de D67) y los casos con probabilidad 0 (H45). Además, la AUPRC de cada vuelta, de la que sale el error estándar, y en el LASSO cuántas columnas y cuántas candidatas (variables y códigos) quedan con peso |
+  | La elección | Cuando una variable tiene guardadas todas las combinaciones de un modelo, entran las que no bajan de la mejor AUPRC menos un error estándar de la mejor. Entre ellas, el LASSO elige el C más chico (D71), y el Random Forest y XGBoost, la de pendiente más cercana a 1 (D72 y D73) |
+  | Etapas | `tiempos`, la prueba de tiempos de D80: la vuelta 1 de `REING_30D` y de `REING_7D_CDM` con la combinación más cara de cada modelo, y lo que tarda una permutación del script 23; no guarda predicciones. `ajuste`, con `--modelos XGB,RF` y `--modelos LR` en dos procesos a la vez (D80). `reporte`, que solo rehace los reportes desde las tablas guardadas |
+  | Si se corta | El mismo comando sigue con las combinaciones que faltan. Una tabla hecha con otros valores, otra lista, otra semilla, otra versión de las tablas u otro número de procesadores detiene la ejecución: hay que sacarla de la carpeta antes de seguir |
+  | Verificaciones | Las 8 del script 17 sobre las matrices y las predicciones, en cada vuelta de cada variable, y 3 propias: que las combinaciones sean las de los parámetros, distintas entre sí y dentro de sus rangos; que cada modelo se haya entrenado con los valores de su combinación, leídos de vuelta desde el modelo, y que la AUPRC y el AUROC coincidan con las funciones de scikit-learn. Una combinación se guarda solo si pasa todas |
+  | Parámetros | 16 nuevos en `reglas/parametros.csv` de la 3.3, que queda con 22: los rangos y tamaños de D71 a D73, `ajuste_errores_estandar` = 1, las dos variables de la prueba de tiempos y la carpeta de las predicciones. La lista sale de `lista_comparada` = A (D81), y los valores fijos de cada modelo, la semilla del proyecto y los procesadores se leen como en el script 17 |
+
+- **Precisiones de D71 a D73 y D80:** Puntos que esas decisiones no fijaban y que aparecieron al escribir el script:
+
+  | Punto | Cómo quedó | Por qué |
+  |---|---|---|
+  | Los nombres de las combinaciones | LR01 a LR19 (los valores de C, de menor a mayor), RF01 a RF20 y XGB01 a XGB50 | «C01» se confundiría con la lista C |
+  | El sorteo | Un generador por modelo, hecho con la semilla del proyecto y el número del modelo: [2026, 1] el Random Forest y [2026, 2] XGBoost. Cada combinación se sortea perilla por perilla, en un orden fijo. Los valores con decimales, también los de la grilla de C, quedan con 3 cifras significativas | Las combinaciones salen solo de los parámetros y son las mismas en cualquier equipo; cambiar los rangos de un modelo no mueve las del otro, y pedir más combinaciones no cambia las primeras. Con 3 cifras se escriben completas en el CSV y se leen de vuelta sin perder nada |
+  | Una combinación repetida | Se sortea de nuevo | Con [2026, 1], los sorteos 13 y 20 repetían a RF06 y a RF10: hicieron falta 22 sorteos para tener 20 distintas. Sin volver a sortear, el 40,5 % de 20.000 semillas de prueba habría tenido alguna repetida, y se entrenaría dos veces el mismo modelo |
+  | El error estándar | El de la mejor combinación: la desviación típica de sus cinco AUPRC por vuelta, dividiendo por 5 − 1, dividida por la raíz de 5 | Es la regla de un error estándar de Hastie, Tibshirani y Friedman (2009, sección 7.10) y la cuenta de `lambda.1se` de glmnet. Las vueltas comparten casos de entrenamiento, así que es la aproximación de costumbre, no una cifra exacta |
+  | Qué AUPRC decide | La de las predicciones fuera de pliegue juntas, como fija D70; el promedio de las cinco vueltas se muestra al lado | La tabla de D71 mostraba el promedio. En las 12 combinaciones de la 3.2, con todos los casos, las dos difieren de 0,01 % a 0,37 %, y en 11 de ellas menos que el error estándar |
+  | El desempate | En el Random Forest y XGBoost, si dos quedan igual de cerca de una pendiente de 1, gana la de mayor AUPRC; si ninguna de las que entran tiene pendiente, la mejor | D72 y D73 no lo decían |
+  | La combinación más cara, para la prueba de tiempos | Cada perilla en su lado caro: el LASSO con C = 1; el Random Forest con hoja 1, el triple de la raíz de columnas por pregunta y todos los casos; XGBoost con 1.500 árboles, profundidad 10, peso mínimo 1, todos los casos, todas las columnas y tasa 0,01 | Sin probarlas no se sabe cuáles tardan más: se mide la peor, y el reporte da las horas como máximo |
+  | Las tablas de predicciones | `data/processed/predicciones_3.3/ajuste/<variable>__<código>.parquet`, fuera de Git, con las tres columnas de la 3.2 (`ID_EGRESO`, `PLIEGUE` y `PROBABILIDAD`). En su información guardan los valores de la combinación, el número de procesadores, las medidas, el registro de cada vuelta, las verificaciones, el commit, la huella SHA-256 de los scripts 20 y 17 y las versiones de las bibliotecas | Se puede rehacer la elección sin volver a entrenar (D80). Son 356 tablas de unos 36 MB: unos 13 GB |
+  | Los reportes | `reportes/20_combinaciones.csv`, `20_ajuste.csv` (una fila por variable y combinación, con la elegida), `20_registro.csv` (una fila por vuelta), `20_ajuste.md` y, con la etapa de tiempos, `20_tiempos.csv`. Se rehacen desde las tablas guardadas al terminar cada variable, se escriben con otro nombre y se renombran al final, con el fin de línea de Linux | Así dos procesos pueden correr a la vez sin pisarse, nadie lee un archivo a medias y la copia del servidor queda idéntica a la de Git |
+  | Los procesadores | Cada tabla guarda con cuántos procesadores se hizo, y el script se detiene si encuentra una hecha con otro número. `procesadores` (50, en los parámetros de la 3.2) no cambia mientras dure la 3.3: la prueba y el script 23, que vuelven a entrenar las elegidas, lo leen del mismo parámetro | En el portátil, XGBoost con fracciones de casos y de columnas dio otras probabilidades con otro número de procesadores (H47) |
+
+- **Las combinaciones:** Los 19 valores de C son 0,000001; 0,00000215; 0,00000464; 0,00001; 0,0000215; 0,0000464; 0,0001; 0,000215; 0,000464; 0,001; 0,00215; 0,00464; 0,01; 0,0215; 0,0464; 0,1; 0,215; 0,464 y 1. Las 20 del Random Forest (las columnas por pregunta, como múltiplo de la raíz del número de columnas de la vuelta):
+
+  | Código | Hoja mínima | Columnas | Casos por árbol | Código | Hoja mínima | Columnas | Casos por árbol |
+  |---|---|---|---|---|---|---|---|
+  | RF01 | 30 | raíz × 2 | la mitad | RF11 | 4 | raíz × 1 | todos |
+  | RF02 | 153 | raíz × 1 | la mitad | RF12 | 15 | raíz × 2 | la mitad |
+  | RF03 | 320 | raíz × 3 | todos | RF13 | 19 | raíz × 3 | todos |
+  | RF04 | 12 | raíz × 3 | todos | RF14 | 5 | raíz × 2 | todos |
+  | RF05 | 23 | raíz × 1 | la mitad | RF15 | 440 | raíz × 2 | la mitad |
+  | RF06 | 332 | raíz × 1 | la mitad | RF16 | 50 | raíz × 1 | la mitad |
+  | RF07 | 476 | raíz × 2 | la mitad | RF17 | 1 | raíz × 1 | la mitad |
+  | RF08 | 44 | raíz × 2 | todos | RF18 | 123 | raíz × 2 | la mitad |
+  | RF09 | 174 | raíz × 3 | la mitad | RF19 | 5 | raíz × 1 | la mitad |
+  | RF10 | 3 | raíz × 1 | todos | RF20 | 159 | raíz × 1 | la mitad |
+
+  Las 50 de XGBoost van de 127 a 1.500 árboles, de tasa 0,0109 a 0,218, de profundidad 3 a 10, de peso mínimo 1,02 a 98,8, de fracción de casos 0,501 a 0,978 y de fracción de columnas 0,311 a 0,997; la primera, XGB01, tiene 544 árboles, tasa 0,0244, profundidad 3, peso mínimo 1,25 y fracciones 0,819 y 0,407. Todas están en `reportes/20_combinaciones.csv`, que se escribe antes de entrenar, y salieron idénticas en el portátil y en el servidor (H47).
+- **Ensayo con una muestra:** En el portátil, con el 2 % de los pacientes de desarrollo (50.182 pacientes y 66.993 casos) y una grilla reducida: 5 valores de C, uno por factor de 10, y RF01 a RF03 y XGB01 a XGB04, las primeras de los sorteos completos. El script 20 con los valores de la 3.2 dio las predicciones del script 17: idénticas en XGBoost y en el LASSO, y con diferencias de 5,55 × 10⁻¹⁷ en el Random Forest, por el orden en que suma los votos (H37, bitácora de la 3.2). El ajuste corrió en dos procesos a la vez, en 15,7 y 39,9 minutos, y los reportes quedaron completos con lo de los dos. En las cuatro variables se eligieron LR03, RF01 y XGB01. XGB02 a XGB04, con 656 a 1.178 árboles de profundidad 7 a 10, se sobreajustan con tan pocos casos (pendientes de 0,17 a 0,76); RF02 y RF03, con hojas de 153 y 320, quedan demasiado tímidos (pendientes de 1,22 a 1,60), y RF01, con hoja 30, deja en 0 a 7 de los 57.153 casos de `REING_7D_CDM` (la hoja 1 de la 3.2 dejaba el 16 %, H45). Con los dos C más chicos de la grilla reducida, el LASSO no deja ninguna variable en `REING_7D` ni en `REING_7D_CDM`. Son cifras de una muestra: lo que vale es la corrida con todos los casos. La versión final del script repitió este ensayo en bioserver5 (H47).
+- **La prueba:** `pruebas/verificar_20_ajuste.py` revisa por otro camino lo que dejó el script. Rehace las combinaciones, las medidas y la elección con numpy, pandas, pyarrow, scipy y scikit-learn, sin las funciones del script; para volver a entrenar usa del script solo las matrices, que son las funciones del 17 que su propia prueba ya revisó, y los modelos los arma ella. Deja `reportes/pruebas_ajuste_<modelos>.md` y termina con código 0 solo si todo se cumple.
+
+  | Parte | Qué revisa |
+  |---|---|
+  | 1. Versión y parámetros | Las tablas son la versión registrada, y los parámetros del ajuste y los fijos de la 3.2 coinciden con una segunda transcripción escrita en la prueba |
+  | 2. Combinaciones | Rehace la grilla de C y los sorteos: deben ser los de `20_combinaciones.csv` y los guardados en cada tabla |
+  | 3. Tablas | Están todas las de los modelos revisados, en las cuatro variables, y ninguna más. Su información coincide con su nombre, con el número de procesadores de los parámetros de la 3.2; se hicieron con los scripts 20 y 17 de ahora y las versiones de D65, y tienen exactamente los casos con dato, cada uno con su pliegue, con probabilidades entre 0 y 1 |
+  | 4. Medidas | Recalcula desde las predicciones la AUPRC y el AUROC, juntas y por vuelta, el error estándar, el intercepto (resolviendo su ecuación) y la pendiente (por otro método), con la regla de los 0: deben ser las de `20_ajuste.csv` y `20_registro.csv` |
+  | 5. Elección | La rehace con esas medidas y la regla de D71 a D73: deben salir la misma mejor, las mismas que entran y la misma elegida |
+  | 6. Repetición | Entrena otra vez la vuelta 1 de la elegida de cada modelo en `REING_7D`, con un modelo armado en la prueba y las respuestas del pliegue de validación desordenadas: debe dar las probabilidades guardadas. Muestra que el cálculo se repite, que se usaron los valores sorteados y que el modelo no miró lo que predice |
+  | 7. La 3.2 | XGBoost y el Random Forest armados en la prueba con los valores de la 3.2 dan, en la vuelta 1 de `REING_7D_CDM`, las predicciones de la 3.2, y el LASSO con C = 1 guardado por el script da las de la 3.2 en las cuatro variables |
+
+  Son 14 comprobaciones con `--modelos XGB,RF` y 12 con `--modelos LR`, cada grupo después de su proceso. La prueba se puso a prueba con 16 errores puestos a propósito, en bioserver5 y con la muestra (H47), y los detectó todos:
+
+  | Error puesto | Comprobaciones que fallaron |
+  |---|---|
+  | Otra combinación en `20_combinaciones.csv`, como si se hubiera sorteado con otra semilla | Las combinaciones |
+  | Un rango cambiado en los parámetros (hoja mínima de 1 a 500) | Los parámetros |
+  | Falta la tabla de una combinación | Las tablas y la elección |
+  | Una tabla de más, de una combinación que no se sorteó | Las tablas, su información y las medidas |
+  | 2.000 probabilidades cambiadas en una tabla, sin rehacer los reportes | Las medidas |
+  | Un caso de menos en una tabla | Los casos de cada tabla y la elección |
+  | El pliegue cambiado en 10 casos de una tabla | Los casos de cada tabla y la elección |
+  | Una tabla con los valores de otra combinación en su información | La información de cada tabla |
+  | La marca de elegida en otra combinación | La elección |
+  | La AUPRC de una combinación 1 % más alta en `20_ajuste.csv` | Las medidas |
+  | El AUROC de una vuelta 0,001 más alto en `20_registro.csv` | Las medidas |
+  | Fuga: la vuelta 1 de XGBoost en `REING_7D` entrenada también con su pliegue de validación, con las medidas y los reportes rehechos y coherentes | La repetición de XGBoost |
+  | El script arma las matrices sin el hospital | La huella del script, la repetición de XGBoost y la 3.2 con XGBoost |
+  | El script usa en cada vuelta la lista de todo el desarrollo (`PLIEGUE` 0) | La huella del script y la repetición del LASSO |
+  | El LASSO con C = 1 guardado con las predicciones de otro C | Las medidas, la elección y el LASSO con C = 1 |
+  | Una tabla que dice haberse hecho con 8 procesadores | La información de cada tabla |
+
+  El más importante es la fuga: con las medidas y los reportes rehechos, todo cuadra por dentro, y solo la repetición con las respuestas desordenadas puede verla.
+- **Visto bueno:** La persona a cargo de la tesis lo aprobó el 6 de diciembre de 2026 («Sí, por favor, hazlo»), después de la prueba en bioserver5.
+- **Precisa a:** D71, D72 y D73, en cómo se sortean, se miden y se eligen las combinaciones, y D80, en lo que deja el script 20 y en la prueba de tiempos.
+- **Resultados:** H47.
+- **Evidencia:** el borrador, probado en la carpeta temporal con la muestra del 2 %, y la prueba en bioserver5 (H47). El script, sus parámetros y su prueba se copiaron al proyecto idénticos por SHA-256 a los que corrieron en el servidor (`780e1136…f1be`, `96f4ac44…e8fd` y `6407d73a…f3dd`).
+- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+
+---
+
+### H47 · 2026-12-05 · La prueba del script 20 en bioserver5: tiempos, número de procesadores y comprobaciones
+- **Actividad:** 3.3 (antes del paso 1 de D69, según D80)
+- **La corrida:** Desde el 5 de diciembre de 2026, por pedido de la persona a cargo, las pruebas pesadas no se hacen en su portátil sino en el servidor. El script 20 (D82) se probó en bioserver5 ese día, de 17:38 a 19:05, con un kit armado en el portátil:
+
+  | Qué | Resultado |
+  |---|---|
+  | El kit | El script 20, su prueba y sus parámetros, idénticos por SHA-256 a los que después se copiaron al proyecto, y los programas que comparan con lo que dio el portátil. Corrió en una carpeta aparte, `~/Tesis_Javiera/prueba_20`, y del clon del proyecto solo leyó los scripts 17 y 18, sus parámetros y las tres tablas. Con todos los casos, la prueba de tiempos y la de los procesadores; con la muestra del 2 % de los pacientes de D82, sorteada igual que en el portátil, lo demás |
+  | Los pasos | Los diez terminaron bien (código 0): la prueba de tiempos, 40,1 minutos; los procesadores, 7,1; el script 20 con los valores de la 3.2 frente al 17, 23,6; el ajuste con la grilla reducida de D82, 3,4 (XGBoost y el Random Forest) y 13,7 (el LASSO, a la vez); las dos pruebas, 0,1 cada una, y los errores puestos, 1,5 |
+  | La copia | Las salidas y los reportes se trajeron al portátil en un archivo comprimido con el mismo SHA-256 en el servidor y en el portátil (`9714eb2b…43fa`), en `Resultados_servidor/2026-12-05_prueba_20/`, fuera de Git |
+
+- **La prueba de tiempos, con todos los casos:** La vuelta 1 de `REING_30D` y de `REING_7D_CDM`, con la lista A, el hospital y la combinación más cara de cada modelo (D82); XGBoost y el Random Forest con 50 procesadores y el LASSO con uno:
+
+  | Modelo | Variable | Casos de entrenamiento | Columnas | Minutos | Memoria (GB) | Pasadas del LASSO |
+  |---|---|---|---|---|---|---|
+  | XGBoost | `REING_30D` | 2.620.256 | 870 | 1,4 | 11,1 | — |
+  | XGBoost | `REING_7D_CDM` | 2.284.061 | 506 | 0,7 | 11,1 | — |
+  | Random Forest | `REING_30D` | 2.620.256 | 870 | 22,3 | 19,8 | — |
+  | Random Forest | `REING_7D_CDM` | 2.284.061 | 506 | 6,8 | 19,8 | — |
+  | LASSO | `REING_30D` | 2.620.256 | 870 | 1,0 | 19,8 | 15, llegó a la solución |
+  | LASSO | `REING_7D_CDM` | 2.284.061 | 506 | 6,6 | 19,8 | 24, llegó a la solución |
+
+  La memoria es el máximo del proceso hasta ese momento, como en H37 (bitácora de la 3.2): la del LASSO repite la del Random Forest, que corrió antes. Desordenar las 72 columnas del hospital y predecir tardó 1,3 segundos con XGBoost, 1,4 con el Random Forest y 0,4 con el LASSO. Con esas cifras, el reporte estima:
+
+  | Modelo | Combinaciones | Horas como máximo, todas como la más cara | Horas como máximo, según las perillas sorteadas | Horas de las permutaciones del script 23 |
+  |---|---|---|---|---|
+  | XGBoost | 50 | 20,6 | 6,3 | 16,2 |
+  | Random Forest | 20 | 123,1 | 51,3 | 17,5 |
+  | LASSO | 19 | 32,7 | — | 5,0 |
+
+  Las dos variables que no se midieron, `REING_7D` y `REING_30D_CDM`, cuentan como la más lenta de las medidas. La segunda cifra escala el tiempo con las perillas que lo mueven casi en proporción (en el Random Forest, las columnas por pregunta y los casos por árbol; en XGBoost, los árboles y las fracciones de casos y de columnas) y deja las demás en su lado caro, como la hoja 1 del Random Forest. Las permutaciones son las 44.900 por modelo del script 23: las 1.796 candidatas con y sin hospital del script 19 (H46), por 5 repeticiones y 5 vueltas.
+- **El número de procesadores:** En el portátil, con la muestra del 2 % y la vuelta 1 de `REING_7D_CDM` (11.223 casos de validación), se entrenó varias veces una misma combinación cambiando solo el número de procesadores. En el servidor se repitió con todos los casos (571.258 casos de validación, con 7.210 reingresos) y las mismas dos combinaciones: XGBoost con 300 árboles, tasa 0,05, profundidad 6, peso mínimo 5 y el 70 % de los casos y el 50 % de las columnas en cada árbol, y el Random Forest con hoja 20, el doble de la raíz de columnas por pregunta y la mitad de los casos. La tabla da la mayor diferencia entre las probabilidades de un mismo caso:
+
+  | Equipo | Modelo | Con cuántos procesadores, frente a cuántos | Mayor diferencia | Casos que cambian |
+  |---|---|---|---|---|
+  | Portátil | XGBoost | 8 frente a 8, repetido | 0 | — |
+  | Portátil | XGBoost | 1 frente a 8 | 0,069 | — |
+  | Portátil | XGBoost | 3 frente a 8 | 0,095 | — |
+  | Portátil | Random Forest | 1 frente a 8 | 2,78 × 10⁻¹⁷ | — |
+  | Servidor | XGBoost | 50 frente a 50, repetido | 0 | 0 de 571.258 |
+  | Servidor | XGBoost | 40 frente a 50 | 0 | 0 |
+  | Servidor | XGBoost | 1 frente a 50 | 0 | 0 |
+  | Servidor | Random Forest | 40 frente a 50 | 1,39 × 10⁻¹⁶ | 226.918, ninguno en más de 0,001 |
+
+  En el servidor, XGBoost dio la misma AUPRC (0,064250) y el mismo AUROC (0,766517) con los cuatro números, y tardó de 9,1 a 9,4 segundos con 40 o 50 procesadores y 60,0 con uno; el Random Forest dio 0,062425 y 0,759326 con 50 y con 40, en 139,6 y 167,8 segundos.
+- **Las comprobaciones con la muestra:**
+
+  | Qué | Resultado |
+  |---|---|
+  | La muestra y las combinaciones | Idénticas a las del portátil: 50.182 pacientes, 66.993 casos y 1.181.647 pares caso–código, con los mismos SHA-256, y las 89 combinaciones de cada variable y las 12 de la grilla reducida, sorteadas igual con numpy 2.5.3 que con la 2.4.6 del portátil |
+  | El script 20 con los valores de la 3.2 frente al 17 | En las cinco vueltas, las mismas probabilidades en XGBoost y el LASSO de `REING_7D_CDM` y en el LASSO de las otras tres variables; en el Random Forest, diferencias de 8,33 × 10⁻¹⁷. Las verificaciones de los dos scripts, bien |
+  | El ajuste con la grilla reducida | Las 48 combinaciones guardadas y las 11 verificaciones del reporte, bien. El LASSO (20 combinaciones) y el Random Forest (12) dieron la misma AUPRC y la misma pendiente que en el portátil, a seis cifras. XGBoost (16) dio otras, con la AUPRC hasta 0,0033 distinta: el portátil usó 8 procesadores, y ahí XGBoost con fracciones de casos y de columnas cambia con el número de procesadores. Las elegidas, las mismas: LR03, RF01 y XGB01 en las cuatro variables |
+  | La prueba independiente | Las 14 comprobaciones con `--modelos XGB,RF` y las 12 con `--modelos LR`. Al repetir la vuelta 1 con 568 respuestas de validación desordenadas, XGB01 y LR03 dieron las mismas probabilidades, y RF01, diferencias de 5,6 × 10⁻¹⁷. Con los valores de la 3.2, XGBoost dio las predicciones de la 3.2 sin diferencias y el Random Forest, con 2,8 × 10⁻¹⁷; el LASSO con C = 1 dio las de la 3.2 en las cuatro variables, sin diferencias |
+  | Los errores puestos | Detectó los 16 de D82, en 1,5 minutos. La prueba sin cambios pasó antes y después, y cada archivo cambiado se repuso con el mismo SHA-256 |
+
+- **Lectura:** Los tiempos caben en lo que estimó D80. La sesión de XGBoost y el Random Forest tardaría, como máximo según las perillas sorteadas, unas 58 horas (6,3 más 51,3, unos 2,4 días), y la del LASSO, que corre al mismo tiempo, a lo más 32,7: el ajuste entero, unos 2,4 días, dentro de los 1,5 a 3 de D80. El que pesa es el Random Forest: con hoja 1 y el triple de columnas por pregunta, una vuelta de `REING_30D` tardó 22,3 minutos. Son máximos en las perillas, no en las vueltas ni en la carga del servidor: en la 3.2, con C = 1, la regresión logística de `REING_7D_CDM` tardó 669 segundos en la vuelta 1 y 1.469 en la vuelta 2, y en esta prueba la vuelta 1 tardó 396. A cambio, los valores de C más chicos tardan mucho menos que C = 1, y la mitad de las hojas sorteadas del Random Forest pasa de 30 (en el ensayo de D72, la hoja 50 tardaba la mitad que la hoja 1). La memoria no limita: a lo más unos 20 GB por proceso, de los 1.007 GB del servidor. En cuanto a los procesadores, en el servidor y con todos los casos, su número no cambió las probabilidades de XGBoost con fracciones de casos y de columnas: con 50, 40 y 1 dio exactamente lo mismo, y lo que dijo H37 sigue valiendo ahí. En el portátil sí cambiaron, y no se separó por qué: puede ser la muestra chica, Windows o cómo reparte XGBoost el trabajo entre los procesadores. Como no se sabe, el resguardo de D82 se mantiene: no cuesta nada y protege al script 23 y a la 4.1, que deben repetir las predicciones de las elegidas. El script 20 está listo para la corrida oficial: sortea en el servidor las mismas combinaciones que en el portátil, con los valores de la 3.2 reproduce al 17, se repite a sí mismo sin mirar lo que predice y su prueba detecta los 16 errores puestos.
+- **Consecuencia:** La corrida oficial del paso 1 (D80) se hace en el clon del proyecto: la prueba de tiempos otra vez (unos 40 minutos, para que el reporte que queda en Git la traiga con su commit); el ajuste en dos procesos a la vez, `--modelos XGB,RF` con 50 procesadores y `--modelos LR` con uno; el reporte, y la prueba de cada grupo de modelos. `procesadores` queda en 50 hasta que termine la 3.3. Cuando termine el ajuste viene la pausa de D80: los valores elegidos se anotan en un hallazgo nuevo y, con el visto bueno de la persona a cargo, en `reglas/parametros.csv`.
+- **Evidencia:** `salidas/resumen.txt` y las demás salidas y reportes de la prueba, en `Resultados_servidor/2026-12-05_prueba_20/`; los tiempos de la regresión logística de la 3.2, en `reportes/17_registro.csv` de la copia del 26 de noviembre de 2026; la medición de los procesadores en el portátil, con un programa de solo lectura en la carpeta temporal.
+- **Visto bueno:** La persona a cargo de la tesis aprobó pasar estos resultados a la bitácora el 6 de diciembre de 2026 («Sí, por favor, hazlo»).
+- **Precisa a:** H37 (bitácora de la 3.2), en XGBoost con fracciones de casos o de columnas.
+- **Completa a:** D82.
+
+---
+
 ## Pendientes
 
-- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). Sigue el 20, con su borrador probado con una muestra, su prueba independiente probada con errores puestos a propósito y el visto bueno de la persona a cargo; después, la prueba de tiempos en bioserver5 y el paso 1. Los scripts 21 a 24 se escriben mientras corre el ajuste.
+- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 está en el proyecto (D82), probado en bioserver5 (H47); sigue su corrida oficial, el paso 1: la prueba de tiempos en el clon del proyecto, el ajuste en dos procesos a la vez, el reporte y su prueba. Después, la pausa de D80: los valores elegidos, en un hallazgo nuevo y en `reglas/parametros.csv`, y los reportes del 20 copiados al proyecto. Los scripts 21 a 24 se escriben mientras corre el ajuste.
+- `procesadores` (50, en los parámetros de la 3.2) no cambia hasta que termine la 3.3 (D82 y H47).
 - Al informar la votación (script 24), decir si el resguardo de D77 actuó sobre el grupo de la diálisis, que en `REING_30D_CDM` llega al umbral por 0,00001, o sobre el del parto (H46).
 - Lo que pidió el profesor guía para el informe de avance 7 y para la 4.1 está en los pendientes de la bitácora de la 3.2.

@@ -1,7 +1,23 @@
 parametro;valor;descripcion
-lista_comparada;A;Script 19: la lista que el paso 2 compara con las listas de referencia. En cada variable y vuelta, cada lista de referencia tiene tantos códigos como esta lista en esa vuelta (D75)
+lista_comparada;A;Scripts 19 y 20: la lista con que se ajustan los hiperparámetros (D70) y que el paso 2 compara con las listas de referencia. En cada variable y vuelta, cada lista de referencia tiene tantos códigos como esta lista en esa vuelta (D75)
 lista_elegida;A;Scripts 19, 23 y 24: la lista de códigos dentro de la cual se extrae el subconjunto (D69): la A, mientras el paso 2 no diga otra cosa (D64). Compiten sus códigos de todo el desarrollo, los de PLIEGUE = 0 (D80)
 lista_universo;SIN_FILTRO;Script 19: de dónde salen los códigos de las listas de referencia: la lista sin filtro de todo el desarrollo, los códigos con al menos 100 casos con dato en la variable (D53 y D75)
 listas_azar;5;Script 19: cuántas listas al azar (D75). La lista r sale de un sorteo con la semilla [semilla del proyecto, r]
 umbral_casi_iguales;0,7;Script 19: parecido mínimo, en valor absoluto, para que dos candidatas vayan en el mismo grupo: la correlación de rangos de Spearman entre las numéricas y las sí/no, la V de Cramér entre las categorías y phi entre los códigos (D77)
 carpeta_insumos;data/processed/insumos_3.3;Script 19: carpeta de las listas de referencia y de las candidatas, dentro de la carpeta Codigo y fuera de Git (D80)
+ajuste_lr_C;0,000001|1;Script 20: el menor y el mayor valor de C de la grilla del LASSO (D71). C es el inverso del precio por unidad de peso: mientras más chico, más pesos quedan en 0
+ajuste_lr_valores_por_factor_10;3;Script 20: cuántos valores de C hay por cada factor de 10, en escala logarítmica: de 0,000001 a 1 son 19 valores (D71), redondeados a 3 cifras significativas
+ajuste_rf_combinaciones;20;Script 20: cuántas combinaciones del Random Forest se sortean (D72), con el generador [semilla del proyecto, 1]. Una combinación repetida se sortea de nuevo
+ajuste_rf_min_samples_leaf;1|1000|LOG;Script 20: tamaño mínimo de hoja del Random Forest, de 1 a 1.000 casos, en escala logarítmica y redondeado al entero (D72)
+ajuste_rf_multiplicador_raiz;1|2|3;Script 20: columnas que mira cada pregunta del Random Forest, como múltiplo de la raíz del número de columnas de la vuelta (su parte entera): la raíz, el doble o el triple (D72 y D74)
+ajuste_rf_max_samples;TODOS|0,5;Script 20: con cuántos casos se arma cada árbol del Random Forest, sorteados con reemplazo: todos los de entrenamiento o la mitad (D72)
+ajuste_xgb_combinaciones;50;Script 20: cuántas combinaciones de XGBoost se sortean (D73), con el generador [semilla del proyecto, 2]. Una combinación repetida se sortea de nuevo
+ajuste_xgb_n_estimators;100|1500|LINEAL;Script 20: número de árboles de XGBoost, un entero de 100 a 1.500 (D73)
+ajuste_xgb_learning_rate;0,01|0,3|LOG;Script 20: tasa de aprendizaje de XGBoost, en escala logarítmica (D73). Los valores reales sorteados se redondean a 3 cifras significativas
+ajuste_xgb_max_depth;3|10|LINEAL;Script 20: profundidad máxima de los árboles de XGBoost, un entero de 3 a 10 (D73)
+ajuste_xgb_min_child_weight;1|100|LOG;Script 20: peso mínimo por hoja de XGBoost, en escala logarítmica (D73)
+ajuste_xgb_subsample;0,5|1|LINEAL;Script 20: fracción de los casos que ve cada árbol de XGBoost (D73)
+ajuste_xgb_colsample_bytree;0,3|1|LINEAL;Script 20: fracción de las columnas que ve cada árbol de XGBoost (D73)
+ajuste_errores_estandar;1;Script 20: la regla de elección. Entran las combinaciones cuya AUPRC no baja de la mejor menos este número de errores estándar de la mejor (la desviación típica de su AUPRC en las cinco vueltas dividida por la raíz de 5); entre ellas, el LASSO elige el C más chico (D71), y el Random Forest y XGBoost, la de pendiente de calibración más cercana a 1 (D72 y D73)
+variables_tiempos_ajuste;REING_30D|REING_7D_CDM;Script 20, etapa tiempos: las variables cuya vuelta 1 se mide con la combinación más cara de cada modelo; en la primera se mide además lo que tarda una permutación (D80)
+carpeta_predicciones_ajuste;data/processed/predicciones_3.3/ajuste;Script 20: carpeta de las predicciones fuera de pliegue del ajuste, una tabla por variable y combinación, dentro de la carpeta Codigo y fuera de Git (D80)
