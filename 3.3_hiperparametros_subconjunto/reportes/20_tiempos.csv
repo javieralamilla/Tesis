@@ -1,0 +1,7 @@
+﻿fecha;modelo;valores;variable;pliegue;casos_entrenamiento;reingresos_entrenamiento;casos_validacion;columnas;codigos;segundos;memoria_gb;procesadores;iteraciones;llego_a_la_solucion;columnas_permutadas;segundos_permutacion;permutaciones_script_23;commit;cambios_sin_confirmar;version_tablas
+2026-12-06 16:27;XGB;"1.500 árboles; tasa 0,01; profundidad 10; peso mínimo 1; casos 1; columnas 1";REING_30D;1;2620256;154519;655176;870;423;54,3;11,0;50;;;72;0,9;44900;3328783;NO;1
+2026-12-06 16:28;XGB;"1.500 árboles; tasa 0,01; profundidad 10; peso mínimo 1; casos 1; columnas 1";REING_7D_CDM;1;2284061;28931;571258;506;59;40,6;11,0;50;;;;;;3328783;NO;1
+2026-12-06 16:50;RF;"hoja mínima 1; columnas por pregunta: raíz × 3; casos por árbol: todos";REING_30D;1;2620256;154519;655176;870;423;1310,2;19,9;50;;;72;1,4;44900;3328783;NO;1
+2026-12-06 16:57;RF;"hoja mínima 1; columnas por pregunta: raíz × 3; casos por árbol: todos";REING_7D_CDM;1;2284061;28931;571258;506;59;402,1;19,9;50;;;;;;3328783;NO;1
+2026-12-06 16:58;LR;C = 1;REING_30D;1;2620256;154519;655176;870;423;58,6;19,9;1;15;SI;72;0,4;44900;3328783;NO;1
+2026-12-06 17:05;LR;C = 1;REING_7D_CDM;1;2284061;28931;571258;506;59;390,5;19,9;1;24;SI;;;;3328783;NO;1
