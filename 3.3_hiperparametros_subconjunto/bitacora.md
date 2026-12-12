@@ -1,8 +1,8 @@
 # Bitácora de la actividad 3.3: hiperparámetros y extracción del subconjunto
 
-Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D83 y los hallazgos H46 a H48. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
+Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D84 y los hallazgos H46 a H48. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
 
-Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
+Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). D84, del 12 de diciembre, describe el cuarto, el 22, que calcula con los mismos remuestreos por paciente de la 3.2 las métricas y los veredictos de los pasos 2 y 4, con las precisiones de D64, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
 
 **Tipos de entrada:** `H` = hallazgo (algo que se observó en los datos),
 `D` = decisión (algo que se resolvió hacer).
@@ -33,6 +33,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 | La prueba del ajuste en bioserver5 | H47 | Con todos los casos, la combinación más cara de cada modelo anticipa a lo más unos 2,4 días para XGBoost y el Random Forest y 1,4 para el LASSO, que corren a la vez. En el servidor, el número de procesadores no cambió las probabilidades de XGBoost con fracciones de casos y de columnas, aunque en el portátil sí. Con una muestra, el script 20 reproduce al 17 y su prueba detecta los 16 errores puestos. |
 | El entrenamiento con los valores elegidos | D83 | El script 21 entrena, con la combinación elegida de cada variable y modelo, la lista sin filtro, las de referencia y una sin códigos (paso 2) y los subconjuntos de la votación (paso 4); la A no se vuelve a entrenar. El LASSO entrena todas sus vueltas a la vez, cada una en su propio proceso, y da lo mismo que uno tras otro. Probado en bioserver5 con una muestra: reproduce al script 20 y su prueba detecta los 16 errores puestos. |
 | Las combinaciones elegidas | H48 | Con todos los casos, el ajuste eligió XGB20 y XGB21 en XGBoost; RF12, RF13 y RF04 en el Random Forest, y C = 0,00464 y 0,00215 en el LASSO. XGBoost y el Random Forest suben su AUPRC de 3,6 % a 14,6 % sobre la 3.2, con pendientes de 0,97 a 1,04, y los casos con probabilidad 0 del Random Forest casi desaparecen; el LASSO queda igual, con menos columnas. Quedan en `reglas/parametros.csv`. |
+| Las métricas y los veredictos | D84 | El script 22 calcula, con los mismos 1.000 remuestreos por paciente de la 3.2, las métricas de la A ajustada, de las listas del paso 2 y de los subconjuntos, y da los veredictos: la A frente a la sin filtro (D64), el aporte del filtro en cada variable y modelo (D75) y cada subconjunto frente al modelo completo (D79). Calcula solo lo que falta. Probado en bioserver5 con una muestra: cumple todas sus verificaciones y su prueba detecta los 16 errores puestos. |
 
 ---
 
@@ -945,9 +946,93 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 
 ---
 
+### D84 · 2026-12-12 · El script 22, las métricas y los veredictos de la 3.3, con precisiones de D64, D75, D79 y D80
+- **Actividad:** 3.3 (pasos 2 y 4 de D69)
+- **Qué hace:** `scripts/22_metricas.py` lee las predicciones fuera de pliegue de los scripts 20 y 21 (y, cuando exista, del 23) y calcula, con los mismos 1.000 remuestreos por paciente de la 3.2 (D63, bitácora de la 3.2), las métricas de cada tabla y los veredictos de los pasos 2 y 4: la A frente a la lista sin filtro (D64), la condición del profesor guía (D75) y cada subconjunto frente al modelo completo (D79). No entrena nada.
+
+  | Parte | Cómo |
+  |---|---|
+  | Entradas | La combinación elegida de cada variable y modelo del script 20 (12 tablas: la A con hospital, el modelo completo), las 96 tablas de la etapa `listas` del 21, las de la etapa `subconjuntos` y las de la A sin hospital del 23, cuando existan. Si en las carpetas del 21 o del 23 hay una tabla que no corresponde, se detiene antes de calcular |
+  | Métricas | Las funciones del script 18: la AUPRC como precisión promedio, el AUROC, el Brier, la prevalencia, el intercepto con el logit como offset y la pendiente, en general y por año del alta (D41, D43, D56 y D67), sin remuestreo y en cada uno de los 1.000. El intervalo va del percentil 2,5 al 97,5 |
+  | Comparaciones | De a pares, remuestreo por remuestreo. La caída se divide siempre por el valor desde el que se cae (D67): la AUPRC, en proporción, y el AUROC, en puntos. Cada una lleva su intervalo, su veredicto, una lectura aparte y la caída en cada una de las cinco vueltas, sin intervalo |
+  | Salidas | Una tabla de métricas por cada tabla de predicciones, con el mismo nombre, en `data/processed/metricas_3.3/<origen>/` (fuera de Git), con el valor sin remuestreo y los 1.000. En Git, `reportes/22_metricas.csv`, `22_comparaciones.csv` y `22_metricas.md` |
+  | Si se corta, o si hay tablas nuevas | El mismo comando calcula solo lo que falta: una tabla de métricas sirve si salió de las mismas predicciones, de los mismos scripts 22 y 18 y de los mismos parámetros. Hasta 50 tablas a la vez, una por procesador |
+  | Verificaciones | Seis: la información de cada tabla (la elegida, la lista o el subconjunto, la semilla, la versión y los procesadores, H47); los casos, cada uno con su pliegue; las áreas y el Brier frente a scikit-learn; que la calibración llegue a la solución en todos los remuestreos; que los remuestreos sean los de la 3.2, y que cada comparación junte los mismos casos. Una tabla que no pasa no se guarda, y el script lo dice. Es lo que haría con un LASSO sin ninguna variable: predice lo mismo para todos y su pendiente no existe. En las 108 tablas del paso 2 no pasa (el LASSO usa entre 25 y 3.170 candidatas, en promedio de las cinco vueltas) |
+  | Parámetros | 2 nuevos en `reglas/parametros.csv` de la 3.3, que queda con 41: `carpeta_metricas_33` y `carpeta_predicciones_sin_hospital`. Los remuestreos, la confianza, la regla de los 0 y los márgenes son los de la 3.2 |
+
+- **Precisiones de D64, D75, D79 y D80:** Puntos que esas decisiones no fijaban:
+
+  | Punto | Cómo quedó | Por qué |
+  |---|---|---|
+  | Qué tablas del 20 se miden | Solo las 12 elegidas, no las 356 | Las otras ya cumplieron su papel, que era elegir |
+  | Los mismos remuestreos | La huella de la lista de pacientes y la del primer remuestreo deben ser las de las tablas de métricas de la 3.2 | Así las cifras de la 3.3 se pueden comparar con las de la 3.2 |
+  | Los nombres de los veredictos de D75 | «La A la supera», «La A no la supera» y «No se puede afirmar». Si una referencia fuera mejor que la A más allá del margen, «La A pierde frente a ella (D64)» | Es la regla de D64 al revés, dicha con palabras que no se confunden con «pierde» y «no pierde» |
+  | El aporte del filtro | Se da por variable y modelo (demostrado, o reducir la dimensión), sin una regla que junte los 12 | D75 no fijó cómo juntarlos, y una regla escrita después de ver los resultados no valdría |
+  | La lista sin códigos | Lleva su veredicto con la nota «solo informa» | D75: es un ancla; no la pidió el profesor guía |
+  | La lectura | Aparte del veredicto, dice si el intervalo de la caída de la AUPRC queda entero sobre 0, entero bajo 0 o lo cruza, con el optimismo de D70 al lado | D75 pide informar la diferencia pareada. Una diferencia puede ser real y más chica que el margen |
+  | La A ajustada frente a la A de la 3.2 | Se informa la mejora, de a pares y con los mismos remuestreos, sin veredicto | H48 la daba sin parear |
+  | Los subconjuntos | Se llaman K10 (el estable de D78), K15, K20, K25, K30, NUCLEO y AMPLIADO | El script 24 tiene que escribir estos nombres |
+  | La A sin hospital | El script 23 la dejará en `predicciones_3.3/sin_hospital/<variable>__<modelo>.parquet`, con la combinación elegida y `hospital` = SIN en su información. El 22 la compara con la A con hospital y pone al lado la caída de la 3.2 (H44) | D71 a D73: sin hospital, los mismos valores |
+  | Los decimales del AUROC | Las caídas del AUROC van con 4 decimales | Con 3, una caída de 0,0203 no se distingue del margen de 0,02 |
+  | Las palabras | «Remuestreos por paciente», la unidad en los encabezados («% relativo», «puntos») y «penalización L1» | Lo pidió el profesor guía en la revisión de la 3.2 |
+
+- **La prueba:** `pruebas/verificar_22_metricas.py` revisa por otro camino lo que dejó el script, sin usar sus funciones. Deja `reportes/pruebas_metricas.md` y termina con código 0 solo si todo se cumple.
+
+  | Parte | Qué revisa |
+  |---|---|
+  | 1. Versión y parámetros | Las tablas son la versión registrada; los parámetros coinciden con una segunda transcripción, y las elegidas son las que marcó el script 20 |
+  | 2. Tablas | Hay una tabla de métricas por cada tabla de predicciones y ninguna de más; cada tabla de predicciones dice lo que debe decir, y cada tabla de métricas se hizo con esas predicciones y con los scripts de ahora |
+  | 3. Remuestreos | La lista de pacientes y el primer remuestreo, rehechos con la receta de D63, son los de todas las tablas de la 3.3 y de la 3.2 |
+  | 4. Sin remuestreo | Las áreas, el Brier y la prevalencia, con scikit-learn; los casos, los reingresos y los casos con 0, recontados; el intercepto y la pendiente, en general y por año, con scipy |
+  | 5. Con remuestreo | El primer y el último remuestreo de cada tabla, rehechos desde cero; en una tabla de cada modelo, también la calibración de cada año |
+  | 6. CSV de métricas | Cada valor e intervalo, recalculado |
+  | 7. Comparaciones | Están todas las posibles, y sus valores, intervalos, veredictos, lecturas y caídas por vuelta son los recalculados con las reglas de D64, D75 y D79 escritas otra vez en la prueba |
+
+  Son 19 comprobaciones. La prueba se puso a prueba con 16 errores puestos a propósito, en bioserver5 y con la muestra, y detectó todos; en cada uno falló la comprobación que debía fallar:
+
+  | Error puesto | Comprobación que debía fallar |
+  |---|---|
+  | La caída dividida por la lista que cae, y no por el valor desde el que se cae | Los valores de las comparaciones |
+  | El veredicto de D75, al revés | Los veredictos |
+  | Un subconjunto comparado con el modelo completo de otro modelo | Los valores de las comparaciones |
+  | Una elegida de los parámetros que no es la que marcó el script 20 | Las elegidas |
+  | Los remuestreos de una tabla con otra semilla, sin anotarlo | El primer y el último remuestreo |
+  | Los intervalos con los percentiles 5 y 95 | El CSV de métricas |
+  | Una tabla de predicciones con un caso de menos | Los casos de cada tabla |
+  | 2.000 probabilidades cambiadas después de calcular las métricas | Las huellas |
+  | Una tabla de métricas de la 3.2 con otros remuestreos | Los remuestreos |
+  | Falta una fila en `22_comparaciones.csv` | Las filas de las comparaciones |
+  | El aporte del filtro de un modelo, cambiado | Los veredictos |
+  | Las lecturas, al revés | Los veredictos y las lecturas |
+  | El intercepto de 2021 de una tabla, cambiado en 0,01 | La calibración |
+  | El margen del AUROC en 0,03 | Los parámetros |
+  | Falta la tabla de métricas de una lista | Las tablas de métricas |
+  | Una tabla de la A sin hospital que dice tenerlo | La información de cada tabla |
+
+- **La prueba en bioserver5:** Como los scripts 20 y 21, el 22 se probó en el servidor con un kit armado en el portátil, en una carpeta aparte, `~/Tesis_Javiera/prueba_22`, que del clon del proyecto solo leyó los scripts 17 a 21, los parámetros de la 2.3, la 3.1 y la 3.2, el CSV de comparaciones de la 3.2 y las tres tablas con su registro de versión. Con la muestra del 2 % de los pacientes de D82 y la grilla reducida del script 20 armó la A de la 3.2, las 96 listas, siete subconjuntos inventados por variable y la A sin hospital, y corrió el 22 dos veces, su prueba y los errores puestos. Corrió el 12 de diciembre de 2026, de 19:05 a 19:49, y sus 17 pasos terminaron con código 0:
+
+  | Qué | Resultado |
+  |---|---|
+  | La muestra y las elegidas | 50.182 pacientes, 66.993 casos y 1.181.647 pares caso–código, como en H47 y D83. El script 20 eligió LR03, RF01 y XGB01 en las cuatro variables, como en H47 y D83 |
+  | El script 22 | Las 204 tablas de métricas (12 de la A, 96 de las listas, 84 de los subconjuntos y 12 sin hospital) y las 6 verificaciones del reporte, bien, en 2,4 minutos, con 50 a la vez: de 25,6 a 33,5 segundos por tabla |
+  | La segunda corrida | 0 tablas por calcular, y los dos CSV idénticos a los de la primera |
+  | La prueba | Las 19 comprobaciones, en 18 segundos |
+  | Los errores puestos | Detectó los 16, en 6,4 minutos. La prueba sin cambios pasó antes y después |
+
+  En la muestra, la A no pierde frente a la sin filtro en ninguna de las doce, y en las doce el aporte sale «reducir la dimensión», sin superar a ninguna de las seis referencias. En el LASSO la A queda incluso sobre la sin filtro, con entre 9,4 % y 15,2 % más de AUPRC, al revés que con todos los casos, donde la sin filtro tiene la AUPRC más alta en las doce (`reportes/21_resultados.csv`). Lo más probable es que 50.182 pacientes no alcancen para aprender miles de códigos, mientras que la lista A viene calculada con todos. Son cifras de una muestra del 2 % y de la grilla reducida: muestran que el programa hace lo que dice, no lo que va a salir.
+
+  El aporte «demostrado» no salió en la muestra. Para no depender de una rama sin probar, las reglas del script se revisaron en el portátil con seis casos de números inventados: dan todos los veredictos, también ese, cuando la A supera a las seis referencias por la AUPRC o solo por el AUROC.
+- **Lo que falta:** La corrida oficial del paso 2, con las 108 tablas de todos los casos y con su prueba. Por lo que tardó la muestra, cada tabla tomaría unos 24 minutos, con 50 a la vez; en la 3.2, el script 18 tardó de 22 a 62 minutos por etapa (H41, bitácora de la 3.2). Se estima de 1 a 3 horas.
+- **Visto bueno:** La persona a cargo de la tesis aprobó los ocho puntos del diseño y pidió escribir el script el 12 de diciembre de 2026 («Sí, escríbelo»), y aprobó crearlo en el proyecto ese mismo día («sí»), después de la prueba en bioserver5.
+- **Precisa a:** D64 (bitácora de la 3.2), en cómo se informa; D75, en los nombres de los veredictos y en el aporte del filtro; D79, en los nombres de los subconjuntos, y D80, en lo que leen y dejan los scripts 22 y 23.
+- **Evidencia:** el borrador, con comprobaciones livianas en el portátil y datos inventados, y la prueba en bioserver5, cuyo resumen (`salidas/resumen.txt` en `~/Tesis_Javiera/prueba_22/`) pegó la persona a cargo el 12 de diciembre de 2026. El script, sus parámetros y su prueba se copiaron al proyecto idénticos por SHA-256 a los del kit (`66ae079a…e6ea`, `2b410b0c…a081` y `b2f08d25…dfc0`).
+- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+
+---
+
 ## Pendientes
 
-- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 está en el proyecto (D83), probado en bioserver5; ahora corre su etapa `listas`, con su prueba. Los scripts 22 a 24 se escriben mientras tanto.
+- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 (D83) corrió su etapa `listas` del 10 al 12 de diciembre, con su prueba: sus reportes están en el proyecto, y lo que dejó se anota junto con los veredictos del 22. El 22 está en el proyecto (D84), probado en bioserver5; sigue su corrida oficial del paso 2, con su prueba. Si la A pierde frente a la sin filtro en alguna variable y modelo, se lleva al profesor guía antes del paso 3 (D64 y D80). Faltan los scripts 23 y 24.
 - `procesadores` (50, en los parámetros de la 3.2) no cambia hasta que termine la 3.3 (D82 y H47).
 - Al informar la votación (script 24), decir si el resguardo de D77 actuó sobre el grupo de la diálisis, que en `REING_30D_CDM` llega al umbral por 0,00001, o sobre el del parto (H46).
 - Lo que pidió el profesor guía para el informe de avance 7 y para la 4.1 está en los pendientes de la bitácora de la 3.2.
