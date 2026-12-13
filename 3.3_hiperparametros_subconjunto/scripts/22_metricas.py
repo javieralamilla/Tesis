@@ -517,7 +517,7 @@ def escribir_reporte(par, version, git, huellas, res, filas, aporte, verificacio
         lin += ["Veredictos: " + "; ".join(f"{x.lower()}, {n}" for x, n in conteo.items()) + ".", ""]
         lin += lista_casos([(k[1], k[2], "") for k, d in d64 if d[CAIDA_PRC]["veredicto"] == "Pierde"],
                            "La A pierde, y se lleva al profesor guía antes de seguir (D64 y D80)",
-                           "La A no pierde en ninguna: no hay que llevar nada al profesor guía antes del paso 3 (D64).")
+                           "Ningún veredicto es «Pierde»: no hay que llevar nada al profesor guía antes del paso 3 (D64).")
     else:
         lin += ["Faltan las predicciones de la lista sin filtro.", ""]
 
@@ -568,7 +568,7 @@ def escribir_reporte(par, version, git, huellas, res, filas, aporte, verificacio
                                "Pendiente", "Casos en 0", "Veredicto", "Lectura", "En las vueltas (% relativo)"], cuerpo), ""]
         lin += lista_casos([(k[1], k[2], "") for k, d in d79 if k[3] == ESTABLE and d[CAIDA_PRC]["veredicto"] == "Pierde"],
                            "El subconjunto estable pierde, y se lleva al profesor guía antes de la 4.1 (D79)",
-                           "El subconjunto estable no pierde en ninguna variable y modelo.")
+                           "Ningún veredicto del subconjunto estable es «Pierde» (D79).")
     else:
         lin += ["Todavía no hay predicciones de subconjuntos: los deja el script 21 después de la votación (script 24).", ""]
 
