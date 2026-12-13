@@ -1,8 +1,8 @@
 # Bitácora de la actividad 3.3: hiperparámetros y extracción del subconjunto
 
-Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D84 y los hallazgos H46 a H48. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
+Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D84 y los hallazgos H46 a H49. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
 
-Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). D84, del 12 de diciembre, describe el cuarto, el 22, que calcula con los mismos remuestreos por paciente de la 3.2 las métricas y los veredictos de los pasos 2 y 4, con las precisiones de D64, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
+Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). D84, del 12 de diciembre, describe el cuarto, el 22, que calcula con los mismos remuestreos por paciente de la 3.2 las métricas y los veredictos de los pasos 2 y 4, con las precisiones de D64, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H49, del mismo día, recoge el paso 2 con todos los casos: la corrida de los scripts 21 y 22 y los veredictos con que se cierra la elección de la lista. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
 
 **Tipos de entrada:** `H` = hallazgo (algo que se observó en los datos),
 `D` = decisión (algo que se resolvió hacer).
@@ -34,6 +34,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 | El entrenamiento con los valores elegidos | D83 | El script 21 entrena, con la combinación elegida de cada variable y modelo, la lista sin filtro, las de referencia y una sin códigos (paso 2) y los subconjuntos de la votación (paso 4); la A no se vuelve a entrenar. El LASSO entrena todas sus vueltas a la vez, cada una en su propio proceso, y da lo mismo que uno tras otro. Probado en bioserver5 con una muestra: reproduce al script 20 y su prueba detecta los 16 errores puestos. |
 | Las combinaciones elegidas | H48 | Con todos los casos, el ajuste eligió XGB20 y XGB21 en XGBoost; RF12, RF13 y RF04 en el Random Forest, y C = 0,00464 y 0,00215 en el LASSO. XGBoost y el Random Forest suben su AUPRC de 3,6 % a 14,6 % sobre la 3.2, con pendientes de 0,97 a 1,04, y los casos con probabilidad 0 del Random Forest casi desaparecen; el LASSO queda igual, con menos columnas. Quedan en `reglas/parametros.csv`. |
 | Las métricas y los veredictos | D84 | El script 22 calcula, con los mismos 1.000 remuestreos por paciente de la 3.2, las métricas de la A ajustada, de las listas del paso 2 y de los subconjuntos, y da los veredictos: la A frente a la sin filtro (D64), el aporte del filtro en cada variable y modelo (D75) y cada subconjunto frente al modelo completo (D79). Calcula solo lo que falta. Probado en bioserver5 con una muestra: cumple todas sus verificaciones y su prueba detecta los 16 errores puestos. |
+| La elección de la lista, con todos los casos | H49 | Con los modelos ajustados, la lista A no pierde frente a la sin filtro en once de las doce comparaciones; en el LASSO de `REING_7D_CDM` no se puede afirmar, porque sus dos caídas están pegadas a los márgenes (9,7 % de AUPRC y 0,0203 de AUROC). Frente a las más frecuentes y a las cinco al azar, la A queda por encima en las 72 comparaciones, pero por menos que el margen: el aporte del filtro es reducir la dimensión. La A queda elegida para el paso 3. |
 
 ---
 
@@ -1030,9 +1031,109 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 
 ---
 
+### H49 · 2026-12-12 · El paso 2 con todos los casos: la lista A frente a la sin filtro y a las listas de referencia, con los modelos ajustados
+- **Actividad:** 3.3 (paso 2 de D69 y segunda pausa de D80; responde a la decisión 1 y al punto 6 de la revisión del profesor guía del 28 de noviembre de 2026)
+- **La corrida:** Los scripts 21, en su etapa `listas` (D83), y 22 (D84), cada uno con su prueba, corrieron en bioserver5, en el clon del proyecto, dentro de tmux y sin cambios sin confirmar:
+
+  | Paso | Cuándo | Resultado |
+  |---|---|---|
+  | El script 21, etapa `listas`, con el commit `5fabb43` | Del 10 de diciembre a las 19:44 al 12 a las 06:00 | Bien, en 2.055,8 minutos (34,3 horas): las 96 combinaciones, con sus 480 vueltas, y las 12 verificaciones del reporte |
+  | Su prueba | 12 de diciembre, de 06:00 a 06:46 | Las 18 comprobaciones, sin fallas, en 2.754 segundos |
+  | El script 22, con el commit `7a39f48` | 12 de diciembre, de 20:20 a 21:51 | Bien, en 91,1 minutos: las 108 tablas de métricas (las 12 de la A y las 96 de las listas) y las 6 verificaciones del reporte |
+  | Su prueba | 12 de diciembre, de 21:51 a 21:52 | Las 19 comprobaciones, sin fallas, en 54 segundos |
+
+  El registro del 21 no tiene avisos, y las 160 vueltas del LASSO llegaron a la solución, con 18 a 38 pasadas. De las 34,3 horas, XGBoost tomó 4,8, el LASSO 3,4 (con hasta 40 ajustes a la vez) y el Random Forest 26,1. Las 216 comparaciones del 22 (108 pares, en AUPRC y en AUROC) se rehicieron en el portátil desde las tablas de los remuestreos, sin usar el script: los mismos valores, intervalos y veredictos.
+- **La A frente a la lista sin filtro (D64):** Cuánto cae la A desde la sin filtro, con los mismos 1.000 remuestreos por paciente. Los márgenes del objetivo específico 3 son 10 % de AUPRC y 0,02 de AUROC:
+
+  | Variable | Modelo | AUPRC de la A | AUPRC de la sin filtro | Caída de la AUPRC (% relativo) | Caída del AUROC (puntos) | Veredicto |
+  |---|---|---|---|---|---|---|
+  | `REING_7D` | XGBoost | 0,0748 | 0,0769 | 2,7 % (2,0 % a 3,4 %) | +0,0037 (+0,0031 a +0,0042) | No pierde |
+  | `REING_7D` | Random Forest | 0,0714 | 0,0716 | 0,3 % (−0,5 % a 1,1 %) | +0,0064 (+0,0055 a +0,0072) | No pierde |
+  | `REING_7D` | LASSO | 0,0583 | 0,0619 | 5,9 % (5,1 % a 6,6 %) | +0,0148 (+0,0139 a +0,0157) | No pierde |
+  | `REING_7D_CDM` | XGBoost | 0,0683 | 0,0723 | 5,5 % (4,3 % a 6,8 %) | +0,0046 (+0,0037 a +0,0053) | No pierde |
+  | `REING_7D_CDM` | Random Forest | 0,0650 | 0,0661 | 1,7 % (0,5 % a 2,7 %) | +0,0111 (+0,0099 a +0,0124) | No pierde |
+  | `REING_7D_CDM` | LASSO | 0,0485 | 0,0537 | 9,7 % (8,4 % a 11,0 %) | +0,0203 (+0,0192 a +0,0214) | No se puede afirmar |
+  | `REING_30D` | XGBoost | 0,1910 | 0,1931 | 1,1 % (0,8 % a 1,3 %) | +0,0023 (+0,0021 a +0,0026) | No pierde |
+  | `REING_30D` | Random Forest | 0,1846 | 0,1856 | 0,6 % (0,3 % a 0,8 %) | +0,0032 (+0,0029 a +0,0035) | No pierde |
+  | `REING_30D` | LASSO | 0,1687 | 0,1732 | 2,6 % (2,4 % a 2,8 %) | +0,0084 (+0,0081 a +0,0087) | No pierde |
+  | `REING_30D_CDM` | XGBoost | 0,1471 | 0,1496 | 1,7 % (1,1 % a 2,2 %) | +0,0035 (+0,0030 a +0,0039) | No pierde |
+  | `REING_30D_CDM` | Random Forest | 0,1407 | 0,1421 | 0,9 % (0,5 % a 1,4 %) | +0,0051 (+0,0046 a +0,0057) | No pierde |
+  | `REING_30D_CDM` | LASSO | 0,1217 | 0,1276 | 4,6 % (4,2 % a 5,0 %) | +0,0141 (+0,0136 a +0,0146) | No pierde |
+
+  Son once «no pierde» y un «no se puede afirmar»; ningún «pierde».
+- **El LASSO de la variable a 7 días con la misma CDM:** Es el único caso dudoso. Las dos caídas están pegadas a su margen: 9,7 % de AUPRC y 0,0203 de AUROC. De los 1.000 remuestreos, en 764 la A pasa al menos un margen (334 el de la AUPRC, 703 el del AUROC y 273 los dos), y en 236, ninguno. La regla de D64 pide que pase entero el intervalo de alguna de las dos caídas, y no pasa; pero el resultado está más cerca de «pierde» que de «no pierde», y así hay que informarlo. Además, los valores de los modelos se eligieron con la A, lo que la favorece un poco (D74).
+
+  | Qué | Con la A | Con la sin filtro |
+  |---|---|---|
+  | Códigos en la lista | 53 a 59, según la vuelta | 6.975 |
+  | Candidatas con peso en el LASSO, promedio de las vueltas | 77 | 1.673 |
+  | AUPRC ajustada | 0,0485 | 0,0537 |
+  | AUPRC en la 3.2, con C = 1 (H40, bitácora de la 3.2) | 0,0486 | Cerca de 0,049 (la A caía 0,7 %) |
+
+  El ajuste del C mejoró a la sin filtro y dejó igual a la A (H48). Lo más probable es que, con C = 1, los miles de códigos raros metieran ruido, y que la penalización más fuerte deje los útiles, que juntos suman información que los códigos de la A no tienen. Los árboles caen menos en esa variable (5,5 % XGBoost y 1,7 % el Random Forest), seguramente porque recuperan parte de esa información combinando otras variables. El LASSO es también el modelo que menos predice ahí: XGBoost con la A llega a 0,0683.
+- **La condición del profesor guía (D75):** Cuánto cae la AUPRC de cada lista de referencia desde la A. Las de las cinco listas al azar van de la menor a la mayor; la lista sin códigos solo informa:
+
+  | Variable | Modelo | Las más frecuentes (% relativo) | Las cinco al azar (% relativo) | Sin códigos (% relativo) | Veredicto de las seis |
+  |---|---|---|---|---|---|
+  | `REING_7D` | XGBoost | 1,7 % (1,0 % a 2,5 %) | 3,2 a 4,4 % | 4,4 % (3,7 % a 5,2 %) | La A no las supera |
+  | `REING_7D` | Random Forest | 2,8 % (2,1 % a 3,4 %) | 3,3 a 4,4 % | 4,4 % (3,7 % a 5,0 %) | La A no las supera |
+  | `REING_7D` | LASSO | 2,8 % (2,2 % a 3,4 %) | 4,0 a 5,0 % | 5,1 % (4,5 % a 5,7 %) | La A no las supera |
+  | `REING_7D_CDM` | XGBoost | 3,6 % (2,3 % a 4,8 %) | 5,5 a 6,3 % | 6,0 % (4,9 % a 7,3 %) | La A no las supera |
+  | `REING_7D_CDM` | Random Forest | 3,9 % (2,6 % a 5,1 %) | 5,7 a 6,7 % | 6,9 % (5,6 % a 8,0 %) | La A no las supera |
+  | `REING_7D_CDM` | LASSO | 9,6 % (8,2 % a 10,9 %) | 9,9 a 11,1 % | 11,1 % (9,8 % a 12,5 %) | No se puede afirmar |
+  | `REING_30D` | XGBoost | 0,4 % (0,1 % a 0,6 %) | 2,8 a 3,2 % | 3,5 % (3,2 % a 3,9 %) | La A no las supera |
+  | `REING_30D` | Random Forest | 0,6 % (0,4 % a 0,8 %) | 2,7 a 3,1 % | 3,5 % (3,3 % a 3,8 %) | La A no las supera |
+  | `REING_30D` | LASSO | 1,3 % (1,0 % a 1,5 %) | 4,2 a 5,0 % | 5,6 % (5,3 % a 6,0 %) | La A no las supera |
+  | `REING_30D_CDM` | XGBoost | 2,4 % (1,8 % a 3,1 %) | 5,1 a 5,5 % | 5,8 % (5,2 % a 6,5 %) | La A no las supera |
+  | `REING_30D_CDM` | Random Forest | 2,9 % (2,5 % a 3,4 %) | 5,0 a 5,7 % | 5,9 % (5,4 % a 6,4 %) | La A no las supera |
+  | `REING_30D_CDM` | LASSO | 5,4 % (4,8 % a 6,0 %) | 8,6 a 9,0 % | 9,3 % (8,7 % a 10,0 %) | La A no las supera |
+
+  La A no supera a ninguna por más que el margen, así que el aporte del filtro es «reducir la dimensión» en las doce. Pero sí queda por encima de todas: en las 72 comparaciones, el intervalo de la caída de la AUPRC está entero sobre cero, y la A gana en las cinco vueltas de cada una (360 de 360), que es lo que pidió mirar el profesor guía («en cada variable y pliegue»). Solo en una la ventaja es del tamaño del optimismo de haber elegido los valores con la A (D70): XGBoost en `REING_30D` frente a las más frecuentes, 0,4 % (0,1 % a 0,6 %), con un optimismo de hasta 0,2 %. En AUROC la A es mejor en 68 de las 72; con XGBoost, las más frecuentes quedan 0,0005 por encima en `REING_7D` y en `REING_30D`, y en `REING_7D_CDM` no se distinguen en los dos modelos de árboles.
+- **Dónde está la ventaja de la A:** Frente a las más frecuentes, es mayor donde las dos listas se parecen menos (H46), en los tres modelos:
+
+  | Variable | Códigos que comparten la A y las más frecuentes | Caída de la AUPRC de las más frecuentes desde la A (% relativo) |
+  |---|---|---|
+  | `REING_30D` | 242 a 244 de unos 423 (57 %) | 0,4 a 1,3 % |
+  | `REING_7D` | 50 a 52 de unos 113 (45 %) | 1,7 a 2,8 % |
+  | `REING_30D_CDM` | 61 a 63 de unos 193 (32 %) | 2,4 a 5,4 % |
+  | `REING_7D_CDM` | 7 a 9 de unos 56 (14 %) | 3,6 a 9,6 % |
+
+  Los códigos suman poco sobre las 30 variables: sin ninguno, la AUPRC cae de 3,5 % a 11,1 % desde la A. Las listas al azar casi no agregan nada: quitarles todos los códigos baja la AUPRC a lo más 1,5 %; a la de las más frecuentes, de 1,7 % a 4,4 %.
+- **La calibración con cada lista:** Con las más frecuentes, las al azar y la sin códigos, la pendiente queda entre 0,95 y 1,04, como con la A (0,97 a 1,04). Con la sin filtro, los árboles dan probabilidades más tímidas (una pendiente sobre 1, D72): de 1,05 a 1,09 en XGBoost y de 1,12 a 1,20 en el Random Forest; lo más probable es que se deba a que sus valores se eligieron con la A (D74). El LASSO queda entre 1,00 y 1,06.
+- **La A ajustada frente a la A de la 3.2:** La mejora de la AUPRC (% relativo), ahora de a pares y con su intervalo; H48 la daba sin parear:
+
+  | Variable | XGBoost | Random Forest | LASSO |
+  |---|---|---|---|
+  | `REING_7D` | 10,3 % (9,2 % a 11,4 %) | 11,7 % (10,5 % a 13,0 %) | 0,2 % (0,0 % a 0,5 %) |
+  | `REING_7D_CDM` | 14,6 % (12,6 % a 16,7 %) | 13,8 % (11,8 % a 15,8 %) | −0,1 % (−0,7 % a 0,5 %) |
+  | `REING_30D` | 5,4 % (5,0 % a 5,8 %) | 3,6 % (3,2 % a 4,0 %) | 0,0 % (−0,1 % a 0,1 %) |
+  | `REING_30D_CDM` | 8,2 % (7,5 % a 9,0 %) | 5,6 % (5,0 % a 6,2 %) | −0,3 % (−0,5 % a −0,1 %) |
+
+  En AUROC, XGBoost sube de 0,0084 a 0,0105 puntos, el Random Forest de 0,0096 a 0,0272, y el LASSO baja de 0,0002 a 0,0011. El optimismo de elegir con los mismos pliegues es de 1,2 % a lo más (D70): no explica lo que ganan los árboles. El LASSO queda prácticamente igual; en `REING_30D_CDM` pierde 0,3 %, que es el costo de la regla de un error estándar: prefiere una penalización más fuerte que la de la mejor AUPRC (D71).
+- **La calibración por año del alta (D56):** La pendiente de cada año, en la 3.2 (H42, bitácora de la 3.2) y con los modelos ajustados:
+
+  | Modelo | 7 días, en la 3.2 | 7 días, ajustados | 30 días, en la 3.2 | 30 días, ajustados |
+  |---|---|---|---|---|
+  | XGBoost | 0,94 a 0,99 | 1,01 a 1,07 | 0,98 a 1,04 | 1,00 a 1,03 |
+  | Random Forest | 0,59 a 0,66 | 0,93 a 1,07 | 0,85 a 0,91 | 1,01 a 1,06 |
+  | LASSO | 0,94 a 1,03 | 0,99 a 1,10 | 0,96 a 1,05 | 0,99 a 1,12 |
+
+  El ajuste corrigió las predicciones demasiado extremas del Random Forest en los seis años. El intercepto va de −0,08 a +0,06, con el patrón de H42: los tres modelos se quedan cortos en 2019, se pasan en 2021 y casi siempre en 2022, y en 2024 quedan levemente cortos. La mayor distancia entre la tasa predicha y la observada es de 0,28 puntos (Random Forest, `REING_30D`, 2019: 5,42 % frente a 5,70 %). La 4.1 lo mira con la validación temporal y el ajuste del intercepto que pidió el profesor guía.
+- **Lectura:** El filtro baja de unos 7.000 códigos a entre 57 y 424 con una caída menor que el margen en once de doce; en la otra, no se puede descartar que deje fuera información útil para el LASSO. Esa reducción tiene un costo real, que con los valores por defecto casi no se veía (H40): la caída está entera sobre cero en once de los doce intervalos de la AUPRC y en los doce del AUROC, y en el LASSO llega de 2,6 % a 9,7 %. Y el filtro elige mejor que una regla simple en todas las comparaciones, pero por menos que el margen: el profesor guía ya había advertido que, con uno de 10 %, ninguna comparación puede separar listas tan parecidas. Por la regla fijada antes de ver los resultados (D75), su aporte se presenta como reducir la dimensión, que para el profesor guía «también es un resultado».
+- **Una precisión del reporte:** La frase automática de la sección 2 de `22_metricas.md`, «La A no pierde en ninguna», quiere decir que ningún veredicto es «pierde»: uno de los doce es «no se puede afirmar», como dice su tabla. Se corrige en el script 22 la próxima vez que corra, después del 23, porque cambiar el script obliga a recalcular las 108 tablas (una hora y media de servidor).
+- **Consecuencia:** Se cierra la elección de la lista, el paso 2 de D69: queda la A, y `lista_elegida` sigue igual en los parámetros. Como ningún veredicto es «pierde», no hay que llevar nada al profesor guía antes del paso 3 (D64 y D80). El informe de avance 7 debe decir el caso del LASSO tal cual, con sus 764 de 1.000 remuestreos, y presentar el aporte del filtro como reducción de la dimensión, con la ventaja chica pero constante sobre las listas de referencia. Sigue el paso 3, la extracción del subconjunto, con los scripts 23 y 24. Los cuatro reportes del 22 quedan en `reportes/`; antes del siguiente `git pull` en el servidor, sus copias de allá se mueven a `reportes_respaldo/3.3/`.
+- **Evidencia:** los reportes `21_entrenamiento.md`, `21_registro.csv`, `21_resultados.csv`, `pruebas_entrenamiento_listas.md`, `22_metricas.md`, `22_metricas.csv`, `22_comparaciones.csv` y `pruebas_metricas.md`, copiados a `reportes/` idénticos por SHA-256 a los de las copias del servidor (`Resultados_servidor/2026-12-12_listas_21/` y `Resultados_servidor/2026-12-12_metricas_22/`, fuera de Git); las 108 tablas con los 1.000 remuestreos, en la segunda. El conteo de remuestreos del LASSO, las vueltas y el recálculo salen de esas tablas, con programas de solo lectura en la carpeta temporal.
+- **Visto bueno:** La persona a cargo de la tesis aprobó pasar estos resultados a la bitácora el 13 de diciembre de 2026 («Sí, pásala»).
+- **Completa a:** D64 (bitácora de la 3.2), D75, D83 y D84.
+- **Precisa a:** H48, en cuánto mejoró la A con el ajuste.
+
+---
+
 ## Pendientes
 
-- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 (D83) corrió su etapa `listas` del 10 al 12 de diciembre, con su prueba: sus reportes están en el proyecto, y lo que dejó se anota junto con los veredictos del 22. El 22 está en el proyecto (D84), probado en bioserver5; sigue su corrida oficial del paso 2, con su prueba. Si la A pierde frente a la sin filtro en alguna variable y modelo, se lleva al profesor guía antes del paso 3 (D64 y D80). Faltan los scripts 23 y 24.
+- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 (D83) corrió su etapa `listas` del 10 al 12 de diciembre, con su prueba, y el 22 (D84), el paso 2 el 12 de diciembre, con la suya: los reportes de los dos están en el proyecto, y la elección de la lista quedó cerrada (H49). Faltan los scripts 23 y 24, que extraen el subconjunto (paso 3).
 - `procesadores` (50, en los parámetros de la 3.2) no cambia hasta que termine la 3.3 (D82 y H47).
+- En el script 22, corregir la frase automática «La A no pierde en ninguna», y la equivalente de los subconjuntos, para que digan que ningún veredicto es «pierde» (H49). Se hace antes de volver a correrlo, después del 23: cambiar el script obliga a recalcular las 108 tablas.
+- En el informe de avance 7, contar el caso del LASSO de `REING_7D_CDM` y presentar el aporte del filtro como reducción de la dimensión (H49).
 - Al informar la votación (script 24), decir si el resguardo de D77 actuó sobre el grupo de la diálisis, que en `REING_30D_CDM` llega al umbral por 0,00001, o sobre el del parto (H46).
 - Lo que pidió el profesor guía para el informe de avance 7 y para la 4.1 está en los pendientes de la bitácora de la 3.2.
