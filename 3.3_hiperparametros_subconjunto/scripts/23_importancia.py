@@ -14,7 +14,9 @@ de nuevo y mira cuánto cae la AUPRC. Cuanto más cae, más usaba el modelo esa 
      candidata en la tabla del script 19 con hospital, así que el desorden es el mismo en los tres modelos y con y sin
      hospital. Un grupo lleva 1000 más el menor número de sus miembros, y todos los códigos juntos, el 2000.
   4. El atajo. Solo se vuelve a predecir a los casos que cambian: a los demás el modelo les daría lo mismo. En cada vuelta
-     se comprueba, con tres desórdenes, que da lo mismo que predecir a todos.
+     se comprueba, con tres desórdenes, que da lo mismo que predecir a todos. Para eso el Random Forest suma sus árboles
+     siempre en el mismo orden: scikit-learn los suma en el orden en que terminan, y un caso predicho aparte podía quedar
+     separado en el último decimal de otro con las mismas variables, lo que movía la AUPRC (H50).
   5. La caída. La de la AUPRC, como proporción de la del pliegue sin desordenar, y la del AUROC, en puntos. La importancia
      es el promedio de las 25 caídas (5 repeticiones en 5 vueltas); al lado van su error estándar entre vueltas y en
      cuántas vueltas es positiva. No elige nada: la votación la hace el script 24 (D78).
@@ -266,6 +268,29 @@ def valores_bien(modelo, c: dict, par: dict, columnas: int, s20) -> bool:
 
 
 # ------------------------------------------------------------------ 4. desordenar y medir
+def probabilidad(modelo, X: sp.csr_matrix, procesadores: int) -> np.ndarray:
+    """La probabilidad de reingreso de cada caso. El Random Forest suma sus árboles siempre en el mismo orden, con los casos
+    repartidos entre los procesadores (H50): predict_proba de scikit-learn los suma en el orden en que terminan, que cambia
+    de una llamada a otra. Así un caso da exactamente lo mismo, se prediga junto con todos o aparte. XGBoost y el LASSO dan
+    siempre lo mismo: se predicen como siempre."""
+    if not hasattr(modelo, "estimators_"):
+        return modelo.predict_proba(X)[:, 1]
+    if X.shape[0] == 0:
+        return np.zeros(0)
+    X = modelo._validate_X_predict(X)  # lo que hace predict_proba antes de recorrer los árboles
+    cortes = np.linspace(0, X.shape[0], min(procesadores, X.shape[0]) + 1).astype(int)
+
+    def trozo(a: int, b: int) -> np.ndarray:
+        Xi, suma = X[a:b], np.zeros(b - a)
+        for arbol in modelo.estimators_:
+            suma += arbol.predict_proba(Xi, check_input=False)[:, 1]
+        return suma
+
+    with ThreadPoolExecutor(max_workers=procesadores) as hilos:
+        partes = list(hilos.map(trozo, cortes[:-1], cortes[1:]))
+    return np.concatenate(partes) / len(modelo.estimators_)
+
+
 def medir(y: np.ndarray, p: np.ndarray, s18) -> tuple[float, float]:
     """La AUPRC (precisión promedio) y el AUROC, con la función del script 18."""
     orden = np.argsort(-p, kind="mergesort")
@@ -332,7 +357,7 @@ def medir_vuelta(modelo, vt: dict, y: np.ndarray, unidades: list[dict], par: dic
     Xc = X.tocsc()
     n = X.shape[0]
     donde = ubicar_columnas(vt["candidata"])
-    ref = modelo.predict_proba(X)[:, 1]
+    ref = probabilidad(modelo, X, par["procesadores"])
     ap, auc = medir(y, ref, s18)
     verif = {"presentes": comprobar_columnas(unidades, donde, k), "atajo": True, "intactas": True, "sin_peso": True,
              "sklearn": abs(ap - average_precision_score(y, ref)) < 1e-9 and abs(auc - roc_auc_score(y, ref)) < 1e-9}
@@ -368,7 +393,7 @@ def medir_vuelta(modelo, vt: dict, y: np.ndarray, unidades: list[dict], par: dic
             ds = list(hilos.map(lambda a: desordenar(X, a[0], k, a[1], par["semilla"]),
                                 [(u, r) for u in tanda for r in range(1, repeticiones + 1)]))
             cortes = np.cumsum([0] + [len(d["filas"]) for d in ds])
-            p = modelo.predict_proba(sp.vstack([d["X"] for d in ds], format="csr"))[:, 1] if cortes[-1] else np.array([])
+            p = probabilidad(modelo, sp.vstack([d["X"] for d in ds], format="csr"), par["procesadores"]) if cortes[-1] else np.array([])
             predichos += int(cortes[-1])
             nuevas = list(hilos.map(una, ds, [p[a:b] for a, b in zip(cortes[:-1], cortes[1:])]))
             filas += nuevas
