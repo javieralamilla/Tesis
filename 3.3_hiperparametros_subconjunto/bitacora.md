@@ -1,8 +1,8 @@
 # Bitácora de la actividad 3.3: hiperparámetros y extracción del subconjunto
 
-Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D86 y los hallazgos H46 a H50. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
+Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D86 y los hallazgos H46 a H52. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
 
-Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). D84, del 12 de diciembre, describe el cuarto, el 22, que calcula con los mismos remuestreos por paciente de la 3.2 las métricas y los veredictos de los pasos 2 y 4, con las precisiones de D64, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H49, del mismo día, recoge el paso 2 con todos los casos: la corrida de los scripts 21 y 22 y los veredictos con que se cierra la elección de la lista. D85, del 13 de diciembre, describe el quinto script, el 23, que mide cuánto pesa cada candidata en cada modelo elegido, con y sin hospital (paso 3), con las precisiones de D76, D77 y D80 que aparecieron al escribirlo y su prueba en el servidor. H50, del 16 de diciembre, recoge su primera corrida con todos los casos: su prueba falló porque el atajo rompía empates del Random Forest, y el 23 se corrigió para sumar los árboles en un orden fijo y se corre otra vez. D86, del mismo día, describe el sexto script, el 24, que cuenta los votos de los tres modelos y deja los subconjuntos del paso 4, con las precisiones de D77, D78 y D80 que aparecieron al escribirlo y su prueba en el servidor. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
+Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). D84, del 12 de diciembre, describe el cuarto, el 22, que calcula con los mismos remuestreos por paciente de la 3.2 las métricas y los veredictos de los pasos 2 y 4, con las precisiones de D64, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H49, del mismo día, recoge el paso 2 con todos los casos: la corrida de los scripts 21 y 22 y los veredictos con que se cierra la elección de la lista. D85, del 13 de diciembre, describe el quinto script, el 23, que mide cuánto pesa cada candidata en cada modelo elegido, con y sin hospital (paso 3), con las precisiones de D76, D77 y D80 que aparecieron al escribirlo y su prueba en el servidor. H50, del 16 de diciembre, recoge su primera corrida con todos los casos: su prueba falló porque el atajo rompía empates del Random Forest, y el 23 se corrigió para sumar los árboles en un orden fijo y se corre otra vez. D86, del mismo día, describe el sexto script, el 24, que cuenta los votos de los tres modelos y deja los subconjuntos del paso 4, con las precisiones de D77, D78 y D80 que aparecieron al escribirlo y su prueba en el servidor. H51, del 17 de diciembre, recoge la segunda corrida del 23, que repite a la primera salvo el ruido que H50 explicó, cuánto pesa cada candidata en cada modelo y la A sin hospital; H52, del mismo día, recoge la votación con todos los casos: el subconjunto estable de cada definición, el núcleo común y los subconjuntos del paso 4. Responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
 
 **Tipos de entrada:** `H` = hallazgo (algo que se observó en los datos),
 `D` = decisión (algo que se resolvió hacer).
@@ -38,6 +38,8 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 | La importancia de cada candidata | D85 | El script 23 entrena otra vez las doce combinaciones elegidas, con y sin hospital, y desordena en el pliegue de validación cada candidata, cada grupo de casi iguales y todos los códigos juntos, con el mismo desorden en los tres modelos. La importancia es el promedio de 25 caídas de la AUPRC. No elige nada: deja las importancias para la votación (script 24) y las predicciones sin hospital para el 22. Probado en bioserver5 con una muestra, y con todos los casos en una vuelta. |
 | La primera corrida del script 23 | H50 | La prueba del script 23 falló en dos caídas del Random Forest, por 5 a 8 × 10⁻⁵: el atajo juntaba dos llamadas al bosque, que suma sus árboles en un orden que cambia de una llamada a otra, y eso rompía empates. Alcanzaba para cambiar algunos subconjuntos de la votación. El 23 ahora suma los árboles en un orden fijo y se corre otra vez; redondear las probabilidades se descartó porque cambiaba la AUPRC. |
 | El script de la votación | D86 | El script 24 cuenta los votos de los tres modelos con las importancias del script 23: cada candidata queda elegida con el menor k en que junta dos votos. El resguardo de D77 suma sin quitarle el lugar a nadie, y si un grupo junta dos votos repartidos entre sus miembros, entra el que estaba más cerca. Deja los subconjuntos de cada k, el núcleo y el ampliado para el paso 4, e informa el acuerdo entre los modelos, por vuelta y con y sin hospital. Probado en bioserver5. |
+| La importancia con todos los casos | H51 | La segunda corrida del script 23 repite a la primera: XGBoost y el LASSO dan exactamente lo mismo, y el bosque cambia a lo más 4,5 × 10⁻⁵ en la importancia, sin mover ningún puesto entre los 31 primeros. La historia de hospitalizaciones, desordenada entera, es lo que más pesa en los tres modelos y las cuatro definiciones (de 19 % a 30 % de la AUPRC); los códigos, todos juntos, de 13 % a 26 %, pero ninguno pesa mucho solo. Sin hospital, la A pierde de 0,6 % a 2,2 % de AUPRC, como en la 3.2 (H44). |
+| Los subconjuntos, con todos los casos | H52 | Las cuatro definiciones comparten las mismas diez variables estables, que son el núcleo común: CDM, HOSP_PREVIAS_NO_PLANIF, ESPECIALIDAD_INTERVENCION, TIPO_ALTA, TIPO_INGRESO, HOSPITAL, DIAS_ULTIMA_HOSP, ESTADIA, PESO_GRD y EDAD; las de 30 días suman HOSP_PREVIAS. Ningún código es estable. Los dos árboles coinciden casi por completo, y el LASSO elige distinto. Sin hospital, el núcleo son las mismas nueve. |
 
 ---
 
@@ -1380,11 +1382,187 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 
 ---
 
+### H51 · 2026-12-17 · La segunda corrida del script 23: cuánto pesa cada candidata en cada modelo, y la A sin hospital
+- **Actividad:** 3.3 (paso 3 de D69)
+- **La corrida:** Con el arreglo de H50 (commit `bdde434`), la cadena del script 23 corrió otra vez en el clon del proyecto en bioserver5, dentro de tmux y sin cambios sin confirmar:
+
+  | Paso | Cuándo | Resultado |
+  |---|---|---|
+  | El script 23 | Del 16 de diciembre a las 10:53 al 17 a las 05:00 | Bien, en 1.086,7 minutos (18,1 horas): las 24 combinaciones, con sus 120 vueltas, y las 19 verificaciones del reporte |
+  | Su prueba | 17 de diciembre, de 05:00 a 05:34 | Las 27 comprobaciones, sin fallas, en 2.038 segundos. Las caídas del Random Forest que fallaron en la primera corrida (H50) calzan ahora a 3,2 × 10⁻¹⁶ con hospital y a 1,2 × 10⁻¹⁰ sin él |
+  | El script 22 | 17 de diciembre, de 05:34 a 07:24 | Bien, en 109,5 minutos: las 120 tablas de métricas, con sus 6 verificaciones. Son las 108 de antes, que recalculó porque el script cambió en dos frases (H49), y las 12 de la A sin hospital |
+  | Su prueba | 17 de diciembre, de 07:24 a 07:25 | Las 19 comprobaciones, sin fallas, en 90 segundos |
+
+  Tardó más que la primera vez (632,9 minutos) porque otro usuario tenía el servidor con una carga de 165 a 190 en sus 128 procesadores. Se notó sobre todo en XGBoost, cuyos procesos se esperan entre sí en cada paso: entrenar sus 40 vueltas sumó 5,1 horas, frente a 0,6 en la primera corrida. Los cuatro reportes del 23 y los cuatro del 22, las 24 tablas de importancias, las 12 de métricas de la A sin hospital y las salidas de la cadena se trajeron al portátil en un archivo comprimido con el mismo SHA-256 en el servidor y en el portátil (`4ececbd8…3f90f`), a `Resultados_servidor/2026-12-17_importancia_23/`. Las 4.752 filas de `22_metricas.csv` y las 228 de `22_comparaciones.csv` que ya estaban en Git quedaron idénticas, y en el mismo orden; lo nuevo son las de la A sin hospital.
+- **Frente a la primera corrida:** Lo que H50 dejó por comprobar, con la primera corrida guardada en `~/Tesis_Javiera/respaldo_23_primera` y su copia en el portátil:
+
+  | Qué se comparó | Resultado |
+  |---|---|
+  | XGBoost y el LASSO | Idénticos: las 46.400 filas de cada uno (cada candidata, vuelta y repetición, con y sin hospital), con sus dos caídas, las áreas de cada vuelta y todas las columnas de `23_importancias.csv` |
+  | Las caídas del Random Forest | De las 46.400 de la AUPRC cambian 12.120, casi todas en el último decimal: 238 más de 10⁻⁶, 90 más de 10⁻⁵ y 9 más de 8 × 10⁻⁵. Esas 9 son de `REING_7D_CDM`: el código 75.34 en la vuelta 1 (1,2 × 10⁻⁴ en las cinco repeticiones) y la historia en la vuelta 2 (repeticiones 3 y 4: 3,6 y 3,2 × 10⁻⁴ con hospital; 3,3 y 2,0 × 10⁻⁴ sin él). Las del AUROC, a lo más 2,3 × 10⁻⁹ |
+  | La importancia del Random Forest, el promedio de las 25 caídas | Cambia a lo más 4,5 × 10⁻⁵: la historia en `REING_7D_CDM` con hospital, de 0,249749 a 0,249704, con un error estándar entre vueltas de 0,006 |
+  | Los puestos | Cambian 10, de a pares que se dan vuelta, entre el 81 y el 184; ninguno entre los 31 primeros. Las k primeras de cada modelo (k = 10 a 30) son las mismas en las 24 tablas, y los cinco pares apretados de H50 quedan en el mismo orden y a la misma distancia |
+
+  En la vuelta 1, la historia salió como anticipó el diagnóstico de H50: en la repetición 5, la primera corrida había guardado 0,266693, la prueba midió 0,266646, y la segunda corrida guarda 0,266646. Ese diagnóstico había mirado solo la vuelta 1. En la vuelta 2, el atajo había movido una caída hasta 3,6 × 10⁻⁴, más que las diferencias de la prueba (hasta 7,8 × 10⁻⁵). Aun así, no alcanzó a cambiar ninguna lista de la votación: los subconjuntos son los mismos con las dos corridas (H52).
+- **Cuánto pesa cada candidata:** Cuánto cae la AUPRC, en % relativo, al desordenar la candidata sola en el pliegue de validación, en promedio de las cinco vueltas y las cinco repeticiones (D76), con hospital. Las cinco primeras de cada modelo:
+
+  | Variable | Modelo | Las cinco primeras (caída de la AUPRC, % relativo) |
+  |---|---|---|
+  | `REING_7D` | XGBoost | ESTADIA 12,5; TIPO_ALTA 12,2; ESPECIALIDAD_INTERVENCION 9,0; HOSP_PREVIAS_NO_PLANIF 8,9; EDAD 8,7 |
+  | `REING_7D` | Random Forest | TIPO_ALTA 13,2; DIAS_ULTIMA_HOSP 7,0; ESTADIA 5,9; EDAD 5,8; ESPECIALIDAD_INTERVENCION 5,8 |
+  | `REING_7D` | LASSO | TIPO_ALTA 15,3; HOSP_PREVIAS_NO_PLANIF 8,9; ESPECIALIDAD_INTERVENCION 5,7; CDM 5,1; ESPECIALIDAD 4,7 |
+  | `REING_7D_CDM` | XGBoost | CDM 18,8; ESTADIA 16,4; PESO_GRD 15,1; ESPECIALIDAD_INTERVENCION 13,4; TIPO_ALTA 13,1 |
+  | `REING_7D_CDM` | Random Forest | TIPO_ALTA 15,2; ESTADIA 11,9; PESO_GRD 11,5; CDM 10,0; TIPO_INGRESO 8,2 |
+  | `REING_7D_CDM` | LASSO | TIPO_ALTA 17,4; CDM 10,4; ESPECIALIDAD_INTERVENCION 9,6; HOSP_PREVIAS_NO_PLANIF 8,8; TIPO_INGRESO 7,7 |
+  | `REING_30D` | XGBoost | HOSP_PREVIAS_NO_PLANIF 7,6; CDM 5,4; DIAS_ULTIMA_HOSP 4,8; HOSPITAL 3,5; ESPECIALIDAD_INTERVENCION 3,5 |
+  | `REING_30D` | Random Forest | DIAS_ULTIMA_HOSP 6,3; HOSP_PREVIAS_NO_PLANIF 5,6; ESPECIALIDAD_INTERVENCION 3,5; TIPO_INGRESO 2,9; CDM 2,6 |
+  | `REING_30D` | LASSO | HOSP_PREVIAS_NO_PLANIF 12,0; CDM 7,5; TIPO_INGRESO 5,9; ESPECIALIDAD_INTERVENCION 4,4; TIPO_ALTA 2,8 |
+  | `REING_30D_CDM` | XGBoost | CDM 21,6; HOSP_PREVIAS_NO_PLANIF 10,6; PESO_GRD 9,1; ESPECIALIDAD_INTERVENCION 7,6; TIPO_INGRESO 6,6 |
+  | `REING_30D_CDM` | Random Forest | CDM 11,9; HOSP_PREVIAS_NO_PLANIF 8,1; ESPECIALIDAD_INTERVENCION 6,0; DIAS_ULTIMA_HOSP 6,0; PESO_GRD 5,9 |
+  | `REING_30D_CDM` | LASSO | HOSP_PREVIAS_NO_PLANIF 10,4; CDM 9,2; TIPO_INGRESO 8,0; ESPECIALIDAD_INTERVENCION 7,0; TIPO_ALTA 3,5 |
+
+  Ningún código está entre las cinco primeras de ningún modelo. El error estándar entre vueltas de las diez primeras de cada tabla es, en la mediana, de 0,1 a 0,6 puntos: el orden de las primeras está bien determinado, y más abajo las distancias son del tamaño del error (H50). Las de cada candidata, con y sin hospital, están en `23_importancias.csv`.
+- **Cuántas usa cada modelo:** Cuántas candidatas tienen importancia positiva, exactamente 0 o negativa, con hospital:
+
+  | Variable | Candidatas | XGBoost | Random Forest | LASSO |
+  |---|---|---|---|---|
+  | `REING_7D` | 138 | 106 positivas y 32 negativas | 123 y 15 | 76 positivas, 13 en 0 y 49 negativas |
+  | `REING_7D_CDM` | 87 | 72, 1 en 0 y 14 | 75, 1 en 0 y 11 | 60, 6 en 0 y 21 |
+  | `REING_30D` | 454 | 353 y 101 | 334 y 120 | 263, 53 en 0 y 138 |
+  | `REING_30D_CDM` | 221 | 189, 1 en 0 y 31 | 183, 1 en 0 y 37 | 145, 25 en 0 y 51 |
+
+  Un 0 exacto quiere decir que el modelo no usa la candidata en ninguna vuelta. En los árboles es solo O43.0, que no está en la lista de ninguna vuelta (H46). En el LASSO son las que quedaron con todos sus pesos en 0 (D76), entre ellas varias de las 30 variables: PESO_GRD y N_PROCEDIMIENTOS en `REING_7D`; EDAD, SEVERIDAD, UCI_UTI, N_DIAGNOSTICOS y PUEBLO_ORIGINARIO en `REING_7D_CDM`; N_PROCEDIMIENTOS y PUEBLO_ORIGINARIO en `REING_30D`, y EDAD, CMA_PREVIAS y PUEBLO_ORIGINARIO en `REING_30D_CDM`. Una caída negativa quiere decir que desordenar subió apenas la AUPRC: es ruido alrededor de 0. Casi siempre son códigos: de las 30 variables, sumando las cuatro definiciones, tienen caída negativa 6 en XGBoost, 9 en el Random Forest y 16 en el LASSO.
+- **Las casi iguales, desordenadas enteras (D77):** Cada grupo, desordenado entero, con hospital, en las tablas en que existe (tres modelos por definición):
+
+  | Grupo | Definiciones | Caída de la AUPRC del grupo entero (% relativo) | Su puesto si compitiera entero | El mejor de sus miembros, solo (% relativo) |
+  |---|---|---|---|---|
+  | La historia: HOSP_PREVIAS, HOSP_PREVIAS_NO_PLANIF y DIAS_ULTIMA_HOSP | Las cuatro | 18,9 a 29,6 | 1.º en las 12 tablas | Hasta 12,0 |
+  | El lugar: REGION y HOSPITAL | Las cuatro | 1,4 a 11,7 | 4.º a 11.º | Hasta 8,2 |
+  | El parto: O80.0, Z37.0, 73.59, 75.34 y 99.24 | `REING_7D` y `REING_30D` | 1,3 a 3,3 | 7.º a 13.º | Hasta 1,8 |
+  | Los servicios: SERVICIO_INGRESO y SERVICIO_ALTA | Las cuatro | 0,6 a 2,5 | 8.º a 16.º | Hasta 1,3 |
+  | La gravedad: SEVERIDAD y RIESGO_MORTALIDAD | Las cuatro | −0,1 a 2,0 | 12.º a 87.º | Hasta 1,2 |
+  | E11.5 e I79.2 | Todas menos `REING_7D_CDM` | 0,0 a 0,6 | 18.º a 215.º | Hasta 0,3 |
+  | La diálisis: N18.5 y 39.95 | Todas menos `REING_7D_CDM` | 0,0 a 0,4 | 15.º a 207.º | Hasta 0,4 |
+  | O70.0 y 75.69; E11.3 y H36.0; E11.4 y G63.2 | `REING_7D` y `REING_30D`; solo `REING_30D` las otras dos | 0,0 a 0,1 | 66.º a 413.º | 0,0 |
+
+  La historia, desordenada entera, es lo que más pesa en los tres modelos y las cuatro definiciones, y quita más que la suma de sus tres variables desordenadas una por una (de 10,4 % a 19,4 %): cuando se desordena una, las otras dos la reemplazan, y cada una sola parece pesar menos de lo que pesa. Para eso D77 mide los grupos enteros y tiene el resguardo. Sin hospital, la historia entera va de 19,5 % a 30,1 %.
+- **Todos los códigos juntos:** Desordenarlos a la vez (D85, solo informa), con hospital, y entre paréntesis sin él:
+
+  | Variable | XGBoost (% relativo) | Random Forest (% relativo) | LASSO (% relativo) |
+  |---|---|---|---|
+  | `REING_7D` | 14,9 (16,3) | 13,7 (14,1) | 17,3 (17,8) |
+  | `REING_7D_CDM` | 15,8 (16,2) | 15,6 (16,6) | 22,5 (22,8) |
+  | `REING_30D` | 19,3 (21,1) | 13,2 (13,5) | 19,4 (19,8) |
+  | `REING_30D_CDM` | 18,4 (19,1) | 16,1 (16,5) | 25,5 (25,7) |
+
+  Si compitieran como una sola candidata, quedarían entre las tres primeras de cada tabla, y primeros en diez de las doce. Desordenarlos juntos quita casi tanto como la historia, aunque ningún código pesa mucho solo ni es estable (H52): lo que aportan está repartido en muchos. Entrenar sin ellos cuesta bastante menos, de 3,5 % a 11,1 % (H49), porque entonces el modelo se apoya en las 30 variables.
+- **El hospital:** Desordenar HOSPITAL en el modelo que lo usa baja la AUPRC de 0,9 % a 8,2 % (puestos 4.º a 13.º), y el grupo del lugar, de 1,4 % a 11,7 %. Entrenar sin él cuesta menos, de 0,6 % a 2,2 % (la tabla siguiente): sin el hospital, el modelo se apoya en otras variables, sobre todo en REGION, casi igual a HOSPITAL (V de Cramér 0,94, D77). Es la limitación que declara D85: desordenar mide cuánto depende de una candidata el modelo ya entrenado, no cuánta información se perdería sin ella.
+- **La A sin hospital frente a H44:** Cuánto cae la A sin el hospital (las columnas del hospital quitadas y el modelo entrenado otra vez con los valores elegidos, D85) desde la A con hospital, con los mismos 1.000 remuestreos por paciente. Al lado, la misma caída en la 3.2, con los valores por defecto (H44, bitácora de la 3.2):
+
+  | Variable | Modelo | Caída de la AUPRC (% relativo) | En la 3.2 (% relativo) | Caída del AUROC (puntos) | En la 3.2 (puntos) |
+  |---|---|---|---|---|---|
+  | `REING_7D` | XGBoost | 1,7 % (1,2 % a 2,2 %) | 1,5 % (0,6 % a 2,3 %) | +0,0024 (+0,0020 a +0,0027) | +0,0024 (+0,0017 a +0,0030) |
+  | `REING_7D` | Random Forest | 2,2 % (1,7 % a 2,7 %) | 0,8 % (−0,1 % a 1,6 %) | +0,0029 (+0,0022 a +0,0036) | +0,0018 (+0,0006 a +0,0030) |
+  | `REING_7D` | LASSO | 1,5 % (1,2 % a 1,9 %) | 1,3 % (1,0 % a 1,7 %) | +0,0024 (+0,0021 a +0,0027) | +0,0024 (+0,0021 a +0,0028) |
+  | `REING_7D_CDM` | XGBoost | 1,7 % (0,9 % a 2,6 %) | 1,6 % (−0,3 % a 3,4 %) | +0,0017 (+0,0012 a +0,0021) | +0,0026 (+0,0017 a +0,0034) |
+  | `REING_7D_CDM` | Random Forest | 1,5 % (0,8 % a 2,3 %) | 3,5 % (2,1 % a 4,7 %) | +0,0012 (+0,0001 a +0,0021) | +0,0032 (+0,0014 a +0,0049) |
+  | `REING_7D_CDM` | LASSO | 1,4 % (1,0 % a 1,8 %) | 1,4 % (1,0 % a 1,8 %) | +0,0019 (+0,0016 a +0,0023) | +0,0022 (+0,0017 a +0,0027) |
+  | `REING_30D` | XGBoost | 0,8 % (0,6 % a 1,0 %) | 0,8 % (0,6 % a 1,1 %) | +0,0013 (+0,0011 a +0,0014) | +0,0007 (+0,0005 a +0,0009) |
+  | `REING_30D` | Random Forest | 0,6 % (0,4 % a 0,8 %) | 0,7 % (0,3 % a 1,0 %) | +0,0011 (+0,0008 a +0,0014) | +0,0008 (+0,0004 a +0,0013) |
+  | `REING_30D` | LASSO | 0,9 % (0,8 % a 1,0 %) | 0,9 % (0,8 % a 1,1 %) | +0,0011 (+0,0010 a +0,0013) | +0,0012 (+0,0010 a +0,0013) |
+  | `REING_30D_CDM` | XGBoost | 1,0 % (0,7 % a 1,4 %) | 0,5 % (−0,0 % a 1,0 %) | +0,0011 (+0,0008 a +0,0013) | +0,0003 (−0,0001 a +0,0007) |
+  | `REING_30D_CDM` | Random Forest | 0,7 % (0,4 % a 1,0 %) | 0,6 % (0,0 % a 1,2 %) | +0,0006 (+0,0002 a +0,0011) | +0,0003 (−0,0005 a +0,0010) |
+  | `REING_30D_CDM` | LASSO | 0,6 % (0,5 % a 0,7 %) | 0,8 % (0,6 % a 0,9 %) | +0,0008 (+0,0007 a +0,0009) | +0,0010 (+0,0008 a +0,0011) |
+
+  Las doce dan «no pierde», que aquí solo informa (D64 y D55). Sin el hospital, la AUPRC de la A queda entre 0,0478 y 0,1894 y el AUROC entre 0,710 y 0,786; la pendiente de calibración, entre 0,96 y 1,04, y el Random Forest deja menos casos con probabilidad 0 que con hospital (364, 40.407, 100 y 16.667, frente a 423, 48.451, 224 y 19.778, H48).
+- **Lectura:** La segunda corrida repite a la primera salvo el ruido que H50 explicó, y ese ruido no cambió nada de la votación; con el arreglo, el 23 da exactamente lo mismo cada vez. Los tres modelos ponen arriba las mismas familias de variables: la historia de hospitalizaciones, cómo terminó y cómo empezó el episodio (TIPO_ALTA y TIPO_INGRESO), la especialidad y el grupo diagnóstico (ESPECIALIDAD_INTERVENCION y CDM), la duración y el peso del episodio (ESTADIA y PESO_GRD) y el hospital. La historia, entera, es lo que más pesa en los doce modelos. Los árboles se apoyan además en ESTADIA, EDAD y PESO_GRD, que el LASSO casi no usa: lo más probable es que su relación con el reingreso no sea una línea recta, o que el LASSO tome lo mismo de otras variables, pero eso no se midió. Las importancias miden cuánto depende de cada candidata el modelo ya entrenado (D85). Con variables que se reemplazan entre sí, como la historia, el lugar o los códigos, desordenar una sola subestima lo que pesan juntas, y desordenar en el modelo entrenado sobrestima lo que se perdería sin ellas: el hospital quita hasta 8,2 % desordenado y 2,2 % entrenando sin él. Sin hospital, la A pierde poco, como en la 3.2.
+- **Consecuencia:** Queda cerrado lo que H50 dejó por comprobar. Las importancias de esta corrida son las que usa la votación (H52). Los cuatro reportes del 23 y los cuatro del 22 quedan en `reportes/`. En el servidor, antes del siguiente `git pull`, los cuatro del 23, que no están en Git, se mueven a `reportes_respaldo/3.3/`, y los cuatro del 22, que el script reescribió, se respaldan y vuelven a su versión de Git. El informe de avance 7 debe declarar la limitación de la importancia por permutación (D85), con los ejemplos del hospital y de los códigos.
+- **Evidencia:** los reportes `23_importancia.md`, `23_importancias.csv`, `23_registro.csv`, `pruebas_importancia.md`, `22_metricas.md`, `22_metricas.csv`, `22_comparaciones.csv` y `pruebas_metricas.md`, copiados a `reportes/` idénticos por SHA-256 a los de la copia del servidor (`Resultados_servidor/2026-12-17_importancia_23/`, fuera de Git), donde están también las 24 tablas de importancias, las 12 de métricas de la A sin hospital y las salidas de la cadena. La comparación con la primera corrida (`Resultados_servidor/2026-12-14_importancia_23/`) y las cifras de esta entrada salen de esas tablas, con programas de solo lectura en la carpeta temporal.
+- **Visto bueno:** La persona a cargo de la tesis aprobó pasar este hallazgo a la bitácora el 17 de diciembre de 2026 («Sí, pásalos»).
+- **Completa a:** D76, D77, D85 y H44 (bitácora de la 3.2).
+- **Precisa a:** H50, en cuánto había movido el atajo las caídas del bosque y en que no alcanzó a cambiar la votación.
+
+---
+
+### H52 · 2026-12-17 · La votación con todos los casos: los subconjuntos del script 24
+- **Actividad:** 3.3 (paso 3 de D69: cierra la extracción del subconjunto, la Etapa 6 de la propuesta)
+- **La corrida:** El script 24 (D86) y su prueba corrieron en el clon del proyecto en bioserver5 el 17 de diciembre de 2026, de 10:04:26 a 10:04:29, con el commit `a1cee3b`, que llegó en un archivo de Git (`git bundle`) porque el servidor seguía sin llegar a GitHub. El 24 terminó bien en 2 segundos, con sus 10 verificaciones, y su prueba cumplió sus 18 comprobaciones en 1 segundo. Los cinco reportes y la tabla de subconjuntos para el script 21 se trajeron al portátil en un archivo comprimido con el mismo SHA-256 en el servidor y en el portátil (`79290d2a…312f`), a `Resultados_servidor/2026-12-17_votacion_24/`. Los tamaños de los subconjuntos son los mismos que daban las tablas de la primera corrida del 23 (H50): el ruido del bosque no cambió la votación (H51).
+- **El subconjunto estable, con hospital:** Con k = 10, una candidata queda elegida si está entre las diez primeras de dos de los tres modelos (D78). Las cuatro definiciones comparten las mismas diez variables, y las de 30 días suman HOSP_PREVIAS. El promedio de sus puestos en los tres modelos (Borda; quien no está entre las 30 primeras de un modelo cuenta como 31, D86), en cada definición; una raya, si ahí no es estable:
+
+  | Candidata | `REING_7D` | `REING_7D_CDM` | `REING_30D` | `REING_30D_CDM` | Estable en |
+  |---|---|---|---|---|---|
+  | CDM | 7,0 | 2,3 | 3,0 | 1,3 | 4 de 4 |
+  | HOSP_PREVIAS_NO_PLANIF | 4,3 | 7,3 | 1,3 | 1,7 | 4 de 4 |
+  | ESPECIALIDAD_INTERVENCION | 3,7 | 5,0 | 4,0 | 3,7 | 4 de 4 |
+  | TIPO_ALTA | 1,3 | 2,3 | 7,3 | 8,3 | 4 de 4 |
+  | TIPO_INGRESO | 8,3 | 5,3 | 6,0 | 4,7 | 4 de 4 |
+  | HOSPITAL | 7,7 | 8,7 | 7,7 | 8,7 | 4 de 4 |
+  | DIAS_ULTIMA_HOSP | 7,0 | 14,3 | 4,7 | 14,0 | 4 de 4 |
+  | ESTADIA | 11,7 | 6,0 | 12,3 | 16,0 | 4 de 4 |
+  | PESO_GRD | 15,3 | 12,3 | 15,7 | 8,0 | 4 de 4 |
+  | EDAD | 13,3 | 14,7 | 14,3 | 15,0 | 4 de 4 |
+  | HOSP_PREVIAS | — | — | 9,0 | 8,7 | 2 de 4 |
+
+  El núcleo común (las estables en las cuatro) y el ampliado (en al menos tres) son las mismas diez. Ningún código es estable. Las 42 estables (10, 10, 11 y 11) entraron con sus propios dos votos: ni el resguardo de D77 ni los votos repartidos de D86 decidieron ninguna. Votando con cada vuelta por separado, cada una sería estable en las cinco vueltas, salvo HOSP_PREVIAS y ESTADIA en `REING_30D`, en cuatro.
+- **Los subconjuntos de cada k:** Cuántas candidatas tiene cada uno, y entre paréntesis cuántas son códigos:
+
+  | Variable | Hospital | k = 10 | k = 15 | k = 20 | k = 25 | k = 30 | Núcleo | Ampliado |
+  |---|---|---|---|---|---|---|---|---|
+  | `REING_7D` | Con | 10 (0) | 15 (1) | 22 (4) | 24 (4) | 30 (8) | 10 (0) | 10 (0) |
+  | `REING_7D_CDM` | Con | 10 (0) | 16 (1) | 22 (4) | 26 (7) | 30 (8) | 10 (0) | 10 (0) |
+  | `REING_30D` | Con | 11 (0) | 18 (1) | 23 (3) | 25 (5) | 31 (9) | 10 (0) | 10 (0) |
+  | `REING_30D_CDM` | Con | 11 (0) | 14 (0) | 21 (2) | 26 (5) | 30 (9) | 10 (0) | 10 (0) |
+  | `REING_7D` | Sin | 10 (0) | 17 (2) | 22 (3) | 24 (4) | 32 (10) | 9 (0) | 9 (0) |
+  | `REING_7D_CDM` | Sin | 10 (0) | 17 (1) | 21 (4) | 26 (7) | 31 (10) | 9 (0) | 9 (0) |
+  | `REING_30D` | Sin | 9 (0) | 18 (1) | 22 (2) | 26 (5) | 32 (11) | 9 (0) | 9 (0) |
+  | `REING_30D_CDM` | Sin | 10 (0) | 14 (0) | 21 (2) | 25 (5) | 30 (10) | 9 (0) | 9 (0) |
+
+  Los primeros códigos entran con k = 15: Z37.0 (nacido vivo único) en `REING_7D` y `REING_30D`, y 99.21 (inyección de antibiótico) en `REING_7D_CDM`. Entre las limítrofes de k = 15 está ESPECIALIDAD en las cuatro definiciones. Qué candidata entra con cada k, y con qué votos, está en `24_votacion.md` y `24_votacion.csv`.
+- **Las cinco variables de la hipótesis:** Con hospital:
+
+  | Variable | En la hipótesis | `REING_7D` | `REING_7D_CDM` | `REING_30D` | `REING_30D_CDM` |
+  |---|---|---|---|---|---|
+  | HOSP_PREVIAS | Número de hospitalizaciones previas | Desde k = 20 | Desde k = 15 | Estable | Estable |
+  | INDICE_COMORBILIDAD | Índice de comorbilidad | Desde k = 20 | Desde k = 25 | Desde k = 15 | Desde k = 20 |
+  | ESTADIA | Duración de la estadía índice | Estable | Estable | Estable | Estable |
+  | CDM | Grupo diagnóstico | Estable | Estable | Estable | Estable |
+  | EDAD | Edad | Estable | Estable | Estable | Estable |
+
+  Tres de las cinco son estables en las cuatro definiciones. El número de hospitalizaciones previas lo es en las de 30 días; en las de 7 días entra como limítrofe, pero sus dos casi iguales (D77), HOSP_PREVIAS_NO_PLANIF y DIAS_ULTIMA_HOSP, son estables, y la historia entera es lo que más pesa en los tres modelos (H51). El índice de comorbilidad no es estable en ninguna.
+- **El resguardo y los votos repartidos (D77 y D86):** Hasta k = 30, con y sin hospital, quedaron elegidas 246 candidatas: 217 con sus propios votos, 24 por el resguardo y 5 por votos repartidos. Todas son limítrofes, salvo una: sin hospital, en `REING_7D`, SERVICIO_ALTA es estable porque el grupo de los dos servicios quedó 10.º en el Random Forest. Lo que H46 dejó por decir:
+
+  | Grupo | Qué pasó, con hospital |
+  |---|---|
+  | La diálisis, N18.5 con 39.95, en `REING_30D_CDM`, donde llegó al umbral por 0,00001 | El resguardo no actuó: el grupo quedó 59.º en XGBoost y en el Random Forest y 207.º en el LASSO, lejos del corte de 30. Ese borde no tuvo efecto |
+  | La diálisis en `REING_7D` | Actuó en los tres modelos: N18.5 entra con k = 30, y sola no entraría (está 41.ª, 31.ª y 27.ª) |
+  | La diálisis en `REING_30D` | Actuó en los tres modelos: N18.5 entra con k = 20 en vez de 25 |
+  | El parto en `REING_7D` y `REING_30D` | El resguardo puso a Z37.0 en la lista de XGBoost y a 75.34 en la del Random Forest: el grupo juntó dos votos, repartidos entre dos miembros. Por la regla de D86 entra uno solo, Z37.0, con k = 15 en vez de 25; sin hospital, igual |
+
+- **Sin hospital:** Solo informa (D55). Los modelos sin hospital votan igual, y el núcleo común son las mismas nueve, sin HOSPITAL. Con k = 10, en `REING_7D` entra SERVICIO_ALTA; en `REING_7D_CDM`, REGION, casi igual a HOSPITAL (V de Cramér 0,94, D77), que toma su lugar; en `REING_30D` sale HOSP_PREVIAS, que estaba en el borde, y en `REING_30D_CDM` no cambia nada más. Sin contar HOSPITAL, el índice de Jaccard entre las versiones con y sin hospital va de 0,82 a 1,00, según k y la definición.
+- **El acuerdo entre los tres modelos:** La propuesta evalúa la estabilidad de la selección por la concordancia de las variables entre los tres modelos (criterio de éxito iii), sin fijar un umbral. Cuántas comparten entre sus diez primeras, con hospital, y entre paréntesis el índice de Jaccard:
+
+  | Par de modelos | `REING_7D` | `REING_7D_CDM` | `REING_30D` | `REING_30D_CDM` |
+  |---|---|---|---|---|
+  | XGBoost y Random Forest | 10 (1,00) | 10 (1,00) | 9 (0,82) | 10 (0,91) |
+  | XGBoost y LASSO | 6 (0,43) | 6 (0,43) | 6 (0,43) | 6 (0,40) |
+  | Random Forest y LASSO | 6 (0,43) | 6 (0,43) | 6 (0,43) | 7 (0,47) |
+  | Los tres | 6 de 14 | 6 de 14 | 5 de 14 | 6 de 15 |
+
+  Al subir k, los dos árboles se mantienen entre 0,65 y 0,85, y cada uno con el LASSO, entre 0,32 y 0,61; las tres listas comparten de 8 a 21 candidatas, de entre 24 y 46. Los árboles coinciden casi por completo, y el LASSO elige distinto: casi no usa ESTADIA, EDAD ni PESO_GRD, que los árboles ponen entre sus primeras (H51). Con la regla de dos de tres, cuando los árboles coinciden deciden ellos: esas tres entran con sus dos votos, y lo que solo el LASSO pone arriba (por ejemplo, ESPECIALIDAD, 5.ª en el LASSO de `REING_7D`) entra recién como limítrofe.
+- **Entre las cuatro definiciones:** El índice de Jaccard entre los subconjuntos estables de cada par de definiciones va de 0,91 a 1,00 con hospital (10 de 10, 10 de 11 u 11 de 11) y de 0,82 a 0,90 sin él. La tabla de cada par está en `24_votacion.md` y `24_acuerdos.csv`.
+- **Frente al ensayo de D78:** Con el 10 % de los pacientes de `REING_7D_CDM` y una sola vuelta, el ensayo de D78 dio nueve estables. Con todos los casos y las cinco vueltas son esas nueve y EDAD, que en el ensayo entraba con k = 25.
+- **Lectura:** La selección casi no depende de la definición, de la vuelta ni del hospital: las mismas diez variables en las cuatro definiciones, cada una estable en las cinco vueltas, y sin hospital las mismas nueve más una que lo reemplaza. La propuesta advertía que los cuatro subconjuntos podían no coincidir y que esas diferencias serían un resultado: coinciden casi por completo, y la única diferencia es el número total de hospitalizaciones previas, estable solo a 30 días. Ningún código es estable, en línea con H49: el aporte de la lista A es reducir la dimensión, y lo que traen los códigos está repartido en muchos (H51). El núcleo tiene diez variables y no las cinco de la hipótesis: suma cómo empezó y cómo terminó el episodio, la especialidad, el peso GRD y el hospital, y deja fuera el índice de comorbilidad. Si esas diez alcanzan para reproducir al modelo completo lo dice el paso 4, en validación cruzada, y la evaluación final de la 4.1. Los cortes desde k = 15 dependen de diferencias del tamaño del error (H50): por eso las limítrofes se informan con el k en que entran, sin darles más peso.
+- **Consecuencia:** Se cierra la extracción del subconjunto, el paso 3 de D69. Sigue el paso 4 (D79): el script 21 con `--etapa subconjuntos` entrena, con hospital, los 28 subconjuntos de la tabla que dejó el 24 (K10 a K30, NUCLEO y AMPLIADO de cada definición; 495 filas), y el 22 los compara con el modelo completo, con los márgenes del objetivo específico 3. Algunos se repiten: en `REING_7D` y `REING_7D_CDM`, el núcleo y el ampliado son el mismo K10, y en las de 30 días son el K10 sin HOSP_PREVIAS; el 21 los entrena tal como están en la tabla. Los cinco reportes del 24 quedan en `reportes/`; en el servidor, antes del siguiente `git pull`, se mueven a `reportes_respaldo/3.3/`. El informe de avance 7 debe presentar los subconjuntos, lo que pasó con la hipótesis y el acuerdo entre los modelos y entre las definiciones.
+- **Evidencia:** los reportes `24_votacion.md`, `24_votacion.csv`, `24_subconjuntos.csv`, `24_acuerdos.csv` y `pruebas_votacion.md`, copiados a `reportes/` idénticos por SHA-256 a los de la copia del servidor (`Resultados_servidor/2026-12-17_votacion_24/`, fuera de Git), donde está también `subconjuntos.parquet`, la tabla que leerá el script 21. Los puestos del grupo de la diálisis en `REING_30D_CDM` salen de `23_importancias.csv` (H51).
+- **Visto bueno:** La persona a cargo de la tesis aprobó pasar este hallazgo a la bitácora el 17 de diciembre de 2026 («Sí, pásalos»).
+- **Completa a:** D77, D78 y D86, y H46, en lo que dejó por decir del resguardo.
+
+---
+
 ## Pendientes
 
-- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 (D83) corrió su etapa `listas` del 10 al 12 de diciembre, con su prueba, y el 22 (D84), el paso 2 el 12 de diciembre, con la suya: los reportes de los dos están en el proyecto, y la elección de la lista quedó cerrada (H49). El 23 (D85) corrió el 13 y el 14 de diciembre, pero su prueba falló por los empates del Random Forest; se corrigió y se corre otra vez desde el 16 de diciembre (H50): faltan esa corrida, con su prueba y con el 22 otra vez. El script 24 (D86), que vota y extrae el subconjunto (paso 3), ya está probado: corre cuando termine la cadena del 23.
+- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 (D83) corrió su etapa `listas` del 10 al 12 de diciembre, con su prueba, y el 22 (D84), el paso 2 el 12 de diciembre, con la suya: los reportes de los dos están en el proyecto, y la elección de la lista quedó cerrada (H49). El 23 (D85) corrió el 13 y el 14 de diciembre, pero su prueba falló por los empates del Random Forest (H50); se corrigió y corrió otra vez del 16 al 17 de diciembre, con su prueba y con el 22 (H51). El 24 (D86) votó el 17 de diciembre, con su prueba (H52), y el paso 3 quedó cerrado: los reportes del 23, del 22 y del 24 están en el proyecto. Falta el paso 4 (D79): el script 21 con `--etapa subconjuntos` y el 22, con sus pruebas.
 - `procesadores` (50, en los parámetros de la 3.2) no cambia hasta que termine la 3.3 (D82 y H47).
-- Cuando termine la segunda corrida del 23, comprobar que XGBoost y el LASSO dan exactamente lo mismo que en la primera, guardada en `~/Tesis_Javiera/respaldo_23_primera`, y que el Random Forest cambia a lo más del tamaño de las diferencias de la prueba (H50).
-- En el informe de avance 7, contar el caso del LASSO de `REING_7D_CDM` y presentar el aporte del filtro como reducción de la dimensión (H49).
-- Al informar la votación (script 24), decir si el resguardo de D77 actuó sobre el grupo de la diálisis, que en `REING_30D_CDM` llega al umbral por 0,00001, o sobre el del parto (H46).
+- En el servidor, antes del siguiente `git pull`: mover a `reportes_respaldo/3.3/` los cuatro reportes del 23 y los cinco del 24, que no están en Git, y respaldar los cuatro del 22, que el script reescribió, y devolverlos a su versión de Git (H51 y H52).
+- En el informe de avance 7: el caso del LASSO de `REING_7D_CDM` y el aporte del filtro como reducción de la dimensión (H49); los subconjuntos, lo que pasó con la hipótesis y el acuerdo entre los modelos y entre las definiciones (H52); la limitación de la importancia por permutación (D85), con los ejemplos del hospital y de los códigos (H51), y lo que pasó con la primera corrida del 23 (H50).
 - Lo que pidió el profesor guía para el informe de avance 7 y para la 4.1 está en los pendientes de la bitácora de la 3.2.

@@ -1,19 +1,19 @@
 # Métricas y veredictos de la 3.3 (script 22)
 
-Generado el 2026-12-12 21:51 con el commit `7a39f48` (cambios sin confirmar en los scripts o las reglas de la 3.2 o la 3.3: NO), en 91,1 minutos. Tablas para los modelos: versión 1 del 2026-11-03. Python 3.14.5, numpy 2.5.3, pandas 3.0.3, scipy 1.18.1, scikit-learn 1.9.0. Semilla 2026; 1.000 remuestreos por paciente, intervalos al 95 %.
+Generado el 2026-12-17 07:24 con el commit `bdde434` (cambios sin confirmar en los scripts o las reglas de la 3.2 o la 3.3: NO), en 109,5 minutos. Tablas para los modelos: versión 1 del 2026-11-03. Python 3.14.5, numpy 2.5.3, pandas 3.0.3, scipy 1.18.1, scikit-learn 1.9.0. Semilla 2026; 1.000 remuestreos por paciente, intervalos al 95 %.
 
 Ninguna cifra de este reporte sale del conjunto de prueba: todas son predicciones fuera de pliegue del conjunto de desarrollo. Cada lista se entrenó con los valores elegidos con la lista A (D74), y el modelo completo del paso 4 es la elegida del script 20 (la A con hospital). LASSO es la regresión logística con penalización L1.
 
 ## 1. Verificaciones
 
-- ✓ La información de cada tabla de predicciones es la esperada: la elegida, la lista o el subconjunto, con o sin hospital, la semilla, la versión de las tablas y los procesadores (H47) (108 tablas)
-- ✓ Cada tabla de predicciones tiene exactamente los casos con dato en su variable, cada uno con su pliegue, y probabilidades entre 0 y 1, sin vacíos (108 tablas)
-- ✓ Sin remuestreo, la AUPRC, el AUROC y el Brier coinciden con las funciones de scikit-learn (108 tablas)
-- ✓ La calibración (general y por año) llegó a la solución sin remuestreo y en todos los remuestreos (108 tablas)
+- ✓ La información de cada tabla de predicciones es la esperada: la elegida, la lista o el subconjunto, con o sin hospital, la semilla, la versión de las tablas y los procesadores (H47) (120 tablas)
+- ✓ Cada tabla de predicciones tiene exactamente los casos con dato en su variable, cada uno con su pliegue, y probabilidades entre 0 y 1, sin vacíos (120 tablas)
+- ✓ Sin remuestreo, la AUPRC, el AUROC y el Brier coinciden con las funciones de scikit-learn (120 tablas)
+- ✓ La calibración (general y por año) llegó a la solución sin remuestreo y en todos los remuestreos (120 tablas)
 - ✓ Los remuestreos por paciente son los mismos en todas las tablas y los de la 3.2 (la misma huella de la lista de pacientes y del primer remuestreo, D63)
 - ✓ Cada comparación junta dos tablas con los mismos casos
 
-Tablas de métricas, por origen: ajuste, 12 de 12; listas, 96 de 96; subconjuntos, 0 de 0; sin_hospital, 0 de 12. Los subconjuntos, cuando exista la tabla del script 24; la A sin hospital, la deja el script 23.
+Tablas de métricas, por origen: ajuste, 12 de 12; listas, 96 de 96; subconjuntos, 0 de 0; sin_hospital, 12 de 12. Los subconjuntos, cuando exista la tabla del script 24; la A sin hospital, la deja el script 23.
 
 ## 2. Paso 2: la A frente a la lista sin filtro (D64)
 
@@ -36,7 +36,7 @@ Cuánto cae la A desde la sin filtro, con los mismos remuestreos por paciente. M
 
 Veredictos: no pierde, 11; no se puede afirmar, 1.
 
-La A no pierde en ninguna: no hay que llevar nada al profesor guía antes del paso 3 (D64).
+Ningún veredicto es «Pierde»: no hay que llevar nada al profesor guía antes del paso 3 (D64).
 
 ## 3. Paso 2: la condición del profesor guía (D75)
 
@@ -158,7 +158,20 @@ Todavía no hay predicciones de subconjuntos: los deja el script 21 después de 
 
 Cuánto cae la A sin el hospital desde la A con hospital, con los valores ajustados, y la misma caída de la 3.2.
 
-Todavía no hay predicciones sin hospital: las deja el script 23.
+| Variable | Modelo | Caída de la AUPRC (% relativo) | En la 3.2 (% relativo) | Caída del AUROC (puntos) | En la 3.2 (puntos) | Veredicto | Lectura |
+|---|---|---|---|---|---|---|---|
+| `REING_7D` | XGBoost | 1,7 % (1,2 % a 2,2 %) | 1,5 % (0,6 % a 2,3 %) | +0,0024 (+0,0020 a +0,0027) | +0,0024 (+0,0017 a +0,0030) | No pierde (solo informa) | con hospital es mejor |
+| `REING_7D` | Random Forest | 2,2 % (1,7 % a 2,7 %) | 0,8 % (−0,1 % a 1,6 %) | +0,0029 (+0,0022 a +0,0036) | +0,0018 (+0,0006 a +0,0030) | No pierde (solo informa) | con hospital es mejor |
+| `REING_7D` | LASSO | 1,5 % (1,2 % a 1,9 %) | 1,3 % (1,0 % a 1,7 %) | +0,0024 (+0,0021 a +0,0027) | +0,0024 (+0,0021 a +0,0028) | No pierde (solo informa) | con hospital es mejor |
+| `REING_7D_CDM` | XGBoost | 1,7 % (0,9 % a 2,6 %) | 1,6 % (−0,3 % a 3,4 %) | +0,0017 (+0,0012 a +0,0021) | +0,0026 (+0,0017 a +0,0034) | No pierde (solo informa) | con hospital es mejor |
+| `REING_7D_CDM` | Random Forest | 1,5 % (0,8 % a 2,3 %) | 3,5 % (2,1 % a 4,7 %) | +0,0012 (+0,0001 a +0,0021) | +0,0032 (+0,0014 a +0,0049) | No pierde (solo informa) | con hospital es mejor |
+| `REING_7D_CDM` | LASSO | 1,4 % (1,0 % a 1,8 %) | 1,4 % (1,0 % a 1,8 %) | +0,0019 (+0,0016 a +0,0023) | +0,0022 (+0,0017 a +0,0027) | No pierde (solo informa) | con hospital es mejor |
+| `REING_30D` | XGBoost | 0,8 % (0,6 % a 1,0 %) | 0,8 % (0,6 % a 1,1 %) | +0,0013 (+0,0011 a +0,0014) | +0,0007 (+0,0005 a +0,0009) | No pierde (solo informa) | con hospital es mejor |
+| `REING_30D` | Random Forest | 0,6 % (0,4 % a 0,8 %) | 0,7 % (0,3 % a 1,0 %) | +0,0011 (+0,0008 a +0,0014) | +0,0008 (+0,0004 a +0,0013) | No pierde (solo informa) | con hospital es mejor |
+| `REING_30D` | LASSO | 0,9 % (0,8 % a 1,0 %) | 0,9 % (0,8 % a 1,1 %) | +0,0011 (+0,0010 a +0,0013) | +0,0012 (+0,0010 a +0,0013) | No pierde (solo informa) | con hospital es mejor |
+| `REING_30D_CDM` | XGBoost | 1,0 % (0,7 % a 1,4 %) | 0,5 % (−0,0 % a 1,0 %) | +0,0011 (+0,0008 a +0,0013) | +0,0003 (−0,0001 a +0,0007) | No pierde (solo informa) | con hospital es mejor |
+| `REING_30D_CDM` | Random Forest | 0,7 % (0,4 % a 1,0 %) | 0,6 % (0,0 % a 1,2 %) | +0,0006 (+0,0002 a +0,0011) | +0,0003 (−0,0005 a +0,0010) | No pierde (solo informa) | con hospital es mejor |
+| `REING_30D_CDM` | LASSO | 0,6 % (0,5 % a 0,7 %) | 0,8 % (0,6 % a 0,9 %) | +0,0008 (+0,0007 a +0,0009) | +0,0010 (+0,0008 a +0,0011) | No pierde (solo informa) | con hospital es mejor |
 
 ## 6. La A ajustada frente a la A de la 3.2 (solo informa)
 
@@ -293,6 +306,18 @@ Entre paréntesis, el intervalo de los remuestreos por paciente. El cociente es 
 | `REING_30D_CDM` | LASSO | al azar 4 | 2.792.482 | 0,1111 (0,1089 a 0,1134) | 3,13 | 0,743 (0,741 a 0,744) | 0,0330 (0,0328 a 0,0332) | +0,000 (−0,007 a +0,007) | 1,04 (1,03 a 1,05) | 0 (0) |
 | `REING_30D_CDM` | LASSO | al azar 5 | 2.792.482 | 0,1113 (0,1090 a 0,1137) | 3,13 | 0,743 (0,742 a 0,745) | 0,0330 (0,0328 a 0,0332) | +0,000 (−0,007 a +0,007) | 1,04 (1,03 a 1,05) | 0 (0) |
 | `REING_30D_CDM` | LASSO | sin códigos | 2.792.482 | 0,1104 (0,1081 a 0,1128) | 3,11 | 0,741 (0,739 a 0,743) | 0,0330 (0,0328 a 0,0332) | +0,000 (−0,007 a +0,007) | 1,04 (1,03 a 1,05) | 0 (0) |
+| `REING_7D` | XGBoost | A sin hospital | 3.347.652 | 0,0735 (0,0716 a 0,0756) | 3,56 | 0,736 (0,734 a 0,738) | 0,0197 (0,0196 a 0,0199) | +0,005 (−0,002 a +0,013) | 1,03 (1,02 a 1,04) | 0 (0) |
+| `REING_7D` | Random Forest | A sin hospital | 3.347.652 | 0,0698 (0,0680 a 0,0719) | 3,38 | 0,726 (0,724 a 0,729) | 0,0198 (0,0196 a 0,0199) | −0,003 (−0,010 a +0,005) | 1,01 (1,00 a 1,02) | 364 (0) |
+| `REING_7D` | LASSO | A sin hospital | 3.347.652 | 0,0574 (0,0562 a 0,0589) | 2,78 | 0,710 (0,708 a 0,712) | 0,0199 (0,0198 a 0,0201) | +0,000 (−0,007 a +0,009) | 1,02 (1,01 a 1,03) | 0 (0) |
+| `REING_7D_CDM` | XGBoost | A sin hospital | 2.855.319 | 0,0671 (0,0642 a 0,0703) | 5,30 | 0,775 (0,772 a 0,777) | 0,0122 (0,0120 a 0,0123) | +0,008 (−0,003 a +0,018) | 1,03 (1,02 a 1,04) | 0 (0) |
+| `REING_7D_CDM` | Random Forest | A sin hospital | 2.855.319 | 0,0640 (0,0610 a 0,0674) | 5,06 | 0,758 (0,755 a 0,760) | 0,0122 (0,0121 a 0,0123) | −0,005 (−0,015 a +0,006) | 0,96 (0,95 a 0,98) | 40.407 (29) |
+| `REING_7D_CDM` | LASSO | A sin hospital | 2.855.319 | 0,0478 (0,0460 a 0,0499) | 3,78 | 0,737 (0,734 a 0,740) | 0,0123 (0,0122 a 0,0124) | +0,001 (−0,010 a +0,012) | 1,04 (1,03 a 1,05) | 0 (0) |
+| `REING_30D` | XGBoost | A sin hospital | 3.275.432 | 0,1894 (0,1870 a 0,1921) | 3,21 | 0,765 (0,763 a 0,766) | 0,0517 (0,0515 a 0,0519) | +0,011 (+0,006 a +0,016) | 1,01 (1,01 a 1,02) | 0 (0) |
+| `REING_30D` | Random Forest | A sin hospital | 3.275.432 | 0,1835 (0,1809 a 0,1862) | 3,11 | 0,759 (0,757 a 0,760) | 0,0519 (0,0517 a 0,0522) | −0,005 (−0,010 a −0,000) | 1,02 (1,01 a 1,03) | 100 (1) |
+| `REING_30D` | LASSO | A sin hospital | 3.275.432 | 0,1672 (0,1651 a 0,1694) | 2,83 | 0,747 (0,746 a 0,748) | 0,0525 (0,0522 a 0,0527) | +0,000 (−0,005 a +0,005) | 1,02 (1,02 a 1,03) | 0 (0) |
+| `REING_30D_CDM` | XGBoost | A sin hospital | 2.792.482 | 0,1456 (0,1425 a 0,1491) | 4,10 | 0,786 (0,785 a 0,788) | 0,0323 (0,0321 a 0,0325) | +0,018 (+0,011 a +0,025) | 1,01 (1,01 a 1,02) | 0 (0) |
+| `REING_30D_CDM` | Random Forest | A sin hospital | 2.792.482 | 0,1397 (0,1366 a 0,1431) | 3,93 | 0,775 (0,774 a 0,777) | 0,0324 (0,0322 a 0,0326) | −0,006 (−0,013 a +0,001) | 1,02 (1,01 a 1,03) | 16.667 (12) |
+| `REING_30D_CDM` | LASSO | A sin hospital | 2.792.482 | 0,1210 (0,1186 a 0,1233) | 3,40 | 0,756 (0,754 a 0,758) | 0,0328 (0,0326 a 0,0330) | +0,000 (−0,007 a +0,008) | 1,04 (1,03 a 1,05) | 0 (0) |
 
 ## 8. La calibración por año del alta de la A ajustada (D56)
 
