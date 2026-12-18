@@ -1,6 +1,6 @@
 # Entrenamiento con los valores elegidos (script 21)
 
-Generado el 2026-12-12 06:00 con el commit 5fabb43 (cambios sin confirmar en los scripts o las reglas: NO), en la etapa listas. Tablas para los modelos, versión 1. 96 tablas guardadas. Duración: 2055.8 minutos.
+Generado el 2026-12-18 07:48 con el commit bca9593 (cambios sin confirmar en los scripts o las reglas: NO), en la etapa subconjuntos. Tablas para los modelos, versión 1. 180 tablas guardadas. Duración: 137.7 minutos.
 
 ## 1. Verificaciones
 
@@ -12,6 +12,7 @@ Generado el 2026-12-12 06:00 con el commit 5fabb43 (cambios sin confirmar en los
 - ✓ Cada código vale 0 o 1 en cada caso
 - ✓ Las medianas, los promedios, las desviaciones y las proporciones salen solo del entrenamiento (recalculadas desde las tablas)
 - ✓ Entran solo las columnas predictoras (sin HOSPITAL en los entrenamientos sin hospital) y los códigos de la lista; nunca identificadores, pliegue, año ni variables objetivo
+- ✓ Cada subconjunto entra con exactamente las columnas de sus candidatas, las mismas en las cinco vueltas (D79 y D80)
 - ✓ Cada modelo se entrenó con los valores de la elegida y los fijos de la 3.2, sin ponderar (D62 y D61), leídos de vuelta desde el modelo
 - ✓ Cada caso con dato tiene exactamente una probabilidad, de la vuelta en que estuvo en validación
 - ✓ Las probabilidades están entre 0 y 1, sin valores vacíos
@@ -218,7 +219,169 @@ Caída de la A: (AUPRC de la lista − AUPRC de la A) / AUPRC de la lista, como 
 
 ## 4. Paso 4: los subconjuntos
 
-Todavía no hay subconjuntos: los deja el script 24 (D78 y D79).
+### REING_7D
+
+**XGBoost**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,0748 | — | 1,04 |
+| K10 | 10 | 156 | 0,0686 | +8,2 % | 1,02 |
+| K15 | 15 | 317 | 0,0698 | +6,6 % | 1,03 |
+| K20 | 22 | 341 | 0,0727 | +2,7 % | 1,03 |
+| K25 | 24 | 427 | 0,0731 | +2,2 % | 1,03 |
+| K30 | 30 | 443 | 0,0738 | +1,4 % | 1,03 |
+| NUCLEO | 10 | 156 | 0,0686 | +8,2 % | 1,02 |
+| AMPLIADO | 10 | 156 | 0,0686 | +8,2 % | 1,02 |
+
+**LASSO**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,0583 | — | 1,03 |
+| K10 | 10 | 156 | 0,0530 | +9,1 % | 1,02 |
+| K15 | 15 | 317 | 0,0539 | +7,5 % | 1,02 |
+| K20 | 22 | 341 | 0,0556 | +4,6 % | 1,02 |
+| K25 | 24 | 427 | 0,0559 | +4,2 % | 1,02 |
+| K30 | 30 | 443 | 0,0564 | +3,3 % | 1,02 |
+| NUCLEO | 10 | 156 | 0,0530 | +9,1 % | 1,02 |
+| AMPLIADO | 10 | 156 | 0,0530 | +9,1 % | 1,02 |
+
+**Random Forest**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,0714 | — | 1,02 |
+| K10 | 10 | 156 | 0,0662 | +7,2 % | 0,93 |
+| K15 | 15 | 317 | 0,0679 | +4,8 % | 0,99 |
+| K20 | 22 | 341 | 0,0700 | +1,9 % | 1,00 |
+| K25 | 24 | 427 | 0,0700 | +1,9 % | 1,01 |
+| K30 | 30 | 443 | 0,0702 | +1,7 % | 1,01 |
+| NUCLEO | 10 | 156 | 0,0662 | +7,2 % | 0,93 |
+| AMPLIADO | 10 | 156 | 0,0662 | +7,2 % | 0,93 |
+
+### REING_7D_CDM
+
+**XGBoost**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,0683 | — | 1,04 |
+| K10 | 10 | 156 | 0,0619 | +9,3 % | 1,02 |
+| K15 | 16 | 320 | 0,0635 | +7,0 % | 1,03 |
+| K20 | 22 | 425 | 0,0660 | +3,3 % | 1,03 |
+| K25 | 26 | 429 | 0,0669 | +2,0 % | 1,04 |
+| K30 | 30 | 443 | 0,0675 | +1,0 % | 1,04 |
+| NUCLEO | 10 | 156 | 0,0619 | +9,3 % | 1,02 |
+| AMPLIADO | 10 | 156 | 0,0619 | +9,3 % | 1,02 |
+
+**LASSO**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,0485 | — | 1,04 |
+| K10 | 10 | 156 | 0,0422 | +12,9 % | 1,04 |
+| K15 | 16 | 320 | 0,0430 | +11,3 % | 1,04 |
+| K20 | 22 | 425 | 0,0453 | +6,6 % | 1,04 |
+| K25 | 26 | 429 | 0,0460 | +5,1 % | 1,04 |
+| K30 | 30 | 443 | 0,0461 | +4,9 % | 1,04 |
+| NUCLEO | 10 | 156 | 0,0422 | +12,9 % | 1,04 |
+| AMPLIADO | 10 | 156 | 0,0422 | +12,9 % | 1,04 |
+
+**Random Forest**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,0650 | — | 0,97 |
+| K10 | 10 | 156 | 0,0580 | +10,8 % | 0,85 |
+| K15 | 16 | 320 | 0,0601 | +7,6 % | 0,91 |
+| K20 | 22 | 425 | 0,0628 | +3,4 % | 0,94 |
+| K25 | 26 | 429 | 0,0637 | +2,0 % | 0,95 |
+| K30 | 30 | 443 | 0,0640 | +1,6 % | 0,95 |
+| NUCLEO | 10 | 156 | 0,0580 | +10,8 % | 0,85 |
+| AMPLIADO | 10 | 156 | 0,0580 | +10,8 % | 0,85 |
+
+### REING_30D
+
+**XGBoost**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,1910 | — | 1,02 |
+| K10 | 11 | 157 | 0,1778 | +6,9 % | 1,00 |
+| K15 | 18 | 321 | 0,1829 | +4,2 % | 1,00 |
+| K20 | 23 | 350 | 0,1840 | +3,7 % | 1,00 |
+| K25 | 25 | 352 | 0,1841 | +3,6 % | 1,00 |
+| K30 | 31 | 442 | 0,1857 | +2,8 % | 1,00 |
+| NUCLEO | 10 | 156 | 0,1779 | +6,9 % | 1,00 |
+| AMPLIADO | 10 | 156 | 0,1779 | +6,9 % | 1,00 |
+
+**LASSO**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,1687 | — | 1,03 |
+| K10 | 11 | 157 | 0,1526 | +9,6 % | 1,02 |
+| K15 | 18 | 321 | 0,1582 | +6,2 % | 1,02 |
+| K20 | 23 | 350 | 0,1590 | +5,8 % | 1,02 |
+| K25 | 25 | 352 | 0,1598 | +5,3 % | 1,02 |
+| K30 | 31 | 442 | 0,1614 | +4,3 % | 1,02 |
+| NUCLEO | 10 | 156 | 0,1523 | +9,7 % | 1,02 |
+| AMPLIADO | 10 | 156 | 0,1523 | +9,7 % | 1,02 |
+
+**Random Forest**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,1846 | — | 1,03 |
+| K10 | 11 | 157 | 0,1715 | +7,1 % | 0,91 |
+| K15 | 18 | 321 | 0,1775 | +3,8 % | 0,98 |
+| K20 | 23 | 350 | 0,1781 | +3,5 % | 0,98 |
+| K25 | 25 | 352 | 0,1788 | +3,1 % | 0,98 |
+| K30 | 31 | 442 | 0,1800 | +2,5 % | 0,99 |
+| NUCLEO | 10 | 156 | 0,1720 | +6,8 % | 0,91 |
+| AMPLIADO | 10 | 156 | 0,1720 | +6,8 % | 0,91 |
+
+### REING_30D_CDM
+
+**XGBoost**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,1471 | — | 1,02 |
+| K10 | 11 | 157 | 0,1345 | +8,6 % | 1,00 |
+| K15 | 14 | 318 | 0,1364 | +7,3 % | 1,00 |
+| K20 | 21 | 350 | 0,1384 | +5,9 % | 1,00 |
+| K25 | 26 | 437 | 0,1401 | +4,8 % | 1,01 |
+| K30 | 30 | 441 | 0,1414 | +3,9 % | 1,01 |
+| NUCLEO | 10 | 156 | 0,1351 | +8,2 % | 0,99 |
+| AMPLIADO | 10 | 156 | 0,1351 | +8,2 % | 0,99 |
+
+**LASSO**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,1217 | — | 1,04 |
+| K10 | 11 | 157 | 0,1082 | +11,1 % | 1,03 |
+| K15 | 14 | 318 | 0,1094 | +10,1 % | 1,04 |
+| K20 | 21 | 350 | 0,1109 | +8,9 % | 1,04 |
+| K25 | 26 | 437 | 0,1120 | +8,0 % | 1,04 |
+| K30 | 30 | 441 | 0,1138 | +6,5 % | 1,04 |
+| NUCLEO | 10 | 156 | 0,1081 | +11,2 % | 1,03 |
+| AMPLIADO | 10 | 156 | 0,1081 | +11,2 % | 1,03 |
+
+**Random Forest**
+
+| Subconjunto | Candidatas | Columnas | AUPRC | Caída frente al completo | Pendiente |
+|---|---|---|---|---|---|
+| Modelo completo (la A, script 20) | — | — | 0,1407 | — | 1,03 |
+| K10 | 11 | 157 | 0,1283 | +8,8 % | 0,90 |
+| K15 | 14 | 318 | 0,1309 | +7,0 % | 0,95 |
+| K20 | 21 | 350 | 0,1323 | +6,0 % | 0,99 |
+| K25 | 26 | 437 | 0,1347 | +4,3 % | 1,00 |
+| K30 | 30 | 441 | 0,1361 | +3,3 % | 0,99 |
+| NUCLEO | 10 | 156 | 0,1287 | +8,5 % | 0,90 |
+| AMPLIADO | 10 | 156 | 0,1287 | +8,5 % | 0,90 |
 
 ## 5. Lo que falta
 
