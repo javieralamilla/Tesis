@@ -106,7 +106,7 @@ Las decisiones D58 a D64 se tomaron el 7 y el 8 de noviembre de 2026, antes de e
 - **Resuelve:** El pendiente de la bitácora de la 3.1 sobre cómo se codifican las categorías con cada modelo y si se transforman los números con valores extremos, como las sesiones previas.
 - **Evidencia:** exploración de solo lectura del 7 y el 8 de noviembre de 2026 sobre `modelos_casos.parquet`.
 - **Precisada por:** D66 (14 de noviembre de 2026): la regresión logística se calcula con liblinear y no con saga, que no llega a la solución con estas columnas (H36). liblinear le cobra multa también al intercepto, pero con `intercept_scaling` = 100 esa multa deja de influir en las probabilidades. La forma de escalar las columnas no cambia.
-- **Estado:** Adoptada. Pendiente de validar con profesor guía. En su revisión del 28 de noviembre de 2026 (decisión 3), el profesor guía respondió lo que esta entrada dejó para la 3.3: la importancia se mide por variable original, permutando juntas todas sus columnas.
+- **Estado:** Adoptada. Pendiente de validar con profesor guía. En su revisión del 28 de noviembre de 2026 (decisión 3), el profesor guía respondió lo que esta entrada dejó para la 3.3: la importancia se mide por variable original, permutando juntas todas sus columnas. En su revisión del informe de avance 7, del 19 de diciembre de 2026 (observación 2), pidió decir cómo entran las numéricas al LASSO, que es lo que fija esta entrada (un solo término por numérica: el logaritmo en seis y la estandarización en las trece), y repetir la comprobación del subconjunto con las numéricas en tramos o splines: D87 (bitácora de la 3.3) lo hace con tramos.
 
 ### D61 · 2026-11-08 · El desbalance: un ensayo con ponderación antes de los demás entrenamientos
 - **Actividad:** 3.2
