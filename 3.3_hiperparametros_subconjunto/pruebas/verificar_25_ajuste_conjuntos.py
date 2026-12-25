@@ -15,7 +15,10 @@ tramos y los modelos se arman aquí.
   4. Tablas de predicciones. Están todas las de los conjuntos y modelos revisados, y ninguna más. Cada una tiene la
      información que dice su nombre, el número de procesadores de la 3.2 (H47), los scripts 25, 21, 20 y 17 de ahora (la
      misma huella SHA-256) y las versiones de D65, y exactamente los casos con dato en su variable, con su pliegue.
-  5. Medidas. Se calculan otra vez desde las predicciones: deben ser las de reportes/25_ajuste.csv y 25_registro.csv.
+  5. Medidas. Se calculan otra vez desde las predicciones: deben ser las de reportes/25_ajuste.csv y 25_registro.csv. Con las
+     penalizaciones más fuertes el LASSO usa ninguna o casi ninguna variable y el script puede dejar la pendiente en blanco (su
+     método no llega a la solución). Como en la prueba del script 20, eso se acepta solo en el LASSO y solo si la combinación
+     queda fuera del límite de D71, calculado aquí: ahí no puede ser la elegida.
   6. Elección. La regla de D71 a D73, escrita aquí, elige en cada conjunto y modelo la misma combinación que el script.
   7. Reproducción. Con la combinación elegida por el script 20, el K10, el núcleo, la sin filtro y las más frecuentes dan las
      predicciones del script 21: el 25 arma y entrena igual que el 21.
@@ -199,11 +202,17 @@ def medir(y: np.ndarray, p: np.ndarray, pliegue: np.ndarray) -> dict:
             "reingresos_ceros": int(y[p == 0].sum())}
 
 
-def elegir_aqui(filas: list[dict], modelo: str, c_de: dict) -> str:
-    """D71 a D73, escritas aquí: el límite es la mejor AUPRC menos un error estándar de la mejor; el LASSO elige el C más
-    chico dentro del límite; los árboles, la de pendiente más cercana a 1 (y entre esas, la de mayor AUPRC)."""
+def limite_aqui(filas: list[dict]) -> float:
+    """D71, escrita aquí: el límite es la mejor AUPRC menos un error estándar de la mejor."""
     mejor = max(filas, key=lambda f: f["AUPRC"])
-    limite = mejor["AUPRC"] - 1.0 * mejor["EE"]
+    return mejor["AUPRC"] - 1.0 * mejor["EE"]
+
+
+def elegir_aqui(filas: list[dict], modelo: str, c_de: dict) -> str:
+    """D71 a D73, escritas aquí: entre las que quedan dentro del límite, el LASSO elige el C más chico; los árboles, la de
+    pendiente más cercana a 1 (y entre esas, la de mayor AUPRC)."""
+    mejor = max(filas, key=lambda f: f["AUPRC"])
+    limite = limite_aqui(filas)
     dentro = [f for f in filas if f["AUPRC"] >= limite]
     if modelo == "LR":
         return min(dentro, key=lambda f: c_de[f["codigo"]])["codigo"]
@@ -526,7 +535,11 @@ def principal(modelos: list[str], conjuntos_pedidos: list[str]) -> None:
     except Exception as e:
         errores.append(f"al leer los CSV del script: {type(e).__name__}: {e}")
         aj, reg = {}, {}
-    distintas = []
+    grupos = {}
+    for (v, cj, _), m in medidas.items():
+        grupos.setdefault((v, cj, m["modelo"]), []).append(m)
+    limites = {k: limite_aqui(filas) for k, filas in grupos.items()}
+    distintas, sin_pendiente = [], []
     for (v, cj, codigo), m in medidas.items():
         f = aj.get((v, cj, codigo))
         if f is None:
@@ -537,13 +550,22 @@ def principal(modelos: list[str], conjuntos_pedidos: list[str]) -> None:
         ok = ok and all(iguales(m["AUROC_vueltas"][i], numero(reg.get((v, cj, codigo, k), {}).get("AUROC")), TOLERANCIA)
                         for i, k in enumerate(PLIEGUES))
         ok = ok and iguales(m["intercepto"], numero(f["intercepto"]), TOLERANCIA_CALIBRACION)
-        ok = ok and iguales(m["pendiente"], numero(f["pendiente"]), TOLERANCIA_CALIBRACION)
+        pendiente_csv = numero(f["pendiente"])
+        if math.isnan(pendiente_csv) and not math.isnan(m["pendiente"]):
+            # el script no llegó a la pendiente: se acepta solo en el LASSO y fuera del límite, donde no cambia la elección
+            sin_pendiente.append(f"{v} {cj} {codigo}")
+            ok = ok and m["modelo"] == "LR" and m["AUPRC"] < limites[(v, cj, m["modelo"])]
+        else:
+            ok = ok and iguales(m["pendiente"], pendiente_csv, TOLERANCIA_CALIBRACION)
         ok = ok and m["ceros"] == int(f["ceros"]) and m["reingresos_ceros"] == int(f["reingresos_ceros"])
         if not ok:
             distintas.append(f"{v} {cj} {codigo}")
+    detalle = algunas(distintas) or f"({len(medidas)} tablas" + (
+        f"; {len(sin_pendiente)} del LASSO, sin pendiente en el script y todas fuera del límite, por ejemplo "
+        f"{', '.join(sorted(sin_pendiente)[:3])}" if sin_pendiente else "") + ")"
     comprobar("Las medidas de reportes/25_ajuste.csv y 25_registro.csv son las calculadas otra vez desde las predicciones "
               "(AUPRC y AUROC con scikit-learn, juntas y por vuelta; error estándar; Brier; calibración con scipy; casos en 0)",
-              medidas and not distintas, algunas(distintas) or f"({len(medidas)} tablas)")
+              medidas and not distintas, detalle)
 
     # 6. elección
     eleg_aqui, distintas = {}, []
