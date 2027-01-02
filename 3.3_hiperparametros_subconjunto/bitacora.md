@@ -1,8 +1,8 @@
 # Bitácora de la actividad 3.3: hiperparámetros y extracción del subconjunto
 
-Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D93 y los hallazgos H46 a H59. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
+Registro de los hallazgos y decisiones de la actividad 3.3 de la Carta Gantt («Hiperparámetros y extracción del subconjunto»), que corresponde a la Etapa 5, en la optimización de los hiperparámetros, y a la Etapa 6, la extracción del subconjunto, del procedimiento de la propuesta (D59, bitácora de la 3.2). Continúa la numeración de las bitácoras anteriores (`docs/bitacora.md`, `2.2_depuracion_etiquetado/bitacora.md`, `2.3_validacion_particion/bitacora.md`, `3.1_filtro_dimensionalidad/bitacora.md` y `3.2_entrenamiento_modelos/bitacora.md`): aquí están las decisiones D69 a D97 y los hallazgos H46 a H59. Una entrada no se borra: si una decisión cambia, se agrega una nueva entrada que la reemplaza y se indica en el campo **Estado**.
 
-Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). D84, del 12 de diciembre, describe el cuarto, el 22, que calcula con los mismos remuestreos por paciente de la 3.2 las métricas y los veredictos de los pasos 2 y 4, con las precisiones de D64, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H49, del mismo día, recoge el paso 2 con todos los casos: la corrida de los scripts 21 y 22 y los veredictos con que se cierra la elección de la lista. D85, del 13 de diciembre, describe el quinto script, el 23, que mide cuánto pesa cada candidata en cada modelo elegido, con y sin hospital (paso 3), con las precisiones de D76, D77 y D80 que aparecieron al escribirlo y su prueba en el servidor. H50, del 16 de diciembre, recoge su primera corrida con todos los casos: su prueba falló porque el atajo rompía empates del Random Forest, y el 23 se corrigió para sumar los árboles en un orden fijo y se corre otra vez. D86, del mismo día, describe el sexto script, el 24, que cuenta los votos de los tres modelos y deja los subconjuntos del paso 4, con las precisiones de D77, D78 y D80 que aparecieron al escribirlo y su prueba en el servidor. H51, del 17 de diciembre, recoge la segunda corrida del 23, que repite a la primera salvo el ruido que H50 explicó, cuánto pesa cada candidata en cada modelo y la A sin hospital; H52, del mismo día, recoge la votación con todos los casos: el subconjunto estable de cada definición, el núcleo común y los subconjuntos del paso 4. H53, del 18 de diciembre, recoge el paso 4: los subconjuntos frente al modelo completo, en validación cruzada; con el LASSO, el subconjunto estable pierde en las cuatro definiciones, y eso se lleva al profesor guía antes de la 4.1 (D79). H54, del 20 de diciembre, recoge la revisión que hizo el profesor guía del informe de avance 7 el 19 de diciembre de 2026, que pidió comprobaciones en el conjunto de desarrollo antes de decidir qué subconjunto va al conjunto de prueba, y lo que ya se podía responder con las tablas de la actividad. D87, del 21 de diciembre, describe el séptimo script, el 25, que ajusta cada conjunto con el mismo protocolo que la lista A, también con las numéricas del LASSO en tramos, y repite las comparaciones, con su prueba en el servidor. D88, del mismo día, deja escrita, antes de mirar los resultados del script 25, la regla con que se juzga la hipótesis en el conjunto de prueba. D89 y D90, también del 21, declaran que los códigos siguen compitiendo uno a uno y mantienen las 20 combinaciones del Random Forest, con una revisión de los bordes de los rangos, y H55, del mismo día, mide si los códigos que entran solo sin hospital distinguen hospitales. D91, del 22 de diciembre, describe el script 27, que hace el XGBoost del script 25 con un procesador por ajuste, para que la carga de otros usuarios del servidor no lo frene. D92, del 23 de diciembre, describe el script 26, que prueba combinaciones más allá de los bordes de los rangos en que quedaron las elegidas y las juzga con la regla que fijó D90. H56, del 24 de diciembre, explica por qué la prueba del script 25 falló en una de sus comprobaciones con los subconjuntos, por combinaciones del LASSO sin pendiente, y cómo se corrigió; ningún resultado cambia. H57, del 27 de diciembre, recoge la corrida de los scripts 25 y 27 con todos los casos: con cada conjunto ajustado por su cuenta ningún veredicto cambia, el LASSO pierde con el subconjunto estable también con las numéricas en tramos, y las cinco variables de la hipótesis no bastan en ningún modelo. H58, del 30 de diciembre, recoge la corrida del script 26 con todos los casos: más allá de los bordes ninguna combinación pasa la vara de D90 con la lista A ni con el subconjunto estable; sí en siete casos, seis de la lista sin filtro y uno de las cinco variables de la hipótesis, que se llevan al profesor guía antes de cambiar nada. H59, del 1 de enero de 2027, responde los dos puntos de los datos que el profesor guía pidió confirmar en su revisión del informe de avance 8, del 30 de diciembre de 2026: las hospitalizaciones previas ya se cuentan con una ventana fija de 365 días, y entre los casos de estudio no hay fallecidos. D93, del mismo día, describe el script 28, que prueba en el LASSO con tramos los conteos de la historia con cortes fijos, y deja escrito, antes de su corrida oficial, qué cuenta como mejora. Las entradas hasta H53 responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
+Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de escribir el código, una por una y con el visto bueno de la persona a cargo. Fijan el plan de la actividad (D69), cómo se valida el ajuste de los hiperparámetros (D70), cómo se ajusta cada modelo (D71 el LASSO, D72 el Random Forest y D73 XGBoost), qué valores usan las otras listas de códigos (D74), cómo se comprueba la condición que puso el profesor guía a la lista A (D75), cómo se extrae el subconjunto de la Etapa 6 (D76, cómo ordena cada modelo las variables; D77, qué se hace con las variables casi iguales, y D78, cómo votan los tres modelos) y cómo se comprueba el subconjunto en validación cruzada (D79); D80 fija los scripts que hacen todo eso y cómo se corren en el servidor. D81, del 4 de diciembre, describe el primero de esos scripts, el 19, y precisa dos puntos de D77 y D80 que aparecieron al escribirlo; H46 recoge lo que dejó ese script en el servidor, con todos los casos. D82, del 6 de diciembre, describe el segundo, el 20, que ajusta los hiperparámetros, con las precisiones de D71 a D73 y D80 que aparecieron al escribirlo, y H47 recoge su prueba en el servidor: los tiempos con todos los casos, el efecto del número de procesadores y sus comprobaciones. D83, del 9 de diciembre, describe el tercero, el 21, que entrena con los valores elegidos las listas del paso 2 y los subconjuntos del paso 4, con las precisiones de D74, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H48, del 10 de diciembre, recoge la corrida del script 20 con todos los casos y las combinaciones que eligió para cada variable y modelo, que quedan escritas en `reglas/parametros.csv` (la pausa de D80). D84, del 12 de diciembre, describe el cuarto, el 22, que calcula con los mismos remuestreos por paciente de la 3.2 las métricas y los veredictos de los pasos 2 y 4, con las precisiones de D64, D75, D79 y D80 que aparecieron al escribirlo y su prueba en el servidor. H49, del mismo día, recoge el paso 2 con todos los casos: la corrida de los scripts 21 y 22 y los veredictos con que se cierra la elección de la lista. D85, del 13 de diciembre, describe el quinto script, el 23, que mide cuánto pesa cada candidata en cada modelo elegido, con y sin hospital (paso 3), con las precisiones de D76, D77 y D80 que aparecieron al escribirlo y su prueba en el servidor. H50, del 16 de diciembre, recoge su primera corrida con todos los casos: su prueba falló porque el atajo rompía empates del Random Forest, y el 23 se corrigió para sumar los árboles en un orden fijo y se corre otra vez. D86, del mismo día, describe el sexto script, el 24, que cuenta los votos de los tres modelos y deja los subconjuntos del paso 4, con las precisiones de D77, D78 y D80 que aparecieron al escribirlo y su prueba en el servidor. H51, del 17 de diciembre, recoge la segunda corrida del 23, que repite a la primera salvo el ruido que H50 explicó, cuánto pesa cada candidata en cada modelo y la A sin hospital; H52, del mismo día, recoge la votación con todos los casos: el subconjunto estable de cada definición, el núcleo común y los subconjuntos del paso 4. H53, del 18 de diciembre, recoge el paso 4: los subconjuntos frente al modelo completo, en validación cruzada; con el LASSO, el subconjunto estable pierde en las cuatro definiciones, y eso se lleva al profesor guía antes de la 4.1 (D79). H54, del 20 de diciembre, recoge la revisión que hizo el profesor guía del informe de avance 7 el 19 de diciembre de 2026, que pidió comprobaciones en el conjunto de desarrollo antes de decidir qué subconjunto va al conjunto de prueba, y lo que ya se podía responder con las tablas de la actividad. D87, del 21 de diciembre, describe el séptimo script, el 25, que ajusta cada conjunto con el mismo protocolo que la lista A, también con las numéricas del LASSO en tramos, y repite las comparaciones, con su prueba en el servidor. D88, del mismo día, deja escrita, antes de mirar los resultados del script 25, la regla con que se juzga la hipótesis en el conjunto de prueba. D89 y D90, también del 21, declaran que los códigos siguen compitiendo uno a uno y mantienen las 20 combinaciones del Random Forest, con una revisión de los bordes de los rangos, y H55, del mismo día, mide si los códigos que entran solo sin hospital distinguen hospitales. D91, del 22 de diciembre, describe el script 27, que hace el XGBoost del script 25 con un procesador por ajuste, para que la carga de otros usuarios del servidor no lo frene. D92, del 23 de diciembre, describe el script 26, que prueba combinaciones más allá de los bordes de los rangos en que quedaron las elegidas y las juzga con la regla que fijó D90. H56, del 24 de diciembre, explica por qué la prueba del script 25 falló en una de sus comprobaciones con los subconjuntos, por combinaciones del LASSO sin pendiente, y cómo se corrigió; ningún resultado cambia. H57, del 27 de diciembre, recoge la corrida de los scripts 25 y 27 con todos los casos: con cada conjunto ajustado por su cuenta ningún veredicto cambia, el LASSO pierde con el subconjunto estable también con las numéricas en tramos, y las cinco variables de la hipótesis no bastan en ningún modelo. H58, del 30 de diciembre, recoge la corrida del script 26 con todos los casos: más allá de los bordes ninguna combinación pasa la vara de D90 con la lista A ni con el subconjunto estable; sí en siete casos, seis de la lista sin filtro y uno de las cinco variables de la hipótesis, que se llevan al profesor guía antes de cambiar nada. H59, del 1 de enero de 2027, responde los dos puntos de los datos que el profesor guía pidió confirmar en su revisión del informe de avance 8, del 30 de diciembre de 2026: las hospitalizaciones previas ya se cuentan con una ventana fija de 365 días, y entre los casos de estudio no hay fallecidos. D93, del mismo día, describe el script 28, que prueba en el LASSO con tramos los conteos de la historia con cortes fijos, y deja escrito, antes de su corrida oficial, qué cuenta como mejora. D94, del mismo día, describe el script 29, que mide la importancia de cada variable por separado en las altas de 2019 a 2020 y en las de 2021 a 2024 y repite la votación en cada período, y deja escrito, antes de su corrida oficial, cuándo una variable es estable entre los dos. D95, del mismo día, deja escrito, antes de abrir el conjunto de prueba, cómo se informa ahí un «no se puede afirmar» y qué no se hace después de ver el resultado. D96, del mismo día, deja escrito que las métricas del conjunto de prueba se informan también por período, 2019 a 2020 y 2021 a 2024, por el identificador que cambia en 2021, y cómo se comparan los dos períodos. D97, del mismo día, deja escrito en qué orden se concluye según lo que salga en el conjunto de prueba, y sobre todo si la hipótesis se rechaza. Las entradas hasta H53 responden a la revisión del profesor guía del 28 de noviembre de 2026, cuyos pendientes están en la bitácora de la 3.2. Las pruebas con muestras que acompañan a D71 a D78 se hicieron en el portátil, en modo solo lectura y solo con el conjunto de desarrollo: ilustran cada decisión, pero no reemplazan los resultados, que se calculan en el servidor con todos los casos. El conjunto de prueba no se abre: se usa una sola vez, en la actividad 4.1.
 
 **Tipos de entrada:** `H` = hallazgo (algo que se observó en los datos),
 `D` = decisión (algo que se resolvió hacer).
@@ -54,6 +54,10 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 | Más allá de los bordes, con todos los casos | H58 | El script 26 probó 110 combinaciones en los 35 casos (un conjunto, una definición y un modelo) que tenían alguna perilla en un borde que se podía ampliar. Con la lista A, el K10, el núcleo y las más frecuentes ninguna pasa la vara de D90. Pasan siete casos, seis de la lista sin filtro y uno de las cinco variables de la hipótesis, con mejoras de 0,4 % a 1,4 % de AUPRC; en una cuenta aproximada, ningún veredicto cambiaría. Nada se cambia antes de lo que diga el profesor guía. |
 | La ventana de la historia y el tipo de alta | H59 | Los dos puntos de los datos que el profesor guía pidió confirmar ya estaban bien. Las hospitalizaciones previas se cuentan en los 365 días anteriores al ingreso índice, y una marca señala el 35,0 % de los casos que no tiene la ventana completa. Entre los casos de estudio no hay fallecidos ni derivados a otro hospital. Se calcularon otra vez sin las funciones del proyecto, sin diferencias en los 3.347.652 casos de desarrollo. Quién fallece después del alta no se sabe, y se declara. |
 | Los conteos del LASSO, con cortes fijos | D93 | El script 28 prueba en el LASSO con tramos los cuatro conteos de la historia en 0, 1, 2 y 3 o más, en vez de deciles, en el completo, el K10, el núcleo y las cinco de la hipótesis. Se quedan si, en el completo y el K10 de las cuatro definiciones, la AUPRC mejora en al menos 4 de las 8 comparaciones y no empeora en ninguna; si no, siguen los deciles. Escrito antes de la corrida oficial; después de abrir el conjunto de prueba no se prueba otra forma. Probado en bioserver5 con una muestra: su prueba cumple sus 25 comprobaciones y detecta los 28 errores puestos. |
+| La importancia en cada período | D94 | El script 29 mide la importancia de cada candidata, con los mismos modelos de la votación, por separado en las altas de 2019 a 2020 y en las de 2021 a 2024, y vota en cada período con la regla de D78. Una variable es estable entre períodos si la votación la elige en los dos. El subconjunto no cambia por el resultado. Escrito antes de la corrida oficial. Probado en bioserver5 con una muestra: su prueba cumple sus 24 comprobaciones y detecta los 31 errores puestos. |
+| Si sale «no se puede afirmar» | D95 | En el conjunto de prueba se informa la caída con su intervalo y se dice, siempre con la misma frase, que el conjunto de prueba no tiene la precisión para decidir con ese margen: no se puede afirmar que el subconjunto conserve la capacidad, ni que la pierda. Después de ver el resultado no se agrega ningún análisis que no estuviera escrito, no se cambian los márgenes, los intervalos, los subconjuntos ni los modelos, y no se juntan definiciones. La regla de D88 no cambia. |
+| Las métricas por período | D96 | En el conjunto de prueba, el AUROC y la AUPRC de cada modelo se informan también por separado en las altas de 2019 a 2020 y en las de 2021 a 2024, porque el identificador cambia en 2021 y se estima que cerca del 11 % de las personas del conjunto de prueba estaría en el de desarrollo con otro. Los dos períodos se comparan con el AUROC y el margen de 0,02. La hipótesis no se juzga por período. Lo mismo se calcula antes en la validación cruzada. |
+| Qué se concluye si se rechaza | D97 | La conclusión sigue siempre el mismo orden: el resultado de la hipótesis en las cuatro definiciones, sin suavizarlo; lo que sí se obtuvo, con la frase del profesor guía ajustada a lo que salga en el conjunto de prueba; qué pasó con las cinco variables de la hipótesis, y, como dato exploratorio, el K20. Si se repitiera la validación cruzada, la hipótesis se rechazaría en las cuatro por el LASSO, y el subconjunto se sostendría con los árboles en tres. La regla de D88 no cambia. |
 
 ---
 
@@ -259,7 +263,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 - **Visto bueno:** La persona a cargo de la tesis lo aprobó el 2 de diciembre de 2026 («Sí, apruébala»).
 - **Completa a:** D64 (bitácora de la 3.2).
 - **Evidencia:** exploración de solo lectura del 1 de diciembre de 2026 con XGBoost 3.3.0 en el portátil, con `filtro_codigos.parquet` y `listas_codigos.parquet`.
-- **Estado:** Adoptada. Aprobada por el profesor guía el 19 de diciembre de 2026, en su revisión del informe de avance 7 (decisión 3), sujeta a la observación 1: la lista A queda como definitiva, con su aporte presentado como reducción de la dimensión, mientras la sin filtro y las más frecuentes ajustadas con su propio protocolo (D87) no digan otra cosa.
+- **Estado:** Adoptada. Aprobada por el profesor guía el 19 de diciembre de 2026, en su revisión del informe de avance 7 (decisión 3), sujeta a la observación 1: la lista A queda como definitiva, con su aporte presentado como reducción de la dimensión, mientras la sin filtro y las más frecuentes ajustadas con su propio protocolo (D87) no digan otra cosa. No la dijeron (H57), y el 30 de diciembre de 2026, en su revisión del informe de avance 8 (decisión 2), la aprobó como definitiva.
 
 ### D76 · 2026-12-02 · Cómo ordena cada modelo las variables: la importancia por permutación de cada variable original
 - **Actividad:** 3.3 (paso 3 de D69, Etapa 6; responde a la decisión 3 de la revisión del profesor guía del 28 de noviembre de 2026)
@@ -426,7 +430,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 - **Visto bueno:** La persona a cargo de la tesis lo aprobó el 3 de diciembre de 2026 («Sí, apruébala»).
 - **Precisa a:** D69, en el paso 4.
 - **Evidencia:** el ensayo de D78.
-- **Estado:** Adoptada. Pendiente de validar con profesor guía. En su revisión del informe de avance 7, del 19 de diciembre de 2026 (decisión 1), el profesor guía respondió la consulta de esta entrada: en el conjunto de prueba se evalúa el subconjunto estable tal como se definió, en los tres modelos y con el veredicto de cada modelo por separado, con la regla de la hipótesis escrita antes de abrir el conjunto de prueba; el de k = 20, a lo más como análisis secundario declarado exploratorio. La decisión definitiva espera las comprobaciones de las observaciones 1 a 3, que empieza D87.
+- **Estado:** Adoptada. Aprobada por el profesor guía el 30 de diciembre de 2026, en su revisión del informe de avance 8 (decisión 1): en el conjunto de prueba se evalúa el subconjunto estable tal como se definió, con el núcleo común y las cinco variables de la hipótesis al lado, en los tres modelos. Antes, en su revisión del informe de avance 7, del 19 de diciembre de 2026 (decisión 1), el profesor guía respondió la consulta de esta entrada: en el conjunto de prueba se evalúa el subconjunto estable tal como se definió, en los tres modelos y con el veredicto de cada modelo por separado, con la regla de la hipótesis escrita antes de abrir el conjunto de prueba; el de k = 20, a lo más como análisis secundario declarado exploratorio. La decisión definitiva esperaba las comprobaciones de las observaciones 1 a 3, que empezó D87.
 
 ---
 
@@ -1886,7 +1890,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 - **Visto bueno:** La persona a cargo de la tesis aprobó las cuatro decisiones el 21 de diciembre de 2026 («Sí, apruébalas»), antes de ver los resultados del script 25, y pasar esta entrada a la bitácora el mismo día («Sí, pásala»).
 - **Precisa a:** D79, en qué se hace con el subconjunto en el conjunto de prueba, y D87, en cuál LASSO cuenta.
 - **Completa a:** D41 (bitácora de la 2.3), en cómo se juzga la hipótesis con las métricas del conjunto de prueba.
-- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+- **Estado:** Adoptada. Aprobada por el profesor guía el 30 de diciembre de 2026, en su revisión del informe de avance 8 (decisión 1): es exigente, porque basta que un modelo pierda para rechazar la hipótesis, pero se escribió antes y se mantiene.
 
 ---
 
@@ -1921,7 +1925,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 - **Visto bueno:** La persona a cargo de la tesis la aprobó el 21 de diciembre de 2026 («Sí, apruébala si es lo que el profesor recomienda hacer»). Se le aclaró que el profesor guía da las dos opciones como válidas y que esta es la primera que nombra, y aprobó pasarla a la bitácora el mismo día («Sí, pásala»).
 - **Precisa a:** D76, en la unidad con que compiten los códigos, y D80, en qué compite en la votación.
 - **Completa a:** H51, en lo que pesan los códigos juntos.
-- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+- **Estado:** Adoptada. Aprobada por el profesor guía el 30 de diciembre de 2026, en su revisión del informe de avance 8 (decisión 4). Pidió que la conclusión se escriba siempre como «ningún código por separado».
 
 ---
 
@@ -1976,7 +1980,7 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 - **Visto bueno:** La persona a cargo de la tesis la aprobó el 21 de diciembre de 2026 («Sí, apruébala»), y pasarla a la bitácora el mismo día («Sí, pásala»).
 - **Precisa a:** D72, en el número de combinaciones del Random Forest, y D72 y D73, en los bordes de sus rangos.
 - **Completa a:** H54, en los bordes.
-- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+- **Estado:** Adoptada. Aprobada por el profesor guía el 30 de diciembre de 2026, en su revisión del informe de avance 8: las 20 combinaciones del Random Forest se aceptan (decisión 4), y el rango no se amplía más (decisión 3). En los seis casos de la lista sin filtro en que mejoró una combinación de más allá del borde (H58) pidió usar esa, con sus intervalos exactos; en el de las cinco variables se deja la elegida.
 
 ---
 
@@ -2533,19 +2537,241 @@ Las decisiones D69 a D80 se tomaron del 1 al 3 de diciembre de 2026, antes de es
 - **Evidencia:** el resumen de la prueba en bioserver5 (`salidas/resumen.txt` en `~/Tesis_Javiera/prueba_28/`) y la repetición de ese error (`salidas/error_17.txt`), que pegó la persona a cargo el 31 de diciembre de 2026 y el 1 de enero de 2027. El script, su prueba y los parámetros se copiaron al proyecto idénticos por SHA-256 a los del kit (`171f6617…d877`, `f90ddb95…eb42` y `421887fc…5fdb`). Los casos y las tasas de la primera tabla salen de `modelos_casos.parquet`, con un programa de solo lectura.
 - **Estado:** Adoptada. Pendiente de validar con profesor guía.
 
+---
+
+### D94 · 2027-01-01 · El script 29: la importancia de cada variable en cada período, y cuándo una variable es estable entre los dos
+- **Actividad:** 3.3 (responde a la revisión del profesor guía del 30 de diciembre de 2026, sobre el informe de avance 8; completa a D76 y D78)
+- **Por qué:** El subconjunto estable (K10) lo es entre valores de k, entre modelos y entre vueltas, pero siempre con todos los años juntos. El profesor guía pidió mirarlo también en el tiempo: «Un subconjunto «estable» debería serlo también entre años. El análisis por período de la sección 2.3 sirve para esto, y se debe agregar la importancia de cada variable calculada por período». Los períodos de esa sección son 2019 a 2020 y 2021 a 2024, los dos bloques del identificador (D03).
+- **Qué hace:** `scripts/29_importancia_periodos.py` repite la medición del script 23 (D85) y la votación del 24 (D86), por separado en los casos de cada período. Solo usa el conjunto de desarrollo.
+
+  | Parte | Cómo |
+  |---|---|
+  | Los modelos | Los de la votación: la combinación elegida de cada definición y modelo (H48), con la lista A y con hospital, entrenada en cada vuelta con sus cuatro pliegues, de todos los años. El LASSO es el de siempre, porque de esa votación salió el K10. Son 60 entrenamientos (4 definiciones, 3 modelos y 5 vueltas), porque los modelos no se guardan (D63) |
+  | Los períodos | Los casos del pliegue de validación se separan por el año del alta. Cada candidata se desordena solo entre los casos de un período, y se mira cuánto cae la AUPRC de esos casos, como proporción de la que tienen sin desordenar. Las candidatas, los grupos, las cinco repeticiones y las semillas son las del 23 |
+  | La votación | La de D78, sin cambios, una vez en cada período: las 10 primeras de al menos dos de los tres modelos, con el resguardo de D77 |
+  | La ventana completa | Con los mismos modelos, otra medición solo en los casos de cada período con `VENTANA_CORTADA` = 0. Ayuda a explicar y no decide nada |
+  | Lo que acompaña | En cuántas de las cinco vueltas saldría elegida cada una si se votara solo con esa vuelta, y cuánto cambia su importancia de un período al otro, con su error estándar entre vueltas. Solo informan |
+  | Comprobaciones propias | Cada modelo debe dar las predicciones que guardó el script 20; en cada vuelta, tres caídas medidas con todo el pliegue deben ser las del 23; y con las caídas del 23, la votación debe dar el subconjunto del 24. Si algo no calza, se detiene sin guardar esa tabla |
+  | Salida | Una tabla por definición y modelo en `data/processed/importancias_periodos_3.3/`, fuera de Git. En Git, `reportes/29_importancias.csv`, `29_registro.csv`, `29_votacion.csv`, `29_estabilidad.csv` y `29_importancia_periodos.md` |
+  | Los procesadores | Cada ajuste de XGBoost usa uno solo, y las cinco vueltas van a la vez, como en el script 27 (D91), que ya comprobó en estos mismos 20 ajustes que las predicciones son idénticas. El LASSO y el Random Forest, como en el 23. `procesadores` sigue en 50 |
+  | Parámetros | 2 nuevos en `reglas/parametros.csv`, que queda con 66: `periodos_importancia` (2019-2020 y 2021-2024) y `carpeta_importancias_periodos` |
+
+- **Lo que se deja escrito antes de ver resultados:**
+
+  | Punto | Cómo |
+  |---|---|
+  | Estable entre períodos | Una variable lo es si la votación la elige en los dos |
+  | El subconjunto | No cambia, salga lo que salga: el profesor guía lo aprobó tal como se definió. Es el que va al conjunto de prueba (D88) |
+  | Qué se informa | Cuántas de sus 10 u 11 variables siguen en los dos períodos, cuáles no siguen y en cuál, y las que entran en uno solo |
+  | La ventana completa | No decide. Dice si una variable de la historia pesa menos en 2019 a 2020 por el período o porque a muchos casos les faltan meses de historia |
+
+- **Los dos períodos, en desarrollo:**
+
+  | Casos | Cuántos | `REING_7D` | `REING_7D_CDM` | `REING_30D` | `REING_30D_CDM` | Con la ventana cortada |
+  |---|---|---|---|---|---|---|
+  | 2019 a 2020 | 1.091.338 | 2,07 % | 1,26 % | 5,68 % | 3,46 % | 59,9 % |
+  | 2021 a 2024 | 2.256.314 | 2,07 % | 1,27 % | 6,00 % | 3,60 % | 22,9 % |
+  | 2019 a 2020, con la ventana completa | 437.577 | 2,08 % | 1,27 % | 5,59 % | 3,38 % | 0 |
+  | 2021 a 2024, con la ventana completa | 1.738.788 | 2,10 % | 1,29 % | 6,10 % | 3,66 % | 0 |
+
+- **Lo que hay que tener presente al leerlo:**
+
+  | Límite | Qué significa |
+  |---|---|
+  | La ventana completa no cubre todos los años | Ninguna alta de 2019 ni de 2021 la tiene, porque son el primer año de cada identificador. «2019 a 2020 con la ventana completa» son solo altas de 2020, el año de la pandemia, y «2021 a 2024», altas de 2022 a 2024 |
+  | Cada período tiene menos casos | El puesto de una variable que estaba cerca del décimo lugar puede moverse solo por azar. Para eso van las vueltas y el error estándar del cambio |
+  | Los modelos son los mismos en los dos períodos | Dice si los modelos que se van a evaluar se apoyan en lo mismo en cada período, no qué elegiría cada período por su cuenta |
+
+- **La prueba:** `pruebas/verificar_29_importancia_periodos.py` revisa por otro camino, sin las funciones del script 29. Son 24 comprobaciones:
+
+  | Parte | Qué revisa |
+  |---|---|
+  | 1 y 2. Versión, parámetros y tablas | Las tablas son la versión registrada; los parámetros coinciden con una segunda transcripción; las elegidas son las del script 20; y están las 12 tablas y ninguna más, con su información |
+  | 3. Los casos | Los de cada período y vuelta, y sus reingresos, contados otra vez por el año del alta y por la ventana; y la AUPRC y el AUROC sin desordenar, con scikit-learn |
+  | 4. Qué se desordenó | Cada candidata, cada grupo y todos los códigos juntos, cinco veces por vuelta; y al desordenar una candidata cambian los mismos casos en los tres modelos |
+  | 5. Promedios, puestos y votación | Las columnas de los CSV, calculadas otra vez desde las tablas, y la votación contada con las palabras de D77, D78 y D86 |
+  | 6. La lectura | Cuáles siguen en los dos períodos, cuáles no y cuáles entran, con lo escrito en esta entrada, y lo que dice el reporte |
+  | 7. Repetición | La vuelta 1 de `REING_7D_CDM` con los tres modelos, entrenada otra vez con las respuestas de validación desordenadas, y unas 70 caídas de cada uno, calculadas otra vez |
+
+- **La prueba en bioserver5:** Como los scripts 20 a 28, con un kit, en una carpeta aparte, `~/Tesis_Javiera/prueba_29`, con la muestra del 2 % de los pacientes y una grilla corta, y además una vuelta con todos los casos. Antes se ensayó entero en el portátil con un proyecto inventado. Corrió el 1 de enero de 2027, de 12:10 a 16:16, con a lo más 10 procesadores y menor prioridad, a la vez que la corrida oficial del script 28 y con una carga de 165 a 178 al empezar, sobre todo de otros usuarios. Sus 12 pasos terminaron con código 0:
+
+  | Qué | Resultado |
+  |---|---|
+  | El lanzador oficial, en seco | Las 8 situaciones, bien |
+  | Con todos los casos, antes de medir | Las elegidas, las candidatas y los casos de cada período son los esperados, y con las caídas del script 23 la votación da el subconjunto del 24: 10 variables en las definiciones de 7 días y 11 en las de 30 |
+  | Con todos los casos, la vuelta 1 de `REING_7D_CDM` | Con XGBoost y el LASSO, sin mostrar ninguna importancia: las predicciones son las que guardó el script 20 y las caídas con todo el pliegue, las del 23, con diferencia 0 |
+  | La muestra y las elegidas del 20 | 50.182 pacientes, 66.993 casos y 1.181.647 pares, los de las pruebas anteriores; LR03, RF01 y XGB01 en las cuatro definiciones |
+  | El script 29 con la muestra | Las 12 tablas en 18,7 minutos, con sus 24 verificaciones. Frente al 20, a lo más 1,4 × 10⁻¹⁶ de diferencia; frente al 23, 0 |
+  | La segunda corrida | Con todo guardado no midió nada, y los CSV quedaron idénticos. Sin las tres tablas de `REING_7D_CDM` midió solo esas, y salieron iguales hasta el último decimal |
+  | La prueba | Las 24 comprobaciones, en 33 segundos. La vuelta 1 de `REING_7D_CDM` entrenada otra vez, con 304 respuestas cambiadas, dio lo mismo: a lo más 4,5 × 10⁻¹⁶ de diferencia en las caídas |
+  | Los errores puestos | Detectó los 31, en 20,7 minutos; la prueba sin cambios pasó antes y después |
+
+  No se lee nada de la estabilidad: es una muestra con una grilla corta, y en alguna vuelta de un período hay solo 16 reingresos.
+- **La corrida oficial:** Con `lanzar_29.sh`, dentro de tmux, cuando termine la del script 28, porque juntas pasarían de los 51 procesadores de D68. Es una estimación gruesa: unas 10 horas con la carga que había al correr el script 23, de las que 4 son del Random Forest y otras 4, de desordenar y medir. Con el servidor muy ocupado puede pasar de un día: en la prueba, con menor prioridad, entrenar una vuelta del LASSO tardó 3,5 veces lo que en el 23.
+- **Alternativa descartada:** Entrenar un modelo por período. Responde otra pregunta, si cada período elegiría lo mismo por su cuenta, y esos modelos no son los que se evalúan en la 4.1.
+- **Lo que falta:** La corrida oficial y una entrada con sus resultados.
+- **Visto bueno:** La persona a cargo de la tesis aprobó el diseño y lo que se deja escrito antes de ver resultados, y pidió escribir el script, el 1 de enero de 2027 («Sí, escríbelo»), y pasarlo al proyecto el 1 de enero de 2027 («Sí, pásalos»), después de la prueba en bioserver5.
+- **Completa a:** D76 y D78, con la importancia y la votación de cada período.
+- **Evidencia:** El resumen de la prueba en bioserver5 (`salidas/resumen.txt` en `~/Tesis_Javiera/prueba_29/`), que pegó la persona a cargo el 1 de enero de 2027. El script, su prueba y los parámetros se copiaron al proyecto idénticos por SHA-256 a los del kit (`1a3d9f8d…0a3f`, `24e1376c…0464` y `e934f918…5dc7`). Los casos, las tasas y la ventana de cada período salen de `modelos_casos.parquet`, con un programa de solo lectura.
+- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+
+---
+
+### D95 · 2027-01-01 · Cómo se informa un «no se puede afirmar» en el conjunto de prueba, escrito antes de abrirlo
+- **Actividad:** 3.3 (responde a la revisión del profesor guía del 30 de diciembre de 2026, sobre el informe de avance 8). Se aplica en la actividad 4.1, en la Etapa 7.
+- **Por qué:** La regla de D88 dice que, si en una definición ningún modelo pierde y alguno da «no se puede afirmar», el conjunto de prueba no permite afirmar la hipótesis y «se informa tal cual». Faltaba escribir qué se dice en ese caso y qué no se hace después. El profesor guía pidió dejarlo escrito antes de abrir el conjunto de prueba: «Se propone informar la caída con su intervalo, decir que la prueba no tiene la precisión para decidir con ese margen y no agregar análisis después de ver el resultado». Si se resolviera con el resultado a la vista, cualquier análisis nuevo parecería buscado hasta que saliera bien.
+- **Por qué puede salir:** El conjunto de prueba tiene 836.720 casos, la cuarta parte de los 3.347.652 de desarrollo. El ancho de un intervalo depende de la raíz del número de casos: con 4 veces menos casos, el intervalo es el doble de ancho. Una caída igual a la de hoy puede entonces cruzar el margen. De las 12 comparaciones del subconjunto estable (K10) que cuentan para la hipótesis, hoy son 2 las que dan «no se puede afirmar» (H57). Con las mismas caídas y los intervalos el doble de anchos serían 4:
+
+  | Definición y modelo | Caída de la AUPRC, hoy | Con el doble de ancho | Caída del AUROC, hoy | Con el doble de ancho | Veredicto |
+  |---|---|---|---|---|---|
+  | `REING_7D`, XGBoost | 8,2 % (7,2 a 9,2) | 6,2 a 10,2 | 0,0108 (0,0101 a 0,0116) | 0,0093 a 0,0124 | De «no pierde» a «no se puede afirmar» |
+  | `REING_7D`, LASSO con tramos | 10,2 % (9,3 a 11,0) | 8,5 a 11,8 | 0,0210 (0,0201 a 0,0219) | 0,0192 a 0,0228 | De «pierde» a «no se puede afirmar» |
+  | `REING_7D_CDM`, XGBoost | 9,3 % (7,5 a 11,1) | 5,7 a 12,8 | 0,0051 (0,0043 a 0,0059) | 0,0034 a 0,0067 | Sigue en «no se puede afirmar» |
+  | `REING_7D_CDM`, Random Forest | 9,9 % (8,3 a 11,4) | 6,7 a 12,9 | −0,0052 (−0,0065 a −0,0040) | −0,0077 a −0,0027 | Sigue en «no se puede afirmar» |
+
+  Las otras 8 no cambian: 5 «no pierde» y 3 «pierde». Es una cuenta aproximada, hecha con la validación cruzada, y no un resultado del conjunto de prueba. Ahí las caídas pueden ser algo mayores, porque el subconjunto se eligió con los mismos pliegues con que se midió. El LASSO es el de los deciles: su forma definitiva la decide el script 28 (D93).
+- **Decisión, qué se informa:** En cada comparación de D88 con ese veredicto, del K10, el núcleo común o las cinco variables de la hipótesis frente al modelo completo:
+
+  | Qué | Cómo |
+  |---|---|
+  | La caída | La de la AUPRC, en % relativo, y la del AUROC, en puntos, cada una con su intervalo al 95 %, igual que con los otros dos veredictos |
+  | La frase, siempre la misma | «En `REING_7D`, con XGBoost, la AUPRC cae 8,2 %, con un intervalo de 6,2 % a 10,2 %. El conjunto de prueba no tiene la precisión para decidir con un margen de 10 %: no se puede afirmar que el subconjunto conserve la capacidad, ni que la pierda». Estas cifras son el ejemplo de la tabla anterior. Si lo que cruza es el AUROC, la frase lleva su caída y el margen de 0,02; si cruzan los dos, lleva los dos |
+  | La hipótesis en esa definición | La lectura de D88, que no cambia |
+
+- **Decisión, qué no se hace después de ver el resultado:**
+
+  | Qué | Detalle |
+  |---|---|
+  | Agregar análisis | Ninguno que no esté escrito en las bitácoras antes de abrir el conjunto de prueba |
+  | Cambiar la medida | Ni los márgenes de 10 % y 0,02, ni el intervalo al 95 %, ni los 1.000 remuestreos por paciente |
+  | Cambiar lo que se compara | Ni los subconjuntos, ni los modelos y sus valores, ni la forma del LASSO (D93) |
+  | Juntar definiciones | Cada una se lee por separado, como en D88: no se promedian ni se suman para tener más casos |
+
+- **Qué propuso el profesor guía y qué se precisa aquí:** Informar la caída con su intervalo, decir que falta precisión y no agregar análisis son su propuesta. La frase exacta y la lista de lo que no se cambia se precisan en esta entrada, y se le informan.
+- **Qué se sabía al escribirla:** Los resultados de la validación cruzada (H57). No los del script 28, que corría en bioserver5, ni nada del conjunto de prueba, que sigue cerrado. Si hubiera que cambiar algo de esta entrada, sería con otra que lo declare, como en D88.
+- **Visto bueno:** La persona a cargo de la tesis aprobó esta decisión el 1 de enero de 2027, con el ejemplo de `REING_7D` a la vista, y pidió escribirla («Sí, escríbela»).
+- **Completa a:** D88, en cómo se informa su tercera lectura, y D64 (bitácora de la 3.2), en el mismo veredicto.
+- **Evidencia:** La revisión, en `Informes de avance/Correcciones profesor/revision3.3(parte2).pdf` (fuera de Git). Las caídas y sus intervalos, de `reportes/25_comparaciones.csv`. Los intervalos el doble de anchos se calcularon con un programa de solo lectura y se rehicieron con otro, desde los 1.000 remuestreos guardados por los scripts 25 y 27: salen los mismos 12 veredictos.
+- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+
+---
+
+### D96 · 2027-01-01 · Las métricas del conjunto de prueba, también por período, por el identificador que cambia en 2021
+- **Actividad:** 3.3 (responde a la revisión del profesor guía del 30 de diciembre de 2026, sobre el informe de avance 8). Se aplica en la actividad 4.1, en la Etapa 7.
+- **Por qué:** El identificador de paciente cambia en 2021 (D03) y los dos bloques no se pueden enlazar (D27 y H19, bitácora de la 2.3). Una persona puede quedar en el conjunto de desarrollo con un identificador y en el de prueba con el otro. El modelo ya habría visto lo que no cambia en ella, como su edad, su sexo o sus diagnósticos crónicos, y las cifras saldrían algo mejores de lo que corresponde. El profesor guía pidió decir cuánto puede pesar y dejar escrito antes un análisis simple: «Las métricas de la prueba se informan también por período, 2019 a 2020 y 2021 a 2024. Si los resultados son parecidos entre los dos períodos, el efecto es chico. Si difieren, se informa».
+- **Cuánto puede pesar:** No se puede medir, porque los bloques no se enlazan. H19 lo estima por analogía con el bloque B: cerca de 1 de cada 5 personas del bloque A (19,5 %) estaría también en el bloque B, unas 280 mil. Como cada identificador va al conjunto de prueba con una probabilidad de 1 en 5, resulta:
+
+  | En el conjunto de prueba | 2019 a 2020 | 2021 a 2024 |
+  |---|---|---|
+  | Identificadores | 287.391 | 519.762 |
+  | De ellos, los que estarían en desarrollo con otro identificador | 44.833 (15,6 %) | 44.833 (8,6 %) |
+
+  En total serían unas 90 mil personas: el 6,2 % de las del bloque A, como dice H19, y cerca del 11 % de las del conjunto de prueba. En 2019 a 2020 la proporción es casi el doble. Si las personas repetidas inflaran los resultados, ese período debería salir mejor que el otro.
+- **Decisión, qué se informa:**
+
+  | Qué | Cómo |
+  |---|---|
+  | Los períodos | El año del alta: 2019 a 2020 y 2021 a 2024, los dos bloques del identificador |
+  | Las medidas | El AUROC y la AUPRC, con su intervalo al 95 %, con los mismos 1.000 remuestreos por paciente, y con los casos, los reingresos y la tasa de cada período. La AUPRC, también dividida por la tasa, como en D41 |
+  | De qué modelos | Los de D88: el completo, el subconjunto estable (K10), el núcleo común y las cinco variables de la hipótesis, en los tres modelos y las cuatro definiciones |
+  | Al lado | Lo mismo en la validación cruzada, con las predicciones guardadas y sin entrenar nada. Se calcula antes de abrir el conjunto de prueba |
+
+- **Decisión, cómo se comparan los dos períodos:** Con la diferencia de AUROC entre ellos y su intervalo al 95 %, y con el margen de 0,02 que ya usa la regla de D64:
+
+  | Lectura | Cuándo |
+  |---|---|
+  | Parecidos | Todo el intervalo de la diferencia queda entre −0,02 y 0,02 |
+  | Difieren | Todo el intervalo queda fuera de ese rango |
+  | No se puede afirmar | El intervalo cruza uno de los dos límites |
+
+  La AUPRC no se usa para compararlos porque depende de la tasa de reingreso, que no es la misma: en desarrollo, la de `REING_30D` es 5,68 % en 2019 a 2020 y 6,00 % en 2021 a 2024. La precisión alcanza para este margen: con los reingresos que tendría cada período en el conjunto de prueba, el intervalo de la diferencia iría de ± 0,005 en `REING_30D` a ± 0,011 en `REING_7D_CDM`. Es una cuenta aproximada, hecha con los remuestreos de la validación cruzada.
+- **Decisión, qué no se hace:**
+
+  | Qué | Detalle |
+  |---|---|
+  | Juzgar la hipótesis por período | La regla de D88 usa todos los años juntos. Por período no se da ningún veredicto de los subconjuntos, para que nadie pueda quedarse con el período que más convenga |
+  | Cambiar algo por el resultado | Ni los modelos, ni los conjuntos, ni la partición, ni la regla. Se informa salga lo que salga (D95) |
+
+- **Lo que hay que declarar al leerlo:**
+
+  | Límite | Qué significa |
+  |---|---|
+  | Los períodos difieren en otras cosas | En desarrollo, al 59,9 % de los casos de 2019 a 2020 le falta parte de los 12 meses de historia (`VENTANA_CORTADA`, D42), frente al 22,9 % de los de 2021 a 2024, y 2020 fue el año de la pandemia. Si los períodos difieren, el identificador es solo una de las causas posibles |
+  | «Parecidos» no prueba que no pese | Dos efectos contrarios se pueden compensar: las personas repetidas subirían las cifras de 2019 a 2020, y la historia incompleta las bajaría |
+  | La validación cruzada tiene el mismo problema | Sus pliegues se agrupan por identificador, así que una persona con dos puede quedar en dos pliegues. Sirve para comparar, no como una referencia sin ese efecto |
+
+- **Qué pidió el profesor guía y qué se precisa aquí:** Las métricas por período y qué decir si son parecidas o si difieren son su propuesta. El margen de 0,02, no juzgar la hipótesis por período, lo que hay que declarar y agregar la validación cruzada se precisan en esta entrada, y se le informan.
+- **Qué se sabía al escribirla:** Nada de estas métricas: el AUROC y la AUPRC no se habían calculado por período en ningún conjunto. Por año solo estaban el intercepto y la pendiente de calibración (D56, bitácora de la 2.3), que se siguen informando.
+- **Alternativa descartada:** Enlazar los bloques por sexo, fecha de nacimiento y comuna, para sacar a las personas repetidas. Dentro del bloque B solo el 36,6 % de esas coincidencias es la misma persona (H19), y el profesor guía pidió no corregirlo con un emparejamiento así (D27).
+- **Lo que falta:** Calcularlas en la validación cruzada, en bioserver5, y programarlas en la 4.1.
+- **Visto bueno:** La persona a cargo de la tesis aprobó esta decisión el 1 de enero de 2027 («Sí, escríbela»), después de que se le explicara qué significa cada lectura y qué hay que declarar.
+- **Completa a:** D41 (bitácora de la 2.3), en cómo se informan las métricas del conjunto de prueba; D88, en lo que no entra en su regla, y H19, en cuánto puede pesar en el conjunto de prueba.
+- **Evidencia:** La revisión, en `Informes de avance/Correcciones profesor/revision3.3(parte2).pdf` (fuera de Git). Los identificadores, de `particion_identificadores.parquet`; las tasas y la ventana de cada período, de `modelos_casos.parquet`, que es solo de desarrollo; los errores estándar, de los 1.000 remuestreos guardados por los scripts 25 y 27. Todo con un programa de solo lectura: el conjunto de prueba no se abrió.
+- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+
+---
+
+### D97 · 2027-01-01 · Qué se concluye según lo que salga en el conjunto de prueba, y sobre todo si la hipótesis se rechaza
+- **Actividad:** 3.3 (responde a la revisión del profesor guía del 30 de diciembre de 2026, sobre el informe de avance 8). Se aplica en la actividad 4.1, en la Etapa 7, y en las conclusiones del trabajo.
+- **Por qué:** D88 dice cómo se lee la hipótesis en cada definición, pero no cómo se escribe la conclusión. El profesor guía advirtió que, si el conjunto de prueba repite la validación cruzada, la hipótesis se rechaza en las cuatro definiciones, y pidió que la conclusión no quede reducida a eso: «Es un resultado válido y no le quita valor al trabajo». Se escribe antes de abrir el conjunto de prueba para que quede claro que la forma de contarlo no se eligió después de ver el resultado.
+- **Qué pasaría si se repitiera la validación cruzada:** Con el subconjunto estable (K10) frente al modelo completo (H57), la caída de la AUPRC y el veredicto, que mira también el AUROC:
+
+  | Definición | XGBoost | Random Forest | LASSO con tramos | Lectura de D88 |
+  |---|---|---|---|---|
+  | `REING_7D` | 8,2 %: no pierde | 7,2 %: no pierde | 10,2 %: pierde | Se rechaza |
+  | `REING_7D_CDM` | 9,3 %: no se puede afirmar | 9,9 %: no se puede afirmar | 13,6 %: pierde | Se rechaza |
+  | `REING_30D` | 6,8 %: no pierde | 5,8 %: no pierde | 11,5 %: pierde | Se rechaza |
+  | `REING_30D_CDM` | 8,0 %: no pierde | 7,3 %: no pierde | 12,5 %: pierde | Se rechaza |
+
+  Basta que un modelo pierda para rechazarla. El LASSO es el de los deciles: su forma definitiva la decide el script 28 (D93).
+- **Decisión, en qué orden se escribe la conclusión:** El mismo si la hipótesis se respalda, si se rechaza o si no se puede afirmar:
+
+  | Orden | Qué se escribe |
+  |---|---|
+  | 1. El resultado | En cuántas de las cuatro definiciones se respalda, en cuántas se rechaza y en cuántas no se puede afirmar, con la regla de D88 y sin suavizarlo |
+  | 2. Lo que sí se obtuvo | La frase que propuso el profesor guía, ajustada a lo que salga en el conjunto de prueba |
+  | 3. Las cinco variables de la hipótesis | Si bastan solas, con su caída y su intervalo, y cuáles son estables |
+  | 4. Al lado, como dato exploratorio | El subconjunto de unas 20 variables (K20) en la validación cruzada |
+
+- **La frase:** «Un subconjunto de diez u once variables conserva la capacidad con los modelos de árboles en tres definiciones, pero no con un modelo lineal, y de las cinco variables propuestas solo tres son estables en todas las definiciones». Así quedaría si se repitiera la validación cruzada. Se ajusta de esta manera:
+
+  | Parte | Cómo se ajusta |
+  |---|---|
+  | «Con los modelos de árboles en tres definiciones» | Se cuentan las definiciones en que XGBoost y el Random Forest dan «no pierde» los dos, en el conjunto de prueba. Si en una lo da solo uno, se nombra cuál. Si alguno da «no se puede afirmar», va además lo que dice D95 |
+  | «Pero no con un modelo lineal» | Solo si el LASSO con tramos da «pierde». Si da otro veredicto, se escribe ese, en las definiciones que corresponda |
+  | «Solo tres son estables en todas las definiciones» | No cambia: sale de la votación, que usa solo el conjunto de desarrollo (H52) |
+
+- **Las cinco variables de la hipótesis:** Solas pierden hoy en los tres modelos y en las cuatro definiciones: la AUPRC cae de 19,2 % a 46,5 % (H57). La cifra oficial será la del conjunto de prueba. Cuáles son estables ya se sabe:
+
+  | Variable | En qué definiciones es estable |
+  |---|---|
+  | `CDM`, `ESTADIA` y `EDAD` | En las cuatro |
+  | `HOSP_PREVIAS` | Solo en las de 30 días. Otras dos de la historia, `HOSP_PREVIAS_NO_PLANIF` y `DIAS_ULTIMA_HOSP`, lo son en las cuatro |
+  | `INDICE_COMORBILIDAD` | En ninguna |
+
+- **El dato exploratorio:** Con el K20, que tiene de 21 a 23 variables y códigos, ninguno de los tres modelos pierde en ninguna definición, en la validación cruzada y con el LASSO de siempre (H53). Sugiere que el modelo lineal necesita más variables, no que el subconjunto no sirva. Como dice D88, no respalda ni rechaza la hipótesis.
+- **Lo que no se hace:** Presentar el rechazo como si no lo fuera, ni cambiar la regla para juzgar modelo por modelo porque los árboles se sostienen (D88).
+- **Qué pidió el profesor guía y qué se precisa aquí:** La frase, y que la conclusión no quede en «se rechaza», son suyas. El orden, cómo se ajusta la frase, el dato del K20 y que valga para cualquier resultado se precisan en esta entrada, y se le informan.
+- **Qué se sabía al escribirla:** Los resultados de la validación cruzada (H52, H53 y H57). No los del script 28, que corría en bioserver5, ni nada del conjunto de prueba, que sigue cerrado.
+- **Visto bueno:** La persona a cargo de la tesis aprobó esta decisión el 1 de enero de 2027, con el ejemplo de `REING_30D` a la vista, y pidió escribirla («Sí, escríbela»).
+- **Completa a:** D88, en cómo se escribe la conclusión.
+- **Evidencia:** La revisión, en `Informes de avance/Correcciones profesor/revision3.3(parte2).pdf` (fuera de Git). Las caídas y los veredictos, de `reportes/25_comparaciones.csv` y, los del K20, de `reportes/22_comparaciones.csv`. Las variables estables, de `reportes/24_subconjuntos.csv`. Todo se leyó con un programa de solo lectura.
+- **Estado:** Adoptada. Pendiente de validar con profesor guía.
+
 ## Pendientes
 
-- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 (D83) corrió su etapa `listas` del 10 al 12 de diciembre, con su prueba, y el 22 (D84), el paso 2 el 12 de diciembre, con la suya: los reportes de los dos están en el proyecto, y la elección de la lista quedó cerrada (H49). El 23 (D85) corrió el 13 y el 14 de diciembre, pero su prueba falló por los empates del Random Forest (H50); se corrigió y corrió otra vez del 16 al 17 de diciembre, con su prueba y con el 22 (H51). El 24 (D86) votó el 17 de diciembre, con su prueba (H52), y el paso 3 quedó cerrado. El 21 con `--etapa subconjuntos` y el 22 hicieron el paso 4 el 17 y el 18 de diciembre, con sus pruebas (H53): los cuatro pasos de D69 están hechos, y los reportes de todos los scripts están en el proyecto. El 25 (D87) se probó en bioserver5 el 20 de diciembre, con su kit, y su corrida oficial empezó el 21, con `lanzar_25.sh`; la parte del LASSO de los subconjuntos terminó el 22. Su XGBoost lo entrena el 27 (D91), con `lanzar_27.sh`, que releva a ese lanzador y sigue su orden. El 23 terminaron los árboles de los subconjuntos, y su prueba falló en una comprobación, que se corrigió (H56). La corrida entera terminó el 27, con la prueba corregida y la del script 27 sin fallas, y sus reportes están en el proyecto (H57). El 26 (D92), que revisa los bordes, se probó en bioserver5 el 23 de diciembre, con su kit; su corrida oficial empezó el 27, cuando terminó la del 25, y terminó el 29, con sus dos pruebas sin fallas, y sus reportes están en el proyecto (H58). El 28 (D93), que prueba los conteos de la historia con cortes fijos en el LASSO con tramos, se probó en bioserver5 el 30 de diciembre, con su kit: falta su corrida oficial.
+- Los scripts, en el orden de D80. El 19 ya corrió en bioserver5, con su prueba, y sus reportes están en el proyecto (H46). El 20 corrió en bioserver5 del 6 al 10 de diciembre de 2026, con sus dos pruebas (H48): sus reportes están en el proyecto, y las 12 combinaciones elegidas, en `reglas/parametros.csv` (la pausa de D80). El 21 (D83) corrió su etapa `listas` del 10 al 12 de diciembre, con su prueba, y el 22 (D84), el paso 2 el 12 de diciembre, con la suya: los reportes de los dos están en el proyecto, y la elección de la lista quedó cerrada (H49). El 23 (D85) corrió el 13 y el 14 de diciembre, pero su prueba falló por los empates del Random Forest (H50); se corrigió y corrió otra vez del 16 al 17 de diciembre, con su prueba y con el 22 (H51). El 24 (D86) votó el 17 de diciembre, con su prueba (H52), y el paso 3 quedó cerrado. El 21 con `--etapa subconjuntos` y el 22 hicieron el paso 4 el 17 y el 18 de diciembre, con sus pruebas (H53): los cuatro pasos de D69 están hechos, y los reportes de todos los scripts están en el proyecto. El 25 (D87) se probó en bioserver5 el 20 de diciembre, con su kit, y su corrida oficial empezó el 21, con `lanzar_25.sh`; la parte del LASSO de los subconjuntos terminó el 22. Su XGBoost lo entrena el 27 (D91), con `lanzar_27.sh`, que releva a ese lanzador y sigue su orden. El 23 terminaron los árboles de los subconjuntos, y su prueba falló en una comprobación, que se corrigió (H56). La corrida entera terminó el 27, con la prueba corregida y la del script 27 sin fallas, y sus reportes están en el proyecto (H57). El 26 (D92), que revisa los bordes, se probó en bioserver5 el 23 de diciembre, con su kit; su corrida oficial empezó el 27, cuando terminó la del 25, y terminó el 29, con sus dos pruebas sin fallas, y sus reportes están en el proyecto (H58). El 28 (D93), que prueba los conteos de la historia con cortes fijos en el LASSO con tramos, se probó en bioserver5 el 30 de diciembre, con su kit, y su corrida oficial se lanzó el 1 de enero de 2027. El 29 (D94), que mide la importancia de cada variable en cada período, se probó en bioserver5 el 1 de enero, con su kit: falta su corrida oficial, después de la del 28.
 - `procesadores` (50, en los parámetros de la 3.2) no cambia hasta que termine la 3.3 (D82 y H47).
-- La corrida oficial del script 28 (D93), con `lanzar_28.sh`, y una entrada con sus resultados y la forma definitiva del LASSO, según el criterio que ya está escrito.
+- Terminar la corrida oficial del script 28 (D93), lanzada el 1 de enero de 2027, y una entrada con sus resultados y la forma definitiva del LASSO, según el criterio que ya está escrito.
+- La corrida oficial del script 29 (D94), con `lanzar_29.sh`, cuando termine la del 28, y una entrada con sus resultados.
 - Los siete casos de H58, que el profesor guía respondió el 30 de diciembre de 2026. En el de las cinco variables de la hipótesis se deja la elegida. En los seis de la lista sin filtro se usa la combinación mejor, con sus intervalos exactos, y el rango no se amplía más. Falta calcular esos intervalos en bioserver5, desde las predicciones guardadas y sin entrenar nada, y declarar que la mejora sale siempre en el valor más lejano que se probó.
 - Lo que pidió el profesor guía el 30 de diciembre de 2026, en su revisión del informe de avance 8, en la que aprobó las cuatro decisiones, la tercera con el cambio de los siete casos de H58. Los dos puntos de los datos ya están comprobados (H59) y van en la respuesta. Falta:
 
   | Cuándo | Qué |
   |---|---|
-  | Antes de abrir el conjunto de prueba | La forma definitiva del LASSO (D93); cómo se informa un «no se puede afirmar»; las métricas también por período, 2019 a 2020 y 2021 a 2024, por el cambio del identificador; y qué se concluye si la hipótesis se rechaza |
-  | En la validación cruzada | La importancia de cada variable por período; y cuántos reingresos se dejan de detectar en el 5 % de casos con mayor riesgo al usar el subconjunto en vez del completo |
+  | Antes de abrir el conjunto de prueba | La forma definitiva del LASSO, con los resultados del script 28 (D93). Lo demás que pidió dejar escrito ya está en D95, D96 y D97 |
+  | En la validación cruzada | La importancia de cada variable por período (D94: falta su corrida oficial); las métricas por período de los modelos de D88 (D96); y cuántos reingresos se dejan de detectar en el 5 % de casos con mayor riesgo al usar el subconjunto en vez del completo |
   | En el documento final | Declarar que los intervalos no incluyen la variación del entrenamiento, y las observaciones menores |
 
-- La 4.1 no empieza hasta que esté lo que va antes de abrir el conjunto de prueba (el pendiente anterior) y el profesor guía dé su visto bueno. Ahí la hipótesis se juzga con la regla de D88, escrita antes de los resultados del script 25 (H57), y, además de lo que el profesor guía pidió para la 4.1 en su revisión del 28 de noviembre (el pendiente siguiente), la versión sin hospital va como análisis de sensibilidad declarado de antemano (decisión 2), con los tres códigos de H55 señalados como reemplazo parcial del hospital.
+- La 4.1 no empieza hasta que esté lo que va antes de abrir el conjunto de prueba (el pendiente anterior) y el profesor guía dé su visto bueno. Ahí la hipótesis se juzga con la regla de D88, escrita antes de los resultados del script 25 (H57); un «no se puede afirmar» se informa como dice D95, las métricas van también por período (D96) y la conclusión sigue el orden de D97. Además de lo que el profesor guía pidió para la 4.1 en su revisión del 28 de noviembre (el pendiente siguiente), la versión sin hospital va como análisis de sensibilidad declarado de antemano (decisión 2), con los tres códigos de H55 señalados como reemplazo parcial del hospital.
 - Lo que pidió el profesor guía para la 4.1 (la discriminación y la calibración por separado y un ajuste del intercepto con los datos más recientes) está en los pendientes de la bitácora de la 3.2.
